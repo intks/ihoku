@@ -1,8 +1,8 @@
 import type { ChangeEvent, ReactNode } from 'react'
-import { forwardRef } from 'react'
+import { forwardRef, useId } from 'react'
 
 import type { RadioProps as MuiRadioProps } from '@mui/material'
-import { Radio as MuiRadio, FormControlLabel, FormHelperText, FormControl, RadioGroup } from '@mui/material'
+import { Radio as MuiRadio, FormControlLabel, FormHelperText, FormControl, FormLabel, RadioGroup } from '@mui/material'
 
 type RadioBaseProps = Pick<
   MuiRadioProps,
@@ -96,10 +96,23 @@ Radio.displayName = 'Radio'
 
 export const RadioGroupComponent = forwardRef<HTMLDivElement, RadioGroupProps>(
   ({ name, value, defaultValue, onChange, options, children, helperText, error, label, row, sx }, ref) => {
+    const generatedId = useId()
+    const labelId = `${generatedId}-label`
+    const helperTextId = `${generatedId}-helper-text`
+
     return (
       <FormControl error={error} sx={sx}>
-        {label && <FormControlLabel label={label} control={<div />} />}
-        <RadioGroup ref={ref} name={name} value={value} defaultValue={defaultValue} onChange={onChange} row={row}>
+        {label && <FormLabel id={labelId}>{label}</FormLabel>}
+        <RadioGroup
+          ref={ref}
+          name={name}
+          value={value}
+          defaultValue={defaultValue}
+          onChange={onChange}
+          row={row}
+          aria-labelledby={label ? labelId : undefined}
+          aria-describedby={helperText ? helperTextId : undefined}
+        >
           {children ||
             options?.map((option) => (
               <FormControlLabel
@@ -111,7 +124,7 @@ export const RadioGroupComponent = forwardRef<HTMLDivElement, RadioGroupProps>(
               />
             ))}
         </RadioGroup>
-        {helperText && <FormHelperText>{helperText}</FormHelperText>}
+        {helperText && <FormHelperText id={helperTextId}>{helperText}</FormHelperText>}
       </FormControl>
     )
   }

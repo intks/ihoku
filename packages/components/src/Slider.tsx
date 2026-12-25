@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { forwardRef } from 'react'
+import { forwardRef, useId } from 'react'
 
 import type { SliderProps as MuiSliderProps } from '@mui/material'
 import { Slider as MuiSlider, Typography, Box, FormHelperText } from '@mui/material'
@@ -47,6 +47,10 @@ export interface SliderProps extends SliderBaseProps {
 
 const Slider = forwardRef<HTMLSpanElement, SliderProps>(
   ({ label, helperText, error, showValue = false, formatValue, sx, value, ...others }, ref) => {
+    const generatedId = useId()
+    const labelId = `${generatedId}-label`
+    const helperTextId = `${generatedId}-helper-text`
+
     const formatDisplayValue = (val: number | number[]) => {
       if (formatValue) {
         return formatValue(val)
@@ -61,7 +65,7 @@ const Slider = forwardRef<HTMLSpanElement, SliderProps>(
       <Box sx={sx}>
         {label && (
           <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1 }}>
-            <Typography variant='body2' color={error ? 'error' : 'text.primary'}>
+            <Typography id={labelId} variant='body2' color={error ? 'error' : 'text.primary'}>
               {label}
             </Typography>
             {showValue && value !== undefined && (
@@ -71,9 +75,17 @@ const Slider = forwardRef<HTMLSpanElement, SliderProps>(
             )}
           </Box>
         )}
-        <MuiSlider ref={ref} value={value} {...others} />
+        <MuiSlider
+          ref={ref}
+          value={value}
+          aria-labelledby={label ? labelId : undefined}
+          slotProps={{
+            input: helperText ? { 'aria-describedby': helperTextId } : undefined,
+          }}
+          {...others}
+        />
         {helperText && (
-          <FormHelperText error={error} sx={{ mt: 0.5 }}>
+          <FormHelperText id={helperTextId} error={error} sx={{ mt: 0.5 }}>
             {helperText}
           </FormHelperText>
         )}

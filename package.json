@@ -17,6 +17,7 @@
     "lint": "eslint .",
     "typecheck": "yarn workspace @intks/ihoku-hooks run typecheck && yarn workspace @intks/ihoku-components run typecheck && yarn workspace @intks/ihoku-doc run typecheck",
     "test": "yarn workspace @intks/ihoku-hooks run test && yarn workspace @intks/ihoku-components run test",
+    "test:coverage": "yarn workspace @intks/ihoku-hooks run test:coverage && yarn workspace @intks/ihoku-components run test:coverage",
     "changeset": "changeset",
     "version-packages": "changeset version && yarn install",
     "release": "yarn build:ihoku-hooks && yarn build:ihoku-components && changeset publish"

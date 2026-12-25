@@ -50,6 +50,7 @@
     "lint": "eslint .",
     "typecheck": "tsc -p tsconfig.typecheck.json --noEmit --pretty false",
     "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
     "test:watch": "vitest"
   },
   "peerDependencies": {
@@ -64,6 +65,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "5.1.0",
+    "@vitest/coverage-v8": "^2.1.8",
     "jsdom": "^25.0.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

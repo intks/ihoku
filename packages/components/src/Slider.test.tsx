@@ -18,7 +18,7 @@ describe('Slider', () => {
       />,
     )
 
-    expect(screen.getByRole('slider')).toHaveAttribute('aria-valuenow', '40')
+    expect(screen.getByRole('slider', { name: 'Volume' })).toHaveAttribute('aria-valuenow', '40')
     expect(screen.getByText('Volume')).toBeInTheDocument()
     expect(screen.getByText('40 dB')).toBeInTheDocument()
     expect(screen.getByText('Adjust output')).toBeInTheDocument()

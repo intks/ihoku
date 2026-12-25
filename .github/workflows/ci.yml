@@ -27,8 +27,8 @@ jobs:
       - name: Typecheck
         run: yarn typecheck
 
-      - name: Unit tests
-        run: yarn test
+      - name: Unit tests and coverage
+        run: yarn test:coverage
 
       - name: Build workspaces
         run: yarn build

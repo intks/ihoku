@@ -48,7 +48,7 @@ describe('RadioGroup', () => {
       />,
     )
 
-    expect(screen.getByRole('radiogroup')).toBeInTheDocument()
+    expect(screen.getByRole('radiogroup', { name: 'Plan' })).toBeInTheDocument()
     expect(screen.getByText('Plan')).toBeInTheDocument()
     expect(screen.getByText('Choose one')).toBeInTheDocument()
     expect(screen.getByRole('radio', { name: 'Free' })).toBeChecked()

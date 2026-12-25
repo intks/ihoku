@@ -2,9 +2,11 @@ import { WebUiProviderDemo } from '../../components/demos/ProviderThemeDemos'
 
 # WebUiProvider
 
-`WebUiProvider` applies the ihoku MUI theme, CSS baseline, dialog context, and toast notifications. Wrap the application root with this provider before using library components.
+`WebUiProvider` applies the ihoku MUI theme, optional CSS baseline, dialog context, and toast notifications. Wrap the application root with this provider before using library components.
 
-`useDialogContext` reads the dialog counter from the same provider. `Dialog` itself does not increment that counter automatically; use the context when you need to track open dialogs, for example to lock body scroll.
+`Dialog` and `Drawer` register with the dialog counter while they are open, which locks body scroll. The lock is released when the overlay closes or unmounts, including during client-side route changes. Use `useDialogContext` when you need to read or adjust that counter yourself.
+
+Set `disableCssBaseline` when the host app already owns global `html`/`body` styles, such as this Nextra docs site.
 
 ## Import
 
@@ -46,6 +48,7 @@ export default function App() {
 | `children` | `ReactNode` | — | Application tree. |
 | `themeMode` | `'light' \| 'dark'` | `'light'` | Palette mode passed to `theme()`. |
 | `customPalette` | `CustomPalette` | — | Optional overrides for `primary`, `secondary`, `error`, `warning`, `info`, and `success`. |
+| `disableCssBaseline` | `boolean` | `false` | Skip MUI `CssBaseline` so the host app can keep its own global styles. |
 
 ### useDialogContext
 
@@ -54,7 +57,7 @@ Returns `DialogContextValue`:
 | Field | Type | Description |
 | --- | --- | --- |
 | `openedDialogCount` | `number` | Current dialog count. |
-| `increaseDialogCount` | `() => void` | Increment the count. Body scroll locks while the count is greater than 0. |
-| `decreaseDialogCount` | `() => void` | Decrement the count, never below 0. |
+| `increaseDialogCount` | `() => void` | Increment the count. Body scroll locks while the count is greater than 0. `Dialog` and `Drawer` call this automatically. |
+| `decreaseDialogCount` | `() => void` | Decrement the count, never below 0. Called automatically when those overlays close or unmount. |
 
 `useDialogContext` throws if it is called outside `WebUiProvider`.

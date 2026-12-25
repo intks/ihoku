@@ -6,6 +6,7 @@ import type { EmotionCache } from '@emotion/cache'
 import createEmotionServer from '@emotion/server/create-instance'
 
 import createEmotionCache from '../createEmotionCache'
+import { inter, jetbrainsMono } from '../fonts'
 
 interface EmotionDocumentProps extends DocumentInitialProps {
   emotionStyleTags: ReactElement[]
@@ -18,7 +19,7 @@ type DocsAppProps = AppProps & {
 export default class DocsDocument extends Document<EmotionDocumentProps> {
   render() {
     return (
-      <Html lang='en'>
+      <Html lang='en' className={`${inter.variable} ${jetbrainsMono.variable}`}>
         <Head>
           <meta name='emotion-insertion-point' content='' />
           {this.props.emotionStyleTags}

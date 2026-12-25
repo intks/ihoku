@@ -1,12 +1,18 @@
 import { createRef } from 'react'
 import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import Drawer from './Drawer'
 import { renderWithTheme } from './test/render'
 
 describe('Drawer', () => {
+  afterEach(() => {
+    document.body.style.overflow = ''
+    document.body.style.paddingRight = ''
+    document.documentElement.style.overflow = ''
+  })
+
   it('renders title, description, and labelled dialog semantics', () => {
     renderWithTheme(
       <Drawer open title='Filters' description='Narrow the current result set.' onClose={() => undefined}>
@@ -84,5 +90,19 @@ describe('Drawer', () => {
     )
 
     expect(ref.current).toBeInstanceOf(HTMLDivElement)
+  })
+
+  it('restores body scroll when an open drawer unmounts', () => {
+    document.body.style.overflow = 'auto'
+
+    const { unmount } = renderWithTheme(
+      <Drawer open title='Filters' onClose={() => undefined}>
+        Body
+      </Drawer>
+    )
+
+    expect(document.body.style.overflow).toBe('hidden')
+    unmount()
+    expect(document.body.style.overflow).toBe('auto')
   })
 })

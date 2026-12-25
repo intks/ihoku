@@ -63,7 +63,7 @@ export const WebUiProviderDemo = () => {
 
   return (
     <ComponentPreview title='Theme, dialog context, and toasts'>
-      <WebUiProvider themeMode={themeMode}>
+      <WebUiProvider themeMode={themeMode} disableCssBaseline>
         <Stack spacing={2}>
           <Stack direction='row' spacing={1}>
             <Button variant='outlined' onClick={handleToggleMode}>

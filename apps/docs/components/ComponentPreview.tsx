@@ -16,6 +16,8 @@ const ComponentPreview = ({ children, title }: ComponentPreviewProps) => {
         borderColor: 'divider',
         borderRadius: 2,
         bgcolor: 'background.paper',
+        color: 'text.primary',
+        fontFamily: (theme) => theme.typography.fontFamily,
       }}
     >
       {title ? (

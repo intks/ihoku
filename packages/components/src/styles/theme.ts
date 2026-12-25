@@ -81,7 +81,14 @@ export function responsiveFontSizes({ sm, md, lg }: { sm: number; md: number; lg
 }
 
 const typography = {
-  fontFamily: ['Noto Sans JP', 'Noto Sans TC', 'Inter', 'Noto Sans', 'sans-serif'].join(','),
+  fontFamily: [
+    'var(--font-inter, Inter)',
+    '-apple-system',
+    'BlinkMacSystemFont',
+    '"Segoe UI"',
+    'Roboto',
+    'sans-serif',
+  ].join(','),
   fontWeightRegular: 400,
   fontWeightMedium: 600,
   fontWeightBold: 700,

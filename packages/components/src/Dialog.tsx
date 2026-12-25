@@ -14,6 +14,7 @@ import {
 import { dialogClasses } from '@mui/material/Dialog'
 import Button from './Button'
 import type { ButtonProps } from './Button'
+import useOverlayScrollLock from './useOverlayScrollLock'
 
 export interface DialogActionProps extends ButtonProps {
   label: string
@@ -66,6 +67,8 @@ const Dialog = forwardRef<HTMLDivElement, DialogProps>(
   ) => {
     const titleId = useId()
     const descriptionId = useId()
+
+    useOverlayScrollLock(open)
 
     const handleClose: NonNullable<MuiDialogProps['onClose']> = (event, reason) => {
       if (!enabledBackdropClick && reason === 'backdropClick') {

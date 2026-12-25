@@ -7,6 +7,7 @@ import { Box, Drawer as MuiDrawer, Typography } from '@mui/material'
 import Button from './Button'
 import type { ButtonProps } from './Button'
 import IconButton from './IconButton'
+import useOverlayScrollLock from './useOverlayScrollLock'
 
 export interface DrawerActionProps extends ButtonProps {
   label: string
@@ -102,6 +103,8 @@ const Drawer = forwardRef<HTMLDivElement, DrawerProps>(
     const titleId = useId()
     const descriptionId = useId()
     const hasHeader = Boolean(title || description || !hideCloseButton)
+
+    useOverlayScrollLock(open)
     const paperSize: SxProps<Theme> = isHorizontalAnchor(anchor)
       ? { width, maxWidth: '100%' }
       : { height, maxHeight: '100%' }
@@ -130,6 +133,7 @@ const Drawer = forwardRef<HTMLDivElement, DrawerProps>(
         onClose={handleClose}
         ModalProps={{
           disableEscapeKeyDown,
+          disableScrollLock: true,
           ...ModalProps,
         }}
         slotProps={{

@@ -22,7 +22,7 @@ export { default as ToggleButtonGroup } from './ToggleButtonGroup'
 export type { ToggleButtonGroupProps } from './ToggleButtonGroup'
 export { ToastProvider, useToast } from './ToastProvider'
 export type { ToastProviderProps, ToastContextType, ToastMessage, AddToastProp } from './ToastProvider'
-export { default as WebUiProvider, useDialogContext } from './WebUiProvider'
+export { default as WebUiProvider, useDialogContext, DialogContext } from './WebUiProvider'
 export type { WebUiProviderProps, DialogContextValue, CustomPalette, ThemeMode } from './WebUiProvider'
 export { default as ActionPopover, ActionPopoverItem, ActionIconButton } from './ActionPopover'
 export type {

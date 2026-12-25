@@ -1,5 +1,7 @@
-import { PaginationProps, paginationItemClasses } from '@mui/material';
-import { alpha, Theme } from '@mui/material/styles';
+import type { PaginationProps} from '@mui/material';
+import { paginationItemClasses } from '@mui/material';
+import type { Components, Theme } from '@mui/material/styles';
+import { alpha } from '@mui/material/styles';
 
 // ----------------------------------------------------------------------
 
@@ -19,7 +21,7 @@ declare module '@mui/material/Pagination' {
   }
 }
 
-export default function Pagination(theme: Theme) {
+export default function Pagination(theme: Theme): Components<Theme> {
   const isLight = theme.palette.mode === 'light';
 
   const rootStyle = (ownerState: PaginationProps) => {

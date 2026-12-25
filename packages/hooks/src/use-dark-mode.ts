@@ -48,7 +48,7 @@ const useDarkMode = (options: UseDarkModeOptions = {}): [boolean, () => void] =>
   }, [isDark, storageKey]);
 
   const toggle = () => {
-    setIsDark((prev) => !prev);
+    setIsDark((prev: boolean) => !prev);
   };
 
   return [isDark, toggle];

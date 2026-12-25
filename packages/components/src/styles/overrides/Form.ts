@@ -1,5 +1,5 @@
 import { formLabelClasses } from '@mui/material';
-import { Theme } from '@mui/material/styles';
+import type { Theme } from '@mui/material/styles';
 
 export default function Card(theme: Theme) {
   return {

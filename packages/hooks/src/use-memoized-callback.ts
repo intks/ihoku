@@ -1,14 +1,15 @@
 import { useCallback, useRef } from 'react';
 
-const useMemoizedCallback = <T extends (...args: any[]) => any>(callback: T): T => {
+const useMemoizedCallback = <Args extends unknown[], Return>(
+  callback: (...args: Args) => Return,
+): ((...args: Args) => Return) => {
   const callbackRef = useRef(callback);
 
   callbackRef.current = callback;
 
-  return useCallback((...args: Parameters<T>) => {
+  return useCallback((...args: Args) => {
     return callbackRef.current(...args);
-  }, []) as T;
+  }, []);
 };
 
 export default useMemoizedCallback;
-

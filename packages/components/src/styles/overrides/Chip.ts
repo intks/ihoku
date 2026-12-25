@@ -1,5 +1,7 @@
-import { ChipProps, chipClasses } from '@mui/material';
-import { alpha, Theme } from '@mui/material/styles';
+import type { ChipProps} from '@mui/material';
+import { chipClasses } from '@mui/material';
+import type { Theme } from '@mui/material/styles';
+import { alpha } from '@mui/material/styles';
 
 const COLORS = ['primary', 'secondary', 'info', 'success', 'warning', 'error', 'aiInfo'] as const;
 

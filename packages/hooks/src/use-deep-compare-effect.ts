@@ -1,6 +1,6 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type DependencyList, type EffectCallback } from 'react';
 
-const isEqual = (a: any, b: any): boolean => {
+const isEqual = (a: unknown, b: unknown): boolean => {
   if (a === b) {
     return true;
   }
@@ -13,8 +13,10 @@ const isEqual = (a: any, b: any): boolean => {
     return false;
   }
 
-  const keysA = Object.keys(a);
-  const keysB = Object.keys(b);
+  const recordA = a as Record<string, unknown>;
+  const recordB = b as Record<string, unknown>;
+  const keysA = Object.keys(recordA);
+  const keysB = Object.keys(recordB);
 
   if (keysA.length !== keysB.length) {
     return false;
@@ -25,7 +27,7 @@ const isEqual = (a: any, b: any): boolean => {
       return false;
     }
 
-    if (!isEqual(a[key], b[key])) {
+    if (!isEqual(recordA[key], recordB[key])) {
       return false;
     }
   }
@@ -33,8 +35,8 @@ const isEqual = (a: any, b: any): boolean => {
   return true;
 };
 
-const useDeepCompareEffect = (effect: React.EffectCallback, deps: React.DependencyList) => {
-  const depsRef = useRef<React.DependencyList>();
+const useDeepCompareEffect = (effect: EffectCallback, deps: DependencyList) => {
+  const depsRef = useRef<DependencyList>();
   const signalRef = useRef(0);
 
   if (!isEqual(depsRef.current, deps)) {

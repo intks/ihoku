@@ -1,5 +1,6 @@
-import { CheckboxProps, SvgIcon, SvgIconProps } from '@mui/material';
-import { Theme } from '@mui/material/styles';
+import type { CheckboxProps, SvgIconProps } from '@mui/material';
+import { SvgIcon } from '@mui/material';
+import type { Theme } from '@mui/material/styles';
 //
 function CheckboxIcon(props: SvgIconProps) {
   return (

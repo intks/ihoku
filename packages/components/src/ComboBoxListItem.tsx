@@ -1,18 +1,16 @@
-import { ReactNode, forwardRef } from 'react';
+import type { ReactNode } from 'react';
+import { forwardRef } from 'react';
 
+import type { CheckboxProps, StackProps, TypographyProps, ListItemProps } from '@mui/material';
 import {
   ListItem as MuiListItem,
   Checkbox,
-  CheckboxProps,
   Stack,
-  StackProps,
   Typography,
-  TypographyProps,
-  ListItemProps,
   listItemClasses,
 } from '@mui/material';
 
-import { getTextEllipsis } from '../../utils/getTextEllipsis';
+import { getTextEllipsis } from './utils/getTextEllipsis';
 
 export const ComboBoxListItemStack = ({ children, ...others }: { children: ReactNode } & StackProps) => {
   return (

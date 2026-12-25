@@ -7,21 +7,23 @@
     "dev": "next dev -p 3000",
     "build": "next build",
     "start": "npx serve@latest out",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.json --noEmit --pretty false"
   },
   "dependencies": {
+    "@intks/ihoku-hooks": "*",
     "next": "^14.2.15",
-    "react-dom": "^18.2.0",
     "nextra": "3.1.0",
     "nextra-theme-docs": "3.1.0",
-    "@intks/ihoku-hooks": "*"
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
   },
   "devDependencies": {
     "@intks/ihoku-eslint-config": "*",
-    "@types/react": "^18.2.66",
-    "@types/react-dom": "^18.2.22",
     "@next/eslint-plugin-next": "^14.2.15",
-    "eslint-config-next": "^14.2.15",
-    "eslint": "^8.56.0"
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "eslint": "^8.56.0",
+    "eslint-config-next": "^14.2.15"
   }
 }

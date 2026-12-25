@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 export interface UseFetchOptions extends RequestInit {
   immediate?: boolean;
-  onSuccess?: (data: any) => void;
+  onSuccess?: (data: unknown) => void;
   onError?: (error: Error) => void;
 }
 
@@ -12,7 +12,7 @@ export interface UseFetchState<T> {
   loading: boolean;
 }
 
-const useFetch = <T = any>(
+const useFetch = <T = unknown>(
   url: string | null,
   options: UseFetchOptions = {},
 ): UseFetchState<T> & { refetch: () => Promise<void>; reset: () => void } => {

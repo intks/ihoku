@@ -1,5 +1,6 @@
-import { tabClasses, TabProps, TabsProps } from '@mui/material';
-import { Theme } from '@mui/material/styles';
+import type { TabProps, TabsProps } from '@mui/material';
+import { tabClasses } from '@mui/material';
+import type { Theme } from '@mui/material/styles';
 
 export default function Tabs(theme: Theme) {
   return {

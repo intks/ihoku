@@ -1,5 +1,6 @@
+import type {
+  TextFieldProps} from '@mui/material';
 import {
-  TextFieldProps,
   alpha,
   autocompleteClasses,
   filledInputClasses,
@@ -7,7 +8,7 @@ import {
   inputLabelClasses,
   outlinedInputClasses,
 } from '@mui/material';
-import { Theme } from '@mui/material/styles';
+import type { Theme } from '@mui/material/styles';
 
 import { GREY } from '../color';
 

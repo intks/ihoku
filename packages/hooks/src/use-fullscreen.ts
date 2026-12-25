@@ -14,16 +14,32 @@ export interface UseFullscreenReturn {
   toggle: () => Promise<void>;
 }
 
+interface VendorFullscreenDocument extends Document {
+  webkitFullscreenElement?: Element | null;
+  mozFullScreenElement?: Element | null;
+  msFullscreenElement?: Element | null;
+  webkitExitFullscreen?: () => Promise<void> | void;
+  mozCancelFullScreen?: () => Promise<void> | void;
+  msExitFullscreen?: () => Promise<void> | void;
+}
+
+interface VendorFullscreenElement extends HTMLElement {
+  webkitRequestFullscreen?: () => Promise<void> | void;
+  mozRequestFullScreen?: () => Promise<void> | void;
+  msRequestFullscreen?: () => Promise<void> | void;
+}
+
 const useFullscreen = (options: UseFullscreenOptions = {}): UseFullscreenReturn => {
   const { element, enabled = false, onEnter, onExit } = options;
   const [isFullscreen, setIsFullscreen] = useState(false);
 
   const handleFullscreenChange = useCallback(() => {
-    const isCurrentlyFullscreen = !!(
-      document.fullscreenElement ||
-      (document as any).webkitFullscreenElement ||
-      (document as any).mozFullScreenElement ||
-      (document as any).msFullscreenElement
+    const fullscreenDocument = document as VendorFullscreenDocument;
+    const isCurrentlyFullscreen = Boolean(
+      fullscreenDocument.fullscreenElement ||
+      fullscreenDocument.webkitFullscreenElement ||
+      fullscreenDocument.mozFullScreenElement ||
+      fullscreenDocument.msFullscreenElement
     );
     setIsFullscreen(isCurrentlyFullscreen);
   }, []);
@@ -47,17 +63,17 @@ const useFullscreen = (options: UseFullscreenOptions = {}): UseFullscreenReturn 
   }, [handleFullscreenChange]);
 
   const enter = useCallback(async () => {
-    const targetElement = element || document.documentElement;
+    const targetElement = (element || document.documentElement) as VendorFullscreenElement;
 
     try {
       if (targetElement.requestFullscreen) {
         await targetElement.requestFullscreen();
-      } else if ((targetElement as any).webkitRequestFullscreen) {
-        await (targetElement as any).webkitRequestFullscreen();
-      } else if ((targetElement as any).mozRequestFullScreen) {
-        await (targetElement as any).mozRequestFullScreen();
-      } else if ((targetElement as any).msRequestFullscreen) {
-        await (targetElement as any).msRequestFullscreen();
+      } else if (targetElement.webkitRequestFullscreen) {
+        await targetElement.webkitRequestFullscreen();
+      } else if (targetElement.mozRequestFullScreen) {
+        await targetElement.mozRequestFullScreen();
+      } else if (targetElement.msRequestFullscreen) {
+        await targetElement.msRequestFullscreen();
       }
       onEnter?.();
     } catch (error) {
@@ -66,15 +82,17 @@ const useFullscreen = (options: UseFullscreenOptions = {}): UseFullscreenReturn 
   }, [element, onEnter]);
 
   const exit = useCallback(async () => {
+    const fullscreenDocument = document as VendorFullscreenDocument;
+
     try {
-      if (document.exitFullscreen) {
-        await document.exitFullscreen();
-      } else if ((document as any).webkitExitFullscreen) {
-        await (document as any).webkitExitFullscreen();
-      } else if ((document as any).mozCancelFullScreen) {
-        await (document as any).mozCancelFullScreen();
-      } else if ((document as any).msExitFullscreen) {
-        await (document as any).msExitFullscreen();
+      if (fullscreenDocument.exitFullscreen) {
+        await fullscreenDocument.exitFullscreen();
+      } else if (fullscreenDocument.webkitExitFullscreen) {
+        await fullscreenDocument.webkitExitFullscreen();
+      } else if (fullscreenDocument.mozCancelFullScreen) {
+        await fullscreenDocument.mozCancelFullScreen();
+      } else if (fullscreenDocument.msExitFullscreen) {
+        await fullscreenDocument.msExitFullscreen();
       }
       onExit?.();
     } catch (error) {
@@ -102,4 +120,3 @@ const useFullscreen = (options: UseFullscreenOptions = {}): UseFullscreenReturn 
 };
 
 export default useFullscreen;
-

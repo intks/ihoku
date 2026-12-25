@@ -1,4 +1,5 @@
-import { alpha, Theme } from '@mui/material/styles';
+import type { Theme } from '@mui/material/styles';
+import { alpha } from '@mui/material/styles';
 
 export default function Avatar(theme: Theme) {
   return {

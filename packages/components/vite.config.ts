@@ -6,9 +6,13 @@ import dts from 'vite-plugin-dts'
 
 const packageJson = JSON.parse(readFileSync('./package.json', { encoding: 'utf-8' }))
 
-const globals = {
-  ...(packageJson?.dependencies || {}),
-}
+const externalPackages = [
+  'react',
+  'react-dom',
+  'react/jsx-runtime',
+  ...Object.keys(packageJson?.dependencies || {}),
+  ...Object.keys(packageJson?.peerDependencies || {}),
+]
 
 export default defineConfig(({ command }) => {
   const isLibrary = command === 'build'
@@ -19,19 +23,27 @@ export default defineConfig(({ command }) => {
         react(),
         dts({
           outDir: 'dist',
-          include: ['src/index.ts', 'src/hooks/**/*'],
-          exclude: ['src/**/*.test.ts', 'src/**/*.test.tsx'],
+          include: ['src'],
+          exclude: [
+            'src/**/*.test.ts',
+            'src/**/*.test.tsx',
+            'src/apiClient.ts',
+            'src/upload.tsx',
+            'src/ActionPopover.tsx',
+            'src/WebUiProvider.tsx',
+          ],
           tsconfigPath: './tsconfig.build.json',
         }),
       ],
       build: {
         lib: {
           entry: 'src/index.ts',
-          formats: ['es', 'cjs'],
-          fileName: (format) => `index.${format === 'es' ? 'mjs' : 'js'}`,
+          formats: ['es'],
+          fileName: () => 'index.mjs',
         },
         rollupOptions: {
-          external: ['react', 'react-dom', 'lodash', 'lodash-es', 'react/jsx-runtime', ...Object.keys(globals)],
+          external: (id) =>
+            externalPackages.some((pkg) => id === pkg || id.startsWith(`${pkg}/`)),
           output: {
             preserveModules: true,
             preserveModulesRoot: 'src',

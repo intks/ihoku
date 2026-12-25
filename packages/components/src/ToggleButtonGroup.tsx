@@ -1,25 +1,27 @@
-import { CSSProperties, ReactNode, useCallback, useEffect, useRef, useState } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
+import type {
+  ToggleButtonGroupProps as MuiToggleButtonGroupProps,
+  ToggleButtonProps as MuiToggleButtonProps,
+  SxProps,
+  Theme,
+} from '@mui/material';
 import {
   ToggleButtonGroup as MuiToggleButtonGroup,
   toggleButtonClasses,
-  ToggleButtonGroupProps as MuiToggleButtonGroupProps,
   ToggleButton,
-  ToggleButtonProps as MuiToggleButtonProps,
   Typography,
   Box,
   styled,
   alpha,
   Stack,
   SvgIcon,
-  SxProps,
-  Theme,
 } from '@mui/material';
 
-import { OutlineChevronLeft, OutlineChevronRight } from '@sphere/web-icons';
-
-import { theme } from '../../styles';
-import { IconButton } from '../icon-button';
+import IconButton from './IconButton';
+import { OutlineChevronLeft, OutlineChevronRight } from './icons';
+import { theme } from './styles';
 
 interface StyledToggleButtonGroupType extends MuiToggleButtonGroupProps {
   scrollable?: boolean;

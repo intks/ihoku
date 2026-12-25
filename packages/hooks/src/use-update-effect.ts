@@ -1,6 +1,6 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type DependencyList, type EffectCallback } from 'react';
 
-const useUpdateEffect = (effect: React.EffectCallback, deps?: React.DependencyList) => {
+const useUpdateEffect = (effect: EffectCallback, deps?: DependencyList) => {
   const isFirstMount = useRef(true);
 
   useEffect(() => {

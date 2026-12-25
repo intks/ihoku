@@ -16,13 +16,14 @@
     "dev:docs": "yarn workspace @intks/ihoku-doc run dev",
     "lint": "eslint .",
     "typecheck": "yarn workspace @intks/ihoku-hooks run typecheck && yarn workspace @intks/ihoku-components run typecheck && yarn workspace @intks/ihoku-doc run typecheck",
-    "test": "yarn workspace @intks/ihoku-hooks run test"
+    "test": "yarn workspace @intks/ihoku-hooks run test && yarn workspace @intks/ihoku-components run test"
   },
   "devDependencies": {
     "@intks/ihoku-eslint-config": "*",
     "@testing-library/dom": "^10.4.0",
     "@testing-library/jest-dom": "6.9.1",
     "@testing-library/react": "^16.1.0",
+    "@testing-library/user-event": "^14.5.2",
     "@types/node": "^24.6.0",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",

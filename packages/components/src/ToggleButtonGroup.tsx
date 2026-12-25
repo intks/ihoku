@@ -196,7 +196,7 @@ const ToggleButtonGroup = ({
     <Stack spacing={2} direction={isVertical ? 'column' : 'row'} alignItems="center">
       {scrollable && (
         <IconButton
-          aria-describedby="prev-toggle-button"
+          aria-label={isVertical ? 'Scroll up' : 'Scroll left'}
           size="small"
           onClick={handleClickPrevIcon}
           disabled={!showPrevIcon}
@@ -266,7 +266,7 @@ const ToggleButtonGroup = ({
       </StyledToggleButtonGroup>
       {scrollable && (
         <IconButton
-          aria-describedby="next-toggle-button"
+          aria-label={isVertical ? 'Scroll down' : 'Scroll right'}
           size="small"
           onClick={handleClickNextIcon}
           disabled={!showNextIcon}

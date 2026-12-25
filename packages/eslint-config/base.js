@@ -16,10 +16,6 @@ export default [
       "**/.next/**",
       "**/out/**",
       "**/coverage/**",
-      "packages/components/src/apiClient.ts",
-      "packages/components/src/upload.tsx",
-      "packages/components/src/ActionPopover.tsx",
-      "packages/components/src/WebUiProvider.tsx",
     ],
   },
 

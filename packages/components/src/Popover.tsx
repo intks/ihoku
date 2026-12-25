@@ -1,3 +1,5 @@
+import { forwardRef } from 'react'
+
 import type { PopoverProps as MuiPopoverProps } from '@mui/material'
 import { Popover as MuiPopover } from '@mui/material'
 
@@ -106,29 +108,34 @@ const getPosition = (
   }
 }
 
-const Popover = ({ children, placement = 'top-right', disabledArrow, sx, PaperProps, ...other }: PopoverProps) => {
-  const { style, anchorOrigin, transformOrigin } = getPosition(placement)
-  return (
-    <MuiPopover
-      anchorOrigin={anchorOrigin}
-      transformOrigin={transformOrigin}
-      PaperProps={{
-        sx: {
-          py: 1.5,
-          px: 1,
-          width: 200,
-          overflow: 'inherit',
-          ...style,
-          ...sx,
-        },
-        ...PaperProps,
-      }}
-      {...other}
-    >
-      {!disabledArrow && <StyledArrow placement={placement} />}
-      {children}
-    </MuiPopover>
-  )
-}
+const Popover = forwardRef<HTMLDivElement, PopoverProps>(
+  ({ children, placement = 'top-right', disabledArrow, sx, PaperProps, ...other }, ref) => {
+    const { style, anchorOrigin, transformOrigin } = getPosition(placement)
+    return (
+      <MuiPopover
+        ref={ref}
+        anchorOrigin={anchorOrigin}
+        transformOrigin={transformOrigin}
+        PaperProps={{
+          sx: {
+            py: 1.5,
+            px: 1,
+            width: 200,
+            overflow: 'inherit',
+            ...style,
+            ...sx,
+          },
+          ...PaperProps,
+        }}
+        {...other}
+      >
+        {!disabledArrow && <StyledArrow placement={placement} />}
+        {children}
+      </MuiPopover>
+    )
+  }
+)
+
+Popover.displayName = 'Popover'
 
 export default Popover

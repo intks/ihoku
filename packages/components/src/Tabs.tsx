@@ -5,20 +5,27 @@ import type { TabsProps as MuiTabsProps, TabProps as MuiTabProps, SxProps, Theme
 import { Tabs as MuiTabs, Tab, Stack } from '@mui/material'
 
 interface ContextProps {
+  name: string
   currentTab: string
   handleChange: (event: SyntheticEvent, tab: string) => void
 }
 
-const TabsContext = createContext<ContextProps>({} as ContextProps)
+const TabsContext = createContext<ContextProps | null>(null)
 
-export const useTabsContext = () => useContext(TabsContext)
+export const useTabsContext = () => {
+  const context = useContext(TabsContext)
+  if (!context) {
+    throw new Error('useTabsContext must be used within Tabs')
+  }
+  return context
+}
 
 export type TabOption = {
   value: string
   label?: string
 } & MuiTabProps
 
-type TabsProps = {
+export type TabsProps = {
   children: ReactNode
   name: string
   options: TabOption[]
@@ -35,10 +42,20 @@ type TabsProps = {
   endAction?: ReactElement
 } & MuiTabsProps
 
-const getA11yProps = (value: string) => {
+const getTabId = (name: string, value: string) => `${name}-tab-${value}`
+const getTabPanelId = (name: string, value: string) => `${name}-tabpanel-${value}`
+
+export const getTabA11yProps = (name: string, value: string) => {
   return {
-    id: `tab-${value}`,
-    'aria-controls': `tab-${value}`,
+    id: getTabId(name, value),
+    'aria-controls': getTabPanelId(name, value),
+  }
+}
+
+export const getTabPanelA11yProps = (name: string, value: string) => {
+  return {
+    id: getTabPanelId(name, value),
+    'aria-labelledby': getTabId(name, value),
   }
 }
 
@@ -66,7 +83,9 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(
 
     const handleChange = async (event: SyntheticEvent, tab: string) => {
       const result = await onChange?.(event, tab)
-      ;(result || result === undefined) && setCurrentTab(tab)
+      if (result || result === undefined) {
+        setCurrentTab(tab)
+      }
     }
 
     useEffect(() => {
@@ -75,6 +94,7 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(
     }, [tabValue])
 
     const context = {
+      name,
       currentTab,
       handleChange,
     }
@@ -94,8 +114,16 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(
             }}
             {...rest}
           >
-            {options.map(({ label, value, icon, ...rest }) => (
-              <Tab key={value} value={value} label={label} icon={icon} {...getA11yProps(value)} sx={tabSx} {...rest} />
+            {options.map(({ label, value, icon, ...optionRest }) => (
+              <Tab
+                key={value}
+                value={value}
+                label={label}
+                icon={icon}
+                {...getTabA11yProps(name, value)}
+                sx={tabSx}
+                {...optionRest}
+              />
             ))}
           </MuiTabs>
           {endAction}
@@ -106,5 +134,7 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(
     )
   }
 )
+
+Tabs.displayName = 'Tabs'
 
 export default Tabs

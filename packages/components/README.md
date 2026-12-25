@@ -12,6 +12,8 @@ yarn add @intks/ihoku-components @mui/material @emotion/react @emotion/styled
 pnpm add @intks/ihoku-components @mui/material @emotion/react @emotion/styled
 ```
 
+Wrap your app with `WebUiProvider` to apply the library theme, CSS baseline, and toast context.
+
 `react-hook-form` is required when using `RHFTextField` or `RHFComboBox`.
 
 ## Documentation

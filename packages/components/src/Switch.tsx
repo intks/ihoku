@@ -6,7 +6,20 @@ import { Switch as MuiSwitch, FormControlLabel, FormHelperText, FormControl } fr
 
 type SwitchBaseProps = Pick<
   MuiSwitchProps,
-  'checked' | 'defaultChecked' | 'disabled' | 'size' | 'color' | 'sx' | 'onChange' | 'required'
+  | 'checked'
+  | 'defaultChecked'
+  | 'disabled'
+  | 'size'
+  | 'color'
+  | 'sx'
+  | 'onChange'
+  | 'required'
+  | 'name'
+  | 'value'
+  | 'id'
+  | 'onBlur'
+  | 'onFocus'
+  | 'inputProps'
 >
 
 export interface SwitchProps extends SwitchBaseProps {

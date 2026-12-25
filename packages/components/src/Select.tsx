@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { forwardRef } from 'react'
+import { forwardRef, useId } from 'react'
 
 import type { SelectProps as MuiSelectProps } from '@mui/material'
 import { Select as MuiSelect, FormControl, FormLabel, FormHelperText, MenuItem, InputLabel } from '@mui/material'
@@ -17,6 +17,13 @@ type SelectBaseProps = Pick<
   | 'renderValue'
   | 'displayEmpty'
   | 'defaultValue'
+  | 'name'
+  | 'id'
+  | 'required'
+  | 'onBlur'
+  | 'onFocus'
+  | 'inputProps'
+  | 'MenuProps'
 >
 
 export interface SelectOption {
@@ -54,20 +61,40 @@ export interface SelectProps extends SelectBaseProps {
 
 const Select = forwardRef<HTMLDivElement, SelectProps>(
   (
-    { label, helperText, options, placeholder, floatingLabel = true, children, error, fullWidth = true, sx, ...others },
+    {
+      label,
+      helperText,
+      options,
+      placeholder,
+      floatingLabel = true,
+      children,
+      error,
+      fullWidth = true,
+      sx,
+      id,
+      ...others
+    },
     ref
   ) => {
-    const selectId = `select-${Math.random().toString(36).substr(2, 9)}`
+    const generatedId = useId()
+    const selectId = id ?? generatedId
     const labelId = `${selectId}-label`
+    const helperTextId = `${selectId}-helper-text`
 
     return (
-      <FormControl ref={ref} fullWidth={fullWidth} error={error} sx={sx}>
+      <FormControl ref={ref} fullWidth={fullWidth} error={error} sx={sx} required={others.required}>
         {floatingLabel && label && <InputLabel id={labelId}>{label}</InputLabel>}
-        {!floatingLabel && label && <FormLabel>{label}</FormLabel>}
+        {!floatingLabel && label && (
+          <FormLabel id={labelId} htmlFor={selectId}>
+            {label}
+          </FormLabel>
+        )}
         <MuiSelect
-          labelId={floatingLabel ? labelId : undefined}
+          id={selectId}
+          labelId={label ? labelId : undefined}
           label={floatingLabel ? label : undefined}
           displayEmpty={!!placeholder}
+          aria-describedby={helperText ? helperTextId : undefined}
           renderValue={
             placeholder
               ? (selected: unknown): ReactNode => {
@@ -92,7 +119,7 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(
               </MenuItem>
             ))}
         </MuiSelect>
-        {helperText && <FormHelperText>{helperText}</FormHelperText>}
+        {helperText && <FormHelperText id={helperTextId}>{helperText}</FormHelperText>}
       </FormControl>
     )
   }

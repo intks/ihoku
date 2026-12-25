@@ -6,15 +6,9 @@
     "declaration": true,
     "emitDeclarationOnly": true,
     "outDir": "dist",
-    "rootDir": "src"
+    "rootDir": "src",
+    "types": []
   },
   "include": ["src"],
-  "exclude": [
-    "src/apiClient.ts",
-    "src/upload.tsx",
-    "src/ActionPopover.tsx",
-    "src/WebUiProvider.tsx",
-    "src/**/*.test.ts",
-    "src/**/*.test.tsx"
-  ]
+  "exclude": ["src/**/*.test.ts", "src/**/*.test.tsx", "src/test/**"]
 }

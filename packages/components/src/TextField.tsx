@@ -71,7 +71,12 @@ const TextField = forwardRef<HTMLDivElement, TextFieldProps>(
 
               {isPassword && (
                 <InputAdornment position='end'>
-                  <IconButton onClick={handleToggleShowPassword} edge='end'>
+                  <IconButton
+                    onClick={handleToggleShowPassword}
+                    edge='end'
+                    aria-label={isShowPassword ? 'Hide password' : 'Show password'}
+                    aria-pressed={isShowPassword}
+                  >
                     <SvgIcon component={isShowPassword ? FillEye : FillEyeOff} />
                   </IconButton>
                 </InputAdornment>

@@ -32,7 +32,7 @@ interface ActionProps extends ToggleButtonProps {
   icon: ElementType;
 }
 
-interface ToggleButtonsProps<T> {
+export interface ToggleButtonsProps<T> {
   value: T;
   actions: ActionProps[];
   onChange: (value: T) => void;

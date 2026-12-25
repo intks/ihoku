@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { forwardRef } from 'react'
+import { forwardRef, useId } from 'react'
 
 import type { DialogProps as MuiDialogProps } from '@mui/material'
 import {
@@ -64,19 +64,28 @@ const Dialog = forwardRef<HTMLDivElement, DialogProps>(
     { open, onClose, width, title, subtitle, description, children, actions, sx, enabledBackdropClick, ...others },
     ref
   ) => {
-    const handleClose = (e: MouseEvent, reason: string) => {
-      if ((!enabledBackdropClick && reason === 'backdropClick') || reason === 'escapeKeyDown') {
-        e.preventDefault()
-      } else {
-        onClose()
+    const titleId = useId()
+    const descriptionId = useId()
+
+    const handleClose: NonNullable<MuiDialogProps['onClose']> = (event, reason) => {
+      if (!enabledBackdropClick && reason === 'backdropClick') {
+        if ('preventDefault' in event && typeof event.preventDefault === 'function') {
+          event.preventDefault()
+        }
+        return
       }
+
+      onClose()
     }
 
     return (
       <MuiDialog
+        ref={ref}
         open={open}
         role='dialog'
         fullWidth
+        aria-labelledby={title ? titleId : undefined}
+        aria-describedby={description ? descriptionId : undefined}
         sx={{
           [`& .${dialogClasses.paper}`]: {
             maxWidth: width ? width : '560px',
@@ -89,7 +98,7 @@ const Dialog = forwardRef<HTMLDivElement, DialogProps>(
         {...others}
       >
         {(title || subtitle) && (
-          <DialogTitle sx={{ display: 'flex', alignItems: 'center' }}>
+          <DialogTitle id={title ? titleId : undefined} sx={{ display: 'flex', alignItems: 'center' }}>
             <Box
               sx={{
                 flex: 1,
@@ -106,9 +115,9 @@ const Dialog = forwardRef<HTMLDivElement, DialogProps>(
           </DialogTitle>
         )}
 
-        <DialogContent dividers ref={ref}>
+        <DialogContent dividers>
           {description && (
-            <DialogContentText variant='body2' color='inherit' sx={{ mb: 3 }}>
+            <DialogContentText id={descriptionId} variant='body2' color='inherit' sx={{ mb: 3 }}>
               {description}
             </DialogContentText>
           )}
@@ -130,5 +139,7 @@ const Dialog = forwardRef<HTMLDivElement, DialogProps>(
     )
   }
 )
+
+Dialog.displayName = 'Dialog'
 
 export default Dialog

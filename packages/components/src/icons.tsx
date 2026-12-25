@@ -42,3 +42,9 @@ export const OutlineChevronRight = (props: SVGProps<SVGSVGElement>) => (
     <path d='M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z' />
   </svg>
 )
+
+export const OutlineMore = (props: SVGProps<SVGSVGElement>) => (
+  <svg {...iconProps} {...props}>
+    <path d='M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z' />
+  </svg>
+)

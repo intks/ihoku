@@ -6,7 +6,21 @@ import { Checkbox as MuiCheckbox, FormControlLabel, FormHelperText, FormControl 
 
 type CheckboxBaseProps = Pick<
   MuiCheckboxProps,
-  'checked' | 'defaultChecked' | 'disabled' | 'indeterminate' | 'size' | 'color' | 'sx' | 'onChange'
+  | 'checked'
+  | 'defaultChecked'
+  | 'disabled'
+  | 'indeterminate'
+  | 'size'
+  | 'color'
+  | 'sx'
+  | 'onChange'
+  | 'name'
+  | 'value'
+  | 'id'
+  | 'required'
+  | 'onBlur'
+  | 'onFocus'
+  | 'inputProps'
 >
 
 export interface CheckboxProps extends CheckboxBaseProps {

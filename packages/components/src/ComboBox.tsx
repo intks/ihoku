@@ -157,7 +157,7 @@ const CustomListbox = forwardRef<HTMLUListElement, CustomListboxProps>((props, r
   )
 })
 
-const ComboBox = forwardRef<HTMLLIElement, ComboBoxProps>(
+const ComboBox = forwardRef<HTMLDivElement, ComboBoxProps>(
   (
     {
       id,

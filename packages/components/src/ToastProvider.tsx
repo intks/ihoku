@@ -1,37 +1,38 @@
 import type { ReactNode } from 'react'
-import { createContext, useContext, useEffect, useState, useCallback } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 
 import type { AlertProps } from '@mui/material'
 import { Alert, Box, Grow, Snackbar, useTheme } from '@mui/material'
 import { v4 as uuidv4 } from 'uuid'
 
-interface ToastMessage {
+export interface ToastMessage {
   key: string
   message: string | ReactNode
   type: AlertProps['severity']
   duration?: number
 }
 
-interface AddToastProp {
+export interface AddToastProp {
   message: string | ReactNode
   type?: AlertProps['severity']
   key?: string
 }
 
-interface ToastContextType {
+export interface ToastContextType {
   addToast: ({ message, type, key }: AddToastProp) => void
   toastState: ToastMessage[]
 }
 
+export interface ToastProviderProps {
+  children: ReactNode
+}
+
 const AUTO_HIDE_DURATION = 5000
+const MAX_TOASTS = 10
 
-const ToastContext = createContext<ToastContextType>({
-  // addToast method intentionally left empty for now
-  addToast: () => {}, // eslint-disable-line @typescript-eslint/no-empty-function
-  toastState: [],
-})
+const ToastContext = createContext<ToastContextType | null>(null)
 
-const useToast = () => {
+export const useToast = () => {
   const context = useContext(ToastContext)
 
   if (!context) {
@@ -43,17 +44,24 @@ const useToast = () => {
 
 const Toast = ({ toast, onClose }: { toast: ToastMessage; onClose: () => void }) => {
   useEffect(() => {
-    if (toast?.duration) {
-      setTimeout(() => {
-        onClose()
-      }, toast?.duration)
+    if (!toast.duration) {
+      return
     }
-  }, [onClose, toast?.duration])
+
+    const timer = window.setTimeout(() => {
+      onClose()
+    }, toast.duration)
+
+    return () => {
+      window.clearTimeout(timer)
+    }
+  }, [onClose, toast.duration])
 
   return (
-    <Grow in={true} timeout={300}>
+    <Grow in timeout={300}>
       <Alert
         severity={toast.type}
+        role='status'
         sx={{
           overflowWrap: 'anywhere',
         }}
@@ -65,31 +73,29 @@ const Toast = ({ toast, onClose }: { toast: ToastMessage; onClose: () => void })
   )
 }
 
-const ToastProvider = ({ children }: { children: ReactNode }) => {
+const ToastProvider = ({ children }: ToastProviderProps) => {
   const theme = useTheme()
   const [toastState, setToastState] = useState<ToastMessage[]>([])
 
-  const addToast = useCallback(
-    ({ message, type = 'success', key }: AddToastProp) => {
-      const toastKey = key ? `${uuidv4()}-${key}` : uuidv4()
+  const addToast = useCallback(({ message, type = 'success', key }: AddToastProp) => {
+    const toastKey = key ? `${uuidv4()}-${key}` : uuidv4()
 
-      // Prevent duplicated toasts
-      if (toastState.find((toast) => toast.key === toastKey)) {
-        return
+    setToastState((prev) => {
+      if (prev.some((toast) => toast.key === toastKey)) {
+        return prev
       }
 
-      setToastState((prev) => {
-        const rest = prev.length < 10 ? prev : prev.slice(0, -1)
+      const rest = prev.length < MAX_TOASTS ? prev : prev.slice(0, -1)
 
-        return [{ message, type, duration: AUTO_HIDE_DURATION, key: toastKey }, ...rest]
-      })
-    },
-    [toastState]
-  )
+      return [{ message, type, duration: AUTO_HIDE_DURATION, key: toastKey }, ...rest]
+    })
+  }, [])
 
   const handleClose = useCallback((key: string) => {
     setToastState((prevState) => prevState.filter((toast) => toast.key !== key))
   }, [])
+
+  const value = useMemo(() => ({ addToast, toastState }), [addToast, toastState])
 
   return (
     <>
@@ -111,16 +117,18 @@ const ToastProvider = ({ children }: { children: ReactNode }) => {
           },
         }}
       >
-        <Box display='flex' flexDirection='column' gap={1}>
+        <Box display='flex' flexDirection='column' gap={1} aria-live='polite' aria-relevant='additions'>
           {toastState.map((toast) => (
             <Toast key={toast.key} toast={toast} onClose={() => handleClose(toast.key)} />
           ))}
         </Box>
       </Snackbar>
 
-      <ToastContext.Provider value={{ addToast, toastState }}>{children}</ToastContext.Provider>
+      <ToastContext.Provider value={value}>{children}</ToastContext.Provider>
     </>
   )
 }
 
-export { ToastProvider, useToast }
+ToastProvider.displayName = 'ToastProvider'
+
+export { ToastProvider }

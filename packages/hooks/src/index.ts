@@ -9,6 +9,7 @@ export { default as useClickOutside, type UseClickOutsideOptions } from './use-c
 export { default as useIntersectionObserver, type UseIntersectionObserverOptions } from './use-intersection-observer'
 export { default as useScroll, type ScrollPosition, type UseScrollOptions } from './use-scroll'
 export { default as useWindowSize, type WindowSize } from './use-window-size'
+export { default as useHover, type UseHoverReturn } from './use-hover'
 
 // State and responsive hooks
 export { default as useMediaQuery } from './use-media-query'
@@ -27,6 +28,7 @@ export { default as useTimeout, type UseTimeoutReturn } from './use-timeout'
 export { default as useInterval, type UseIntervalOptions } from './use-interval'
 export { default as useThrottle } from './use-throttle'
 export { default as useDebounce } from './use-debounce'
+export { default as useDebounceUpdateInput, type UseDebounceUpdateInputReturn } from './use-debounce-update-input'
 
 // Lifecycle hooks
 export { default as useMount } from './use-mount'
@@ -38,6 +40,12 @@ export { default as useIdle, type UseIdleOptions } from './use-idle'
 export { default as useGeolocation, type GeolocationPosition, type UseGeolocationOptions, type UseGeolocationReturn } from './use-geolocation'
 export { default as usePermission, type PermissionName, type PermissionState } from './use-permission'
 export { default as useFocus, type UseFocusOptions, type UseFocusReturn } from './use-focus'
+export {
+  default as useNavigationBlocker,
+  useBlockOnBeforeUnload,
+  type UseNavigationBlockerProps,
+  type UseNavigationBlockerOptions,
+} from './use-navigation-blocker'
 
 // Additional utility hooks
 export { default as useEventListener, type EventTarget, type UseEventListenerOptions } from './use-event-listener'

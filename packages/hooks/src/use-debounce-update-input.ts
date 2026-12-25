@@ -2,7 +2,7 @@ import { useState, useCallback } from 'react';
 
 import useDebounce from './use-debounce';
 
-interface UseDebounceUpdateInputReturn {
+export interface UseDebounceUpdateInputReturn {
   inputValue: string;
   debouncedValue: string;
   handleChangeInputValue: (value: string) => void;

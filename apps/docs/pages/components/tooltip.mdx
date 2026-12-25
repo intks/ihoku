@@ -1,0 +1,45 @@
+import { TooltipDemo } from '../../components/demos/NavigationDemos'
+
+# Tooltip
+
+A tooltip wrapper. If `disabled` is `true` or `title` is empty, the child is rendered without a tooltip.
+
+The child must be able to hold a ref, so wrap plain text in an element.
+
+## Import
+
+```ts
+import { Tooltip } from '@intks/ihoku-components'
+import type { TooltipProps } from '@intks/ihoku-components'
+```
+
+## Live demo
+
+<TooltipDemo />
+
+## Example
+
+```tsx
+import { Button, Tooltip } from '@intks/ihoku-components'
+
+export default function Example() {
+  return (
+    <Tooltip title='Create a new document' arrow>
+      <Button variant='contained'>Hover me</Button>
+    </Tooltip>
+  )
+}
+```
+
+## API
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `ReactNode` | — | Tooltip content. |
+| `children` | `ReactNode` | — | Trigger element. |
+| `disabled` | `boolean` | `false` | Renders children without a tooltip. |
+| `arrow` | `boolean` | `false` | Shows an arrow. |
+| `placement` | MUI placement | `'bottom'` | Tooltip position. |
+| `open` | `boolean` | — | Controlled visibility. |
+| `enterDelay` | `number` | — | Delay before showing. |
+| `leaveDelay` | `number` | — | Delay before hiding. |

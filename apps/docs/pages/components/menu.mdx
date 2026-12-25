@@ -1,0 +1,67 @@
+import { MenuDemo } from '../../components/demos/NavigationDemos'
+
+# Menu
+
+An anchored menu that can render `items` or custom children. Clicking an item also calls `onClose`.
+
+## Import
+
+```ts
+import { Menu } from '@intks/ihoku-components'
+import type { MenuProps, MenuItemProps } from '@intks/ihoku-components'
+```
+
+## Live demo
+
+<MenuDemo />
+
+## Example
+
+```tsx
+import { useState } from 'react'
+import { Button, Menu } from '@intks/ihoku-components'
+
+export default function Example() {
+  const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null)
+
+  return (
+    <>
+      <Button onClick={(event) => setAnchorEl(event.currentTarget)}>Open menu</Button>
+      <Menu
+        open={Boolean(anchorEl)}
+        anchorEl={anchorEl}
+        onClose={() => setAnchorEl(null)}
+        items={[
+          { label: 'Edit' },
+          { label: 'Delete', divider: true },
+        ]}
+      />
+    </>
+  )
+}
+```
+
+## API
+
+### MenuProps
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `open` | `boolean` | — | Whether the menu is visible. |
+| `anchorEl` | `HTMLElement \| null` | — | Anchor element. |
+| `onClose` | MUI menu close handler | — | Close handler. |
+| `items` | `MenuItemProps[]` | — | Generated menu items. |
+| `children` | `ReactNode` | — | Custom items. Overrides `items`. |
+| `anchorOrigin` | `{ vertical, horizontal }` | — | Anchor alignment. |
+| `transformOrigin` | `{ vertical, horizontal }` | — | Menu alignment. |
+
+### MenuItemProps
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `ReactNode` | — | Item text. |
+| `icon` | `ReactNode` | — | Leading icon. |
+| `onClick` | `(event) => void` | — | Click handler. |
+| `disabled` | `boolean` | `false` | Disables the item. |
+| `divider` | `boolean` | `false` | Shows a divider before the item when it is not first. |
+| `children` | `ReactNode` | — | Custom item content. |

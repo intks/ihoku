@@ -30,6 +30,11 @@ jobs:
       - name: Install deps
         run: yarn install --frozen-lockfile
 
+      - name: Build packages
+        run: |
+          yarn build:ihoku-hooks
+          yarn build:ihoku-components
+
       - name: Build docs (static export)
         working-directory: apps/docs
         env:

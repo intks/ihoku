@@ -1,0 +1,56 @@
+import { SliderDemo } from '../../components/demos/FormControlDemos'
+
+# Slider
+
+A slider with optional label, live value display, helper text, and custom value formatting. Range values are supported when `value` is an array.
+
+## Import
+
+```ts
+import { Slider } from '@intks/ihoku-components'
+import type { SliderProps } from '@intks/ihoku-components'
+```
+
+## Live demo
+
+<SliderDemo />
+
+## Example
+
+```tsx
+import { useState } from 'react'
+import { Slider } from '@intks/ihoku-components'
+
+export default function Example() {
+  const [volume, setVolume] = useState(40)
+
+  return (
+    <Slider
+      label='Volume'
+      value={volume}
+      showValue
+      onChange={(_event, value) => {
+        if (typeof value === 'number') setVolume(value)
+      }}
+    />
+  )
+}
+```
+
+## API
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `ReactNode` | — | Label above the slider. |
+| `value` | `number \| number[]` | — | Controlled value. |
+| `defaultValue` | `number \| number[]` | — | Uncontrolled initial value. |
+| `onChange` | MUI slider change handler | — | Fires while dragging. |
+| `onChangeCommitted` | MUI committed handler | — | Fires when the drag ends. |
+| `min` | `number` | `0` | Minimum value. |
+| `max` | `number` | `100` | Maximum value. |
+| `step` | `number` | `1` | Step increment. |
+| `showValue` | `boolean` | `false` | Shows the formatted value next to the label. |
+| `formatValue` | `(value: number \| number[]) => string` | — | Custom value formatter. |
+| `helperText` | `string` | — | Helper text. |
+| `error` | `boolean` | `false` | Error state. |
+| `disabled` | `boolean` | `false` | Disables the slider. |

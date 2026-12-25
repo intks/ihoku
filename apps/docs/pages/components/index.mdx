@@ -1,0 +1,35 @@
+# Components
+
+`@intks/ihoku-components` is a MUI-based React component library with the ihoku theme, form controls, feedback, and overlay patterns.
+
+Wrap your app with [`WebUiProvider`](/components/web-ui-provider) before rendering these components. Live demos on this site already run inside that provider.
+
+## Install
+
+```bash
+npm install @intks/ihoku-components @mui/material @emotion/react @emotion/styled
+```
+
+## Categories
+
+- **Provider & Theme**: `WebUiProvider`, `useDialogContext`, `theme`, `palette`, color tokens, `pxToRem` / `remToPx`
+- **Actions & Inputs**: `Button`, `IconButton`, `ToggleButtons`, `ToggleButtonGroup`, `TextField`, `InputAdornment`, `Select`, `ComboBox`, `Checkbox`, `Radio` / `RadioGroup`, `Switch`, `Slider`, `RHFTextField`, `RHFComboBox`
+- **Surfaces & Layout**: `Card`, `Paper`, `Divider`, `Stack`
+- **Feedback**: `Alert`, `Dialog`, `Snackbar`, `ToastProvider` / `useToast`, `LinearProgress` / `CircularProgress`, `Skeleton`
+- **Navigation & Overlays**: `Tabs` / `TabPanel`, `Menu`, `Popover`, `ActionPopover`, `Tooltip`
+- **Data Display**: `Avatar` / `AvatarGroup`, `Badge`, `Chip`
+
+## Quick start
+
+```tsx
+import { Button, TextField, WebUiProvider } from '@intks/ihoku-components'
+
+export default function App() {
+  return (
+    <WebUiProvider>
+      <TextField label='Email' />
+      <Button variant='contained'>Continue</Button>
+    </WebUiProvider>
+  )
+}
+```

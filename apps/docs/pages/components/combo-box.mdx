@@ -1,0 +1,66 @@
+import { ComboBoxDemo } from '../../components/demos/SelectComboBoxDemos'
+
+# ComboBox
+
+An autocomplete field for single or multiple option selection. Options use `{ label, value }` and can be grouped with `groupLabel`. Multiple mode supports select-all, free-solo entry, and custom rendering.
+
+## Import
+
+```ts
+import { ComboBox } from '@intks/ihoku-components'
+import type { ComboBoxProps, ComboBoxOption } from '@intks/ihoku-components'
+```
+
+## Live demo
+
+<ComboBoxDemo />
+
+## Example
+
+```tsx
+import { useState } from 'react'
+import { ComboBox } from '@intks/ihoku-components'
+import type { ComboBoxOption } from '@intks/ihoku-components'
+
+const options: ComboBoxOption[] = [
+  { label: 'Ada Lovelace', value: 'ada' },
+  { label: 'Grace Hopper', value: 'grace' },
+]
+
+export default function Example() {
+  const [value, setValue] = useState<ComboBoxOption | ComboBoxOption[] | null>(options[0])
+
+  return (
+    <ComboBox
+      id='owner'
+      label='Owner'
+      options={options}
+      value={value}
+      onFieldChange={setValue}
+    />
+  )
+}
+```
+
+## API
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `id` | `string` | — | Required input id. |
+| `options` | `ComboBoxOption[]` | — | Available options. |
+| `value` | `ComboBoxOption \| ComboBoxOption[] \| null` | — | Controlled value. |
+| `onFieldChange` | `(value: ComboBoxOption \| ComboBoxOption[]) => void` | — | Called with the normalized option value. |
+| `onChange` | Autocomplete change handler | — | Called with the original event and value. |
+| `label` | `string \| ReactNode` | — | Input label. |
+| `multiple` | `boolean` | `false` | Allow multiple selection. |
+| `hasSelectAll` | `boolean` | `false` | Adds an All option and treats the field as multiple. |
+| `freeSolo` | `boolean` | `false` | Allow values that are not in `options`. |
+| `placeholder` | `string` | `''` | Disabled placeholder option in the list. |
+| `inputPlaceholder` | `string` | — | Placeholder shown in the input. |
+| `helperText` | `ReactNode` | — | Helper text below the input. |
+| `loading` | `boolean` | `false` | Shows a loading indicator. |
+| `disabled` | `boolean` | `false` | Disables the field. |
+| `size` | `'medium' \| 'small'` | — | Input size. |
+| `disableClearable` | `boolean` | `false` | Hide the clear button. |
+
+`ComboBoxOption` is `{ label: string; value: string | number; groupLabel?: string; latestUpdated?: string; email?: string }`.

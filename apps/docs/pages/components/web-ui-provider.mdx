@@ -1,0 +1,60 @@
+import { WebUiProviderDemo } from '../../components/demos/ProviderThemeDemos'
+
+# WebUiProvider
+
+`WebUiProvider` applies the ihoku MUI theme, CSS baseline, dialog context, and toast notifications. Wrap the application root with this provider before using library components.
+
+`useDialogContext` reads the dialog counter from the same provider. `Dialog` itself does not increment that counter automatically; use the context when you need to track open dialogs, for example to lock body scroll.
+
+## Import
+
+```ts
+import { WebUiProvider, useDialogContext } from '@intks/ihoku-components'
+import type { WebUiProviderProps, DialogContextValue, CustomPalette, ThemeMode } from '@intks/ihoku-components'
+```
+
+## Live demo
+
+<WebUiProviderDemo />
+
+## Example
+
+```tsx
+import { Button, WebUiProvider, useDialogContext } from '@intks/ihoku-components'
+
+const DialogStatus = () => {
+  const { openedDialogCount } = useDialogContext()
+  return <span>Open dialogs: {openedDialogCount}</span>
+}
+
+export default function App() {
+  return (
+    <WebUiProvider themeMode='light'>
+      <DialogStatus />
+      <Button variant='contained'>Save</Button>
+    </WebUiProvider>
+  )
+}
+```
+
+## API
+
+### WebUiProviderProps
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` | — | Application tree. |
+| `themeMode` | `'light' \| 'dark'` | `'light'` | Palette mode passed to `theme()`. |
+| `customPalette` | `CustomPalette` | — | Optional overrides for `primary`, `secondary`, `error`, `warning`, `info`, and `success`. |
+
+### useDialogContext
+
+Returns `DialogContextValue`:
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `openedDialogCount` | `number` | Current dialog count. |
+| `increaseDialogCount` | `() => void` | Increment the count. Body scroll locks while the count is greater than 0. |
+| `decreaseDialogCount` | `() => void` | Decrement the count, never below 0. |
+
+`useDialogContext` throws if it is called outside `WebUiProvider`.

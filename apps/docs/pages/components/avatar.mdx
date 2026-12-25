@@ -1,0 +1,55 @@
+import { AvatarDemo } from '../../components/demos/DataDisplayDemos'
+
+# Avatar
+
+An avatar with named or numeric sizes. `AvatarGroup` stacks avatars and can limit how many are visible.
+
+## Import
+
+```ts
+import { Avatar, AvatarGroup } from '@intks/ihoku-components'
+import type { AvatarProps, AvatarGroupProps } from '@intks/ihoku-components'
+```
+
+## Live demo
+
+<AvatarDemo />
+
+## Example
+
+```tsx
+import { Avatar, AvatarGroup } from '@intks/ihoku-components'
+
+export default function Example() {
+  return (
+    <AvatarGroup max={3}>
+      <Avatar>AL</Avatar>
+      <Avatar>AT</Avatar>
+      <Avatar>GH</Avatar>
+      <Avatar>KJ</Avatar>
+    </AvatarGroup>
+  )
+}
+```
+
+## API
+
+### AvatarProps
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `'small' \| 'medium' \| 'large' \| number` | `'medium'` | Named sizes map to 32, 40, and 56 pixels. |
+| `customSize` | `number` | — | Explicit pixel size. Overrides `size`. |
+| `src` | `string` | — | Image URL. |
+| `alt` | `string` | — | Image alt text. |
+| `children` | `ReactNode` | — | Fallback content, usually initials. |
+| `variant` | `'circular' \| 'rounded' \| 'square'` | `'circular'` | Shape. |
+
+### AvatarGroupProps
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` | — | Avatar elements. |
+| `max` | `number` | — | Maximum visible avatars, including the overflow avatar. |
+| `total` | `number` | — | Total count used for the overflow label. |
+| `spacing` | `'small' \| 'medium' \| number` | `'medium'` | Overlap. Named values map to `-8` and `-12`. |

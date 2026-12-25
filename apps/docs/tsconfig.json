@@ -6,7 +6,12 @@
     "allowJs": true,
     "incremental": true,
     "resolveJsonModule": true,
-    "isolatedModules": true
+    "isolatedModules": true,
+    "baseUrl": ".",
+    "paths": {
+      "@intks/ihoku-components": ["../../packages/components/src/index.ts"],
+      "@intks/ihoku-hooks": ["../../packages/hooks/src/index.ts"]
+    }
   },
   "include": [
     "next-env.d.ts",

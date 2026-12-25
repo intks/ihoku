@@ -1,0 +1,41 @@
+import { SwitchDemo } from '../../components/demos/FormControlDemos'
+
+# Switch
+
+A switch with optional label, helper text, and error state.
+
+## Import
+
+```ts
+import { Switch } from '@intks/ihoku-components'
+import type { SwitchProps } from '@intks/ihoku-components'
+```
+
+## Live demo
+
+<SwitchDemo />
+
+## Example
+
+```tsx
+import { Switch } from '@intks/ihoku-components'
+
+export default function Example() {
+  return <Switch label='Notifications' defaultChecked helperText='Applies to this browser only' />
+}
+```
+
+## API
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `ReactNode` | — | Visible label. |
+| `helperText` | `string` | — | Helper text. |
+| `labelPlacement` | `'end' \| 'start' \| 'top' \| 'bottom'` | `'end'` | Label position. |
+| `error` | `boolean` | `false` | Error state. |
+| `checked` | `boolean` | — | Controlled checked state. |
+| `defaultChecked` | `boolean` | — | Uncontrolled initial state. |
+| `disabled` | `boolean` | `false` | Disables the control. |
+| `onChange` | `(event, checked) => void` | — | Change handler. |
+| `size` | `'small' \| 'medium'` | `'medium'` | Control size. |
+| `color` | MUI switch color | `'primary'` | Palette color. |

@@ -1,0 +1,42 @@
+import { SkeletonDemo } from '../../components/demos/FeedbackDemos'
+
+# Skeleton
+
+A loading placeholder. Use `lines` for multi-line text placeholders and `circular` for avatar-sized shapes.
+
+## Import
+
+```ts
+import { Skeleton } from '@intks/ihoku-components'
+import type { SkeletonProps } from '@intks/ihoku-components'
+```
+
+## Live demo
+
+<SkeletonDemo />
+
+## Example
+
+```tsx
+import { Skeleton } from '@intks/ihoku-components'
+
+export default function Example() {
+  return (
+    <>
+      <Skeleton circular height={40} />
+      <Skeleton lines={3} />
+    </>
+  )
+}
+```
+
+## API
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `'text' \| 'rectangular' \| 'rounded' \| 'circular'` | `'text'` | Shape. |
+| `lines` | `number` | `1` | Number of text lines. The last line is 80% width. |
+| `circular` | `boolean` | `false` | Forces the circular variant. |
+| `width` | `number \| string` | — | Placeholder width. |
+| `height` | `number \| string` | — | Placeholder height. |
+| `animation` | `'pulse' \| 'wave' \| false` | `'pulse'` | Loading animation. |

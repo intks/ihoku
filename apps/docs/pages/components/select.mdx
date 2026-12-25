@@ -1,0 +1,57 @@
+import { SelectDemo } from '../../components/demos/SelectComboBoxDemos'
+
+# Select
+
+A labeled select with helper text, placeholder support, and either a floating `InputLabel` or a static `FormLabel`.
+
+## Import
+
+```ts
+import { Select } from '@intks/ihoku-components'
+import type { SelectOption, SelectProps } from '@intks/ihoku-components'
+```
+
+## Live demo
+
+<SelectDemo />
+
+## Example
+
+```tsx
+import { useState } from 'react'
+import { Select } from '@intks/ihoku-components'
+
+export default function Example() {
+  const [role, setRole] = useState('editor')
+
+  return (
+    <Select
+      label='Role'
+      value={role}
+      onChange={(event) => setRole(String(event.target.value))}
+      options={[
+        { value: 'admin', label: 'Admin' },
+        { value: 'editor', label: 'Editor' },
+      ]}
+    />
+  )
+}
+```
+
+## API
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `string` | — | Field label. |
+| `options` | `SelectOption[]` | — | `{ value, label, disabled? }` items. |
+| `value` | MUI select value | — | Controlled value. |
+| `onChange` | MUI select change handler | — | Change handler. |
+| `helperText` | `string` | — | Helper text below the field. |
+| `placeholder` | `string` | — | Empty-state text. |
+| `floatingLabel` | `boolean` | `true` | Use a floating input label when `true`, otherwise a static form label. |
+| `error` | `boolean` | `false` | Error state. |
+| `fullWidth` | `boolean` | `true` | Stretch to the container width. |
+| `children` | `ReactNode` | — | Custom menu items. Overrides `options`. |
+| `multiple` | `boolean` | `false` | Allow multiple selection. |
+
+`SelectOption.value` is `string | number`.

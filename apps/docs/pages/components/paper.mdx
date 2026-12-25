@@ -1,0 +1,42 @@
+import { PaperDemo } from '../../components/demos/SurfaceDemos'
+
+# Paper
+
+A surface container with optional padding and a bordered variant that removes the shadow.
+
+## Import
+
+```ts
+import { Paper } from '@intks/ihoku-components'
+import type { PaperProps } from '@intks/ihoku-components'
+```
+
+## Live demo
+
+<PaperDemo />
+
+## Example
+
+```tsx
+import { Paper } from '@intks/ihoku-components'
+
+export default function Example() {
+  return (
+    <Paper padding={2} bordered>
+      Filters
+    </Paper>
+  )
+}
+```
+
+## API
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` | — | Surface content. |
+| `padding` | `number \| string` | — | Theme spacing or CSS padding. |
+| `bordered` | `boolean` | `false` | Adds a divider border and removes the shadow. |
+| `variant` | `'elevation' \| 'outlined'` | `'elevation'` | MUI paper variant. |
+| `elevation` | `number` | — | Shadow depth. |
+| `square` | `boolean` | `false` | Removes border radius. |
+| `sx` | `SxProps` | — | Additional styles. |

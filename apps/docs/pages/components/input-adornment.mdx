@@ -1,0 +1,45 @@
+import { InputAdornmentDemo } from '../../components/demos/TextFieldDemos'
+
+# InputAdornment
+
+An input adornment with extra layout options for multiline fields and error coloring.
+
+## Import
+
+```ts
+import { InputAdornment } from '@intks/ihoku-components'
+import type { InputAdornmentProps } from '@intks/ihoku-components'
+```
+
+## Live demo
+
+<InputAdornmentDemo />
+
+## Example
+
+```tsx
+import { InputAdornment, TextField } from '@intks/ihoku-components'
+
+export default function Example() {
+  return (
+    <TextField
+      label='Amount'
+      InputProps={{
+        endAdornment: <InputAdornment position='end'>USD</InputAdornment>,
+      }}
+    />
+  )
+}
+```
+
+## API
+
+`InputAdornmentProps` extends MUI `InputAdornmentProps`.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `position` | `'start' \| 'end'` | — | Placement inside the input. |
+| `children` | `ReactNode` | — | Adornment content. |
+| `multiline` | `boolean` | `false` | Aligns the adornment to the end of a multiline field. |
+| `error` | `boolean` | `false` | Colors nested typography with `error.main`. |
+| `sx` | `SxProps` | — | Additional styles. |

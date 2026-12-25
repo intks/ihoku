@@ -1,0 +1,61 @@
+import { ToastDemo } from '../../components/demos/FeedbackDemos'
+
+# Toast
+
+`ToastProvider` renders stacked alerts at the top of the viewport. `WebUiProvider` already includes `ToastProvider`, so most apps only need `useToast`.
+
+Toasts auto-hide after 5 seconds. At most 10 toasts are kept.
+
+## Import
+
+```ts
+import { ToastProvider, useToast } from '@intks/ihoku-components'
+import type { ToastProviderProps, ToastContextType, ToastMessage, AddToastProp } from '@intks/ihoku-components'
+```
+
+## Live demo
+
+<ToastDemo />
+
+## Example
+
+```tsx
+import { Button, useToast } from '@intks/ihoku-components'
+
+export default function Example() {
+  const { addToast } = useToast()
+
+  return (
+    <Button
+      variant='contained'
+      onClick={() => addToast({ message: 'Changes published', type: 'success' })}
+    >
+      Publish
+    </Button>
+  )
+}
+```
+
+If you are not using `WebUiProvider`, wrap the tree with `ToastProvider` and a MUI theme.
+
+## API
+
+### useToast
+
+Returns `ToastContextType`:
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `addToast` | `({ message, type?, key? }) => void` | Queue a toast. `type` defaults to `'success'`. |
+| `toastState` | `ToastMessage[]` | Currently visible toasts. |
+
+`useToast` throws if it is called outside `ToastProvider`.
+
+### ToastMessage
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `key` | `string` | Unique toast id. |
+| `message` | `string \| ReactNode` | Toast content. |
+| `type` | Alert severity | Visual status. |
+| `duration` | `number` | Auto-hide duration. |

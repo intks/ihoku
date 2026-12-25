@@ -11,12 +11,19 @@
     "typecheck": "tsc -p tsconfig.json --noEmit --pretty false"
   },
   "dependencies": {
+    "@emotion/cache": "^11.14.0",
+    "@emotion/react": "^11.14.0",
+    "@emotion/server": "^11.11.0",
+    "@emotion/styled": "^11.14.1",
+    "@intks/ihoku-components": "*",
     "@intks/ihoku-hooks": "*",
+    "@mui/material": "^7.3.5",
     "next": "^14.2.15",
     "nextra": "3.1.0",
     "nextra-theme-docs": "3.1.0",
     "react": "^18.2.0",
-    "react-dom": "^18.2.0"
+    "react-dom": "^18.2.0",
+    "react-hook-form": "^7.54.2"
   },
   "devDependencies": {
     "@intks/ihoku-eslint-config": "*",

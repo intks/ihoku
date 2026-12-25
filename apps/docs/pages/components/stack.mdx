@@ -1,0 +1,44 @@
+import { StackDemo } from '../../components/demos/SurfaceDemos'
+
+# Stack
+
+A flex layout helper. Set `useGap` to use CSS `gap` instead of MUI Stack spacing.
+
+## Import
+
+```ts
+import { Stack } from '@intks/ihoku-components'
+import type { StackProps } from '@intks/ihoku-components'
+```
+
+## Live demo
+
+<StackDemo />
+
+## Example
+
+```tsx
+import { Paper, Stack } from '@intks/ihoku-components'
+
+export default function Example() {
+  return (
+    <Stack direction='row' spacing={1}>
+      <Paper padding={1.5}>One</Paper>
+      <Paper padding={1.5}>Two</Paper>
+    </Stack>
+  )
+}
+```
+
+## API
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` | — | Stack items. |
+| `direction` | `'row' \| 'row-reverse' \| 'column' \| 'column-reverse'` | `'column'` | Flex direction. |
+| `spacing` | `number \| string` | `0` | Space between items. |
+| `useGap` | `boolean` | `false` | Use CSS gap instead of margin-based spacing. |
+| `gap` | `number \| string` | — | Gap value used when `useGap` is `true`. Falls back to `spacing`. |
+| `justifyContent` | CSS justify value | — | Main-axis alignment. |
+| `alignItems` | CSS align value | — | Cross-axis alignment. |
+| `flexWrap` | CSS wrap value | — | Wrapping behavior. |

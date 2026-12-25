@@ -1,0 +1,63 @@
+import { ActionPopoverDemo } from '../../components/demos/NavigationDemos'
+
+# ActionPopover
+
+A more-actions button that opens a popover menu. Items can include icons, nested `subActions`, and dividers. The component also exports `ActionPopoverItem` and `ActionIconButton`.
+
+## Import
+
+```ts
+import { ActionPopover, ActionPopoverItem, ActionIconButton } from '@intks/ihoku-components'
+import type {
+  ActionPopoverProps,
+  ActionPopoverItemProps,
+  ActionIconButtonProps,
+  ActionPopoverHandle,
+} from '@intks/ihoku-components'
+```
+
+## Live demo
+
+<ActionPopoverDemo />
+
+## Example
+
+```tsx
+import { ActionPopover } from '@intks/ihoku-components'
+
+export default function Example() {
+  return (
+    <ActionPopover
+      actions={[
+        { label: 'Edit', onClick: () => undefined },
+        { label: 'Delete', divider: true, onClick: () => undefined },
+      ]}
+    />
+  )
+}
+```
+
+## API
+
+### ActionPopoverProps
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `actions` | `ActionPopoverItemProps[]` | — | Menu items. |
+| `icon` | icon component | more icon | Trigger icon. |
+| `actionIcon` | `Partial<ActionIconButtonProps>` | — | Extra props for the trigger button. |
+| `popoverSx` | `SxProps` | — | Styles for the popover paper. |
+| `svgIconProps` | `SvgIconProps` | — | Props for the trigger icon. |
+
+The forwarded ref exposes `ActionPopoverHandle` with `isOpen`.
+
+### ActionPopoverItemProps
+
+Extends MUI `MenuItemProps`.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `ReactNode` | — | Item label. |
+| `icon` | `ElementType` | — | Leading icon component. |
+| `endComponent` | `ReactNode` | — | Trailing content. |
+| `subActions` | `ActionPopoverItemProps[]` | — | Nested submenu items. |

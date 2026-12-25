@@ -1,5 +1,9 @@
 # Getting Started
 
+ihoku ships two packages: React hooks and MUI-based UI components.
+
+## Hooks
+
 ```bash
 # Install via npm
 npm install @intks/ihoku-hooks
@@ -8,6 +12,11 @@ yarn add @intks/ihoku-hooks
 # or
 pnpm add @intks/ihoku-hooks
 ```
+
+Peer dependencies:
+
+- `react >= 18`
+- `react-dom >= 18`
 
 Usage example:
 
@@ -26,3 +35,46 @@ export default function Example() {
   )
 }
 ```
+
+## Components
+
+```bash
+# Install via npm
+npm install @intks/ihoku-components @mui/material @emotion/react @emotion/styled
+# or
+yarn add @intks/ihoku-components @mui/material @emotion/react @emotion/styled
+# or
+pnpm add @intks/ihoku-components @mui/material @emotion/react @emotion/styled
+```
+
+`RHFTextField` and `RHFComboBox` also require `react-hook-form`:
+
+```bash
+npm install react-hook-form
+```
+
+Peer dependencies:
+
+- `react >= 18`
+- `react-dom >= 18`
+- `@mui/material ^7`
+- `@emotion/react ^11`
+- `@emotion/styled ^11`
+- `react-hook-form ^7` (optional, required for RHF components)
+
+Wrap your application with `WebUiProvider`. It applies the ihoku theme, CSS baseline, dialog context, and toast notifications.
+
+```tsx
+import { Button, TextField, WebUiProvider } from '@intks/ihoku-components'
+
+export default function App() {
+  return (
+    <WebUiProvider themeMode='light'>
+      <TextField label='Name' />
+      <Button variant='contained'>Save</Button>
+    </WebUiProvider>
+  )
+}
+```
+
+Use `themeMode='dark'` for the dark palette, or pass `customPalette` to override primary, secondary, error, warning, info, or success colors.

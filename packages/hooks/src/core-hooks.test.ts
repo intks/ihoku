@@ -185,6 +185,24 @@ describe('core hooks', () => {
     expect(document.body.style.overflow).toBe('auto')
   })
 
+  it('useLockBodyScroll keeps overflow hidden until every concurrent lock is released', () => {
+    document.body.style.overflow = 'auto'
+    const first = renderHook(({ locked }) => useLockBodyScroll(locked), {
+      initialProps: { locked: true },
+    })
+    const second = renderHook(({ locked }) => useLockBodyScroll(locked), {
+      initialProps: { locked: true },
+    })
+
+    expect(document.body.style.overflow).toBe('hidden')
+
+    first.rerender({ locked: false })
+    expect(document.body.style.overflow).toBe('hidden')
+
+    second.unmount()
+    expect(document.body.style.overflow).toBe('auto')
+  })
+
   it('useFirstMountState is true only on the first render', () => {
     const { result, rerender } = renderHook(() => useFirstMountState())
     expect(result.current).toBe(true)

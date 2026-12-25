@@ -324,6 +324,19 @@ describe('DOM and interaction hooks', () => {
     rerender({ locked: true })
     unmount()
     expect(document.body.style.overflow).toBe('auto')
+    expect(document.documentElement.style.overflow).toBe('')
+  })
+
+  it('useLockBodyScroll restores overflow after overlapping locks unmount', () => {
+    document.body.style.overflow = 'scroll'
+    const first = renderHook(() => useLockBodyScroll(true))
+    const second = renderHook(() => useLockBodyScroll(true))
+
+    expect(document.body.style.overflow).toBe('hidden')
+    first.unmount()
+    expect(document.body.style.overflow).toBe('hidden')
+    second.unmount()
+    expect(document.body.style.overflow).toBe('scroll')
   })
 
   it('useTitle updates when the title changes and restores on unmount', () => {

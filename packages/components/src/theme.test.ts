@@ -9,6 +9,8 @@ describe('theme utilities', () => {
     expect(lightTheme.palette.mode).toBe('light')
     expect(lightTheme.palette.primary.main).toBe(PRIMARY.main)
     expect(lightTheme.customShadows.card).toBeTruthy()
+    expect(lightTheme.typography.fontFamily).toContain('Inter')
+    expect(lightTheme.typography.fontFamily).toContain('Segoe UI')
   })
 
   it('converts between rem and px', () => {

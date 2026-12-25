@@ -91,16 +91,29 @@ yarn dev:docs
 - `yarn lint` – run ESLint
 - `yarn typecheck` – run TypeScript checks for all workspaces
 - `yarn test` – run unit tests for hooks and components
+- `yarn changeset` – add a changeset for `@intks/ihoku-hooks` and/or `@intks/ihoku-components`
+- `yarn version-packages` – apply changesets, bump versions, and write changelogs
+- `yarn release` – build the publishable packages and run `changeset publish`
 
 ## Release Flow
 
-1. Update the version in `packages/hooks/package.json` or `packages/components/package.json`
-2. Build the package:
-   - `yarn build:ihoku-hooks`
-   - `yarn build:ihoku-components`
-3. Publish from the package directory:
-   - `cd packages/hooks && npm publish --access public`
-   - `cd packages/components && npm publish --access public`
+Releases are managed with [Changesets](https://github.com/changesets/changesets). Only `@intks/ihoku-hooks` and `@intks/ihoku-components` are published. `@intks/ihoku-doc` and `@intks/ihoku-eslint-config` stay private and are ignored.
+
+1. After changing a publishable package, run `yarn changeset` and commit the generated markdown file under `.changeset/`.
+2. Open a pull request as usual. When it lands on `main`, the Release workflow opens or updates a **Version Packages** pull request. That PR runs `yarn version-packages`, bumps versions, writes `CHANGELOG.md`, and consumes the pending changesets.
+3. Merge the Version Packages PR. The Release workflow then builds both packages and publishes them to npm.
+
+### GitHub secret for npm
+
+Publishing needs a repository secret named `NPM_TOKEN`:
+
+1. Create an npm access token that can publish `@intks/ihoku-hooks` and `@intks/ihoku-components`. Use a token that does not require 2FA on publish.
+2. In GitHub, open **Settings → Secrets and variables → Actions** and add `NPM_TOKEN`.
+3. Also enable **Settings → Actions → General → Workflow permissions → Allow GitHub Actions to create and approve pull requests**, so the Version Packages PR can be opened automatically.
+
+Until `NPM_TOKEN` is set, the Release workflow still creates or updates the Version Packages PR and skips npm publish. After the secret is added, merging that PR publishes the new versions.
+
+You can also start the Release workflow manually from the Actions tab (`workflow_dispatch`).
 
 ## License
 

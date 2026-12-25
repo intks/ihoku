@@ -16,9 +16,13 @@
     "dev:docs": "yarn workspace @intks/ihoku-doc run dev",
     "lint": "eslint .",
     "typecheck": "yarn workspace @intks/ihoku-hooks run typecheck && yarn workspace @intks/ihoku-components run typecheck && yarn workspace @intks/ihoku-doc run typecheck",
-    "test": "yarn workspace @intks/ihoku-hooks run test && yarn workspace @intks/ihoku-components run test"
+    "test": "yarn workspace @intks/ihoku-hooks run test && yarn workspace @intks/ihoku-components run test",
+    "changeset": "changeset",
+    "version-packages": "changeset version && yarn install",
+    "release": "yarn build:ihoku-hooks && yarn build:ihoku-components && changeset publish"
   },
   "devDependencies": {
+    "@changesets/cli": "^2.31.1",
     "@intks/ihoku-eslint-config": "*",
     "@testing-library/dom": "^10.4.0",
     "@testing-library/jest-dom": "6.9.1",

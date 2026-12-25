@@ -5,7 +5,7 @@ A hook to store and return the previous value of a variable. Useful for comparin
 ## Import
 
 ```ts
-import { usePrevious } from '@intks/ihoku'
+import { usePrevious } from '@intks/ihoku-hooks'
 ```
 
 ## API
@@ -26,7 +26,7 @@ usePrevious<T>(value: T): T | undefined
 
 ```tsx
 import { useState } from 'react'
-import { usePrevious } from '@intks/ihoku'
+import { usePrevious } from '@intks/ihoku-hooks'
 
 const Example = () => {
   const [count, setCount] = useState(0)

@@ -5,7 +5,7 @@ A hook that works like `useEffect`, but skips the first render. Useful when you 
 ## Import
 
 ```ts
-import { useUpdateEffect } from '@intks/ihoku'
+import { useUpdateEffect } from '@intks/ihoku-hooks'
 ```
 
 ## API
@@ -27,7 +27,7 @@ useUpdateEffect(effect: React.EffectCallback, deps?: React.DependencyList): void
 
 ```tsx
 import { useState } from 'react'
-import { useUpdateEffect } from '@intks/ihoku'
+import { useUpdateEffect } from '@intks/ihoku-hooks'
 
 const Example = () => {
   const [count, setCount] = useState(0)

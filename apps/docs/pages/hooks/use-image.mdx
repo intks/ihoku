@@ -5,7 +5,7 @@ A hook to track the loading state of an image. Useful for showing loading indica
 ## Import
 
 ```ts
-import { useImage } from '@intks/ihoku'
+import { useImage } from '@intks/ihoku-hooks'
 ```
 
 ## API
@@ -28,7 +28,7 @@ useImage(url: string | null): UseImageReturn
 ## Example
 
 ```tsx
-import { useImage } from '@intks/ihoku'
+import { useImage } from '@intks/ihoku-hooks'
 
 const Example = () => {
   const { loading, error, src } = useImage('https://example.com/image.jpg')

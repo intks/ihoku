@@ -5,7 +5,7 @@ A hook to merge multiple refs into a single ref callback. Useful when you need t
 ## Import
 
 ```ts
-import { useMergeRefs } from '@intks/ihoku'
+import { useMergeRefs } from '@intks/ihoku-hooks'
 ```
 
 ## API
@@ -26,7 +26,7 @@ useMergeRefs<T>(...refs: (React.Ref<T> | undefined)[]): React.RefCallback<T>
 
 ```tsx
 import { useRef } from 'react'
-import { useMergeRefs } from '@intks/ihoku'
+import { useMergeRefs } from '@intks/ihoku-hooks'
 
 const Example = () => {
   const ref1 = useRef<HTMLDivElement>(null)

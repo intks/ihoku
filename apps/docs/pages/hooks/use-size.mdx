@@ -5,7 +5,7 @@ A hook to track the size of an element using ResizeObserver. Automatically updat
 ## Import
 
 ```ts
-import { useSize } from '@intks/ihoku'
+import { useSize } from '@intks/ihoku-hooks'
 ```
 
 ## API
@@ -28,7 +28,7 @@ useSize<T extends HTMLElement = HTMLElement>(ref: RefObject<T>): Size
 
 ```tsx
 import { useRef } from 'react'
-import { useSize } from '@intks/ihoku'
+import { useSize } from '@intks/ihoku-hooks'
 
 const Example = () => {
   const ref = useRef<HTMLDivElement>(null)

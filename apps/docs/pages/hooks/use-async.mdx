@@ -5,7 +5,7 @@ A hook to handle asynchronous operations with loading, error, and data states. A
 ## Import
 
 ```ts
-import { useAsync } from '@intks/ihoku'
+import { useAsync } from '@intks/ihoku-hooks'
 ```
 
 ## API
@@ -34,7 +34,7 @@ useAsync<T, E = Error>(
 ## Example
 
 ```tsx
-import { useAsync } from '@intks/ihoku'
+import { useAsync } from '@intks/ihoku-hooks'
 
 const fetchUser = async () => {
   const response = await fetch('/api/user')

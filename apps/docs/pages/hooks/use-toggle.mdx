@@ -5,7 +5,7 @@ A hook to manage a boolean state with toggle, setTrue, and setFalse methods. Pro
 ## Import
 
 ```ts
-import { useToggle } from '@intks/ihoku'
+import { useToggle } from '@intks/ihoku-hooks'
 ```
 
 ## API
@@ -30,7 +30,7 @@ useToggle(initialValue?: boolean): UseToggleReturn
 ## Example
 
 ```tsx
-import { useToggle } from '@intks/ihoku'
+import { useToggle } from '@intks/ihoku-hooks'
 
 const Example = () => {
   const { value, toggle, setTrue, setFalse } = useToggle(false)

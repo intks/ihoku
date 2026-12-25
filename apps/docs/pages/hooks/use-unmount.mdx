@@ -5,7 +5,7 @@ A hook that runs a callback function when the component unmounts. Useful for cle
 ## Import
 
 ```ts
-import { useUnmount } from '@intks/ihoku'
+import { useUnmount } from '@intks/ihoku-hooks'
 ```
 
 ## API
@@ -26,7 +26,7 @@ useUnmount(callback: () => void): void
 
 ```tsx
 import { useState } from 'react'
-import { useUnmount } from '@intks/ihoku'
+import { useUnmount } from '@intks/ihoku-hooks'
 
 const Example = () => {
   const [mounted, setMounted] = useState(true)

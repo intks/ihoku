@@ -5,7 +5,7 @@ A hook to manage browser cookies. Provides methods to get, set, and remove cooki
 ## Import
 
 ```ts
-import { useCookie } from '@intks/ihoku'
+import { useCookie } from '@intks/ihoku-hooks'
 ```
 
 ## API
@@ -41,7 +41,7 @@ useCookie(name: string, initialValue?: string): {
 ## Example
 
 ```tsx
-import { useCookie } from '@intks/ihoku'
+import { useCookie } from '@intks/ihoku-hooks'
 
 const Example = () => {
   const { value, setCookie, removeCookie } = useCookie('theme', 'light')

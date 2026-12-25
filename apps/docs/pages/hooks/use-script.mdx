@@ -5,7 +5,7 @@ A hook to dynamically load external scripts. Handles loading states, errors, and
 ## Import
 
 ```ts
-import { useScript } from '@intks/ihoku'
+import { useScript } from '@intks/ihoku-hooks'
 ```
 
 ## API
@@ -33,7 +33,7 @@ useScript(src: string | null, options?: UseScriptOptions): UseScriptReturn
 ## Example
 
 ```tsx
-import { useScript } from '@intks/ihoku'
+import { useScript } from '@intks/ihoku-hooks'
 
 const Example = () => {
   const { loading, error, ready } = useScript('https://example.com/script.js', {

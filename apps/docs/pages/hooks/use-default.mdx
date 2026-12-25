@@ -5,7 +5,7 @@ A hook that returns a default value when the provided value is `null` or `undefi
 ## Import
 
 ```ts
-import { useDefault } from '@intks/ihoku'
+import { useDefault } from '@intks/ihoku-hooks'
 ```
 
 ## API
@@ -26,7 +26,7 @@ useDefault<T>(value: T | null | undefined, defaultValue: T): T
 ## Example
 
 ```tsx
-import { useDefault } from '@intks/ihoku'
+import { useDefault } from '@intks/ihoku-hooks'
 
 const Example = ({ name }: { name?: string }) => {
   const displayName = useDefault(name, 'Guest')

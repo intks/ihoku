@@ -5,7 +5,7 @@ A hook that returns a ref object that always holds the latest value. Useful for 
 ## Import
 
 ```ts
-import { useLatest } from '@intks/ihoku'
+import { useLatest } from '@intks/ihoku-hooks'
 ```
 
 ## API
@@ -26,7 +26,7 @@ useLatest<T>(value: T): MutableRefObject<T>
 
 ```tsx
 import { useEffect } from 'react'
-import { useLatest } from '@intks/ihoku'
+import { useLatest } from '@intks/ihoku-hooks'
 
 const Example = ({ count }: { count: number }) => {
   const latestCount = useLatest(count)

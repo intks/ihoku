@@ -5,7 +5,7 @@ A hook to manage dark mode state with automatic localStorage persistence and DOM
 ## Import
 
 ```ts
-import { useDarkMode } from '@intks/ihoku'
+import { useDarkMode } from '@intks/ihoku-hooks'
 ```
 
 ## API
@@ -28,7 +28,7 @@ useDarkMode(options?: UseDarkModeOptions): [boolean, () => void]
 ## Example
 
 ```tsx
-import { useDarkMode } from '@intks/ihoku'
+import { useDarkMode } from '@intks/ihoku-hooks'
 
 const Example = () => {
   const [isDark, toggle] = useDarkMode()

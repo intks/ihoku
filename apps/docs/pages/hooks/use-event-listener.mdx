@@ -5,7 +5,7 @@ A hook to add event listeners to DOM elements, window, or document. Automaticall
 ## Import
 
 ```ts
-import { useEventListener } from '@intks/ihoku'
+import { useEventListener } from '@intks/ihoku-hooks'
 ```
 
 ## API
@@ -37,7 +37,7 @@ useEventListener<K extends keyof WindowEventMap>(
 
 ```tsx
 import { useState } from 'react'
-import { useEventListener } from '@intks/ihoku'
+import { useEventListener } from '@intks/ihoku-hooks'
 
 const Example = () => {
   const [key, setKey] = useState('')
@@ -54,7 +54,7 @@ const Example = () => {
 
 ```tsx
 import { useRef } from 'react'
-import { useEventListener } from '@intks/ihoku'
+import { useEventListener } from '@intks/ihoku-hooks'
 
 const Example = () => {
   const buttonRef = useRef<HTMLButtonElement>(null)

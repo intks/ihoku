@@ -5,7 +5,7 @@ A hook that blocks navigation when there are unsaved changes. It prevents the us
 ## Import
 
 ```ts
-import { useNavigationBlocker } from '@intks/ihoku'
+import { useNavigationBlocker } from '@intks/ihoku-hooks'
 ```
 
 ## API
@@ -39,7 +39,7 @@ This hook currently implements `beforeunload` blocking. For React Router navigat
 
 ```tsx
 import { useState } from 'react'
-import { useNavigationBlocker } from '@intks/ihoku'
+import { useNavigationBlocker } from '@intks/ihoku-hooks'
 
 const Example = () => {
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false)

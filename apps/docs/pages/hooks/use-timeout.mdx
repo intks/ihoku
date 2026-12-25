@@ -5,7 +5,7 @@ A hook to set a timeout that can be cleared or reset. Useful for delayed actions
 ## Import
 
 ```ts
-import { useTimeout } from '@intks/ihoku'
+import { useTimeout } from '@intks/ihoku-hooks'
 ```
 
 ## API
@@ -29,7 +29,7 @@ useTimeout(callback: () => void, delay: number | null): UseTimeoutReturn
 
 ```tsx
 import { useState } from 'react'
-import { useTimeout } from '@intks/ihoku'
+import { useTimeout } from '@intks/ihoku-hooks'
 
 const Example = () => {
   const [message, setMessage] = useState('')

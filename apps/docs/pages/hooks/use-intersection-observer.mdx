@@ -5,7 +5,7 @@ A hook that uses the Intersection Observer API to detect when an element enters 
 ## Import
 
 ```ts
-import { useIntersectionObserver } from '@intks/ihoku'
+import { useIntersectionObserver } from '@intks/ihoku-hooks'
 ```
 
 ## API
@@ -32,7 +32,7 @@ useIntersectionObserver<T extends HTMLElement = HTMLElement>(
 ## Example
 
 ```tsx
-import { useIntersectionObserver } from '@intks/ihoku'
+import { useIntersectionObserver } from '@intks/ihoku-hooks'
 
 const Example = () => {
   const [ref, entry] = useIntersectionObserver({

@@ -5,7 +5,7 @@ A hook to query the status of a browser permission using the Permissions API. Us
 ## Import
 
 ```ts
-import { usePermission } from '@intks/ihoku'
+import { usePermission } from '@intks/ihoku-hooks'
 ```
 
 ## API
@@ -25,7 +25,7 @@ usePermission(permissionName: PermissionName): PermissionState
 ## Example
 
 ```tsx
-import { usePermission } from '@intks/ihoku'
+import { usePermission } from '@intks/ihoku-hooks'
 
 const Example = () => {
   const cameraPermission = usePermission('camera')

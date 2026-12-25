@@ -5,7 +5,7 @@ A hook to copy text to the clipboard with success/error states and automatic res
 ## Import
 
 ```ts
-import { useClipboard } from '@intks/ihoku'
+import { useClipboard } from '@intks/ihoku-hooks'
 ```
 
 ## API
@@ -30,7 +30,7 @@ useClipboard(options?: UseClipboardOptions): UseClipboardReturn
 ## Example
 
 ```tsx
-import { useClipboard } from '@intks/ihoku'
+import { useClipboard } from '@intks/ihoku-hooks'
 
 const Example = () => {
   const { copy, copied, error } = useClipboard({

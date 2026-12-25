@@ -5,7 +5,7 @@ A hook to detect the current responsive breakpoint. Uses media queries internall
 ## Import
 
 ```ts
-import { useBreakpoint } from '@intks/ihoku'
+import { useBreakpoint } from '@intks/ihoku-hooks'
 ```
 
 ## API
@@ -31,7 +31,7 @@ useBreakpoint(breakpoints?: BreakpointConfig): Breakpoint | null
 ## Example
 
 ```tsx
-import { useBreakpoint } from '@intks/ihoku'
+import { useBreakpoint } from '@intks/ihoku-hooks'
 
 const Example = () => {
   const breakpoint = useBreakpoint()
@@ -49,7 +49,7 @@ const Example = () => {
 ## Example with custom breakpoints
 
 ```tsx
-import { useBreakpoint } from '@intks/ihoku'
+import { useBreakpoint } from '@intks/ihoku-hooks'
 
 const Example = () => {
   const breakpoint = useBreakpoint({

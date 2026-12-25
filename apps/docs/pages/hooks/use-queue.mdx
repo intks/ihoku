@@ -5,7 +5,7 @@ A hook to manage a queue (FIFO - First In First Out) data structure. Useful for 
 ## Import
 
 ```ts
-import { useQueue } from '@intks/ihoku'
+import { useQueue } from '@intks/ihoku-hooks'
 ```
 
 ## API
@@ -31,7 +31,7 @@ useQueue<T>(initialQueue?: T[]): UseQueueReturn<T>
 ## Example
 
 ```tsx
-import { useQueue } from '@intks/ihoku'
+import { useQueue } from '@intks/ihoku-hooks'
 
 const Example = () => {
   const { queue, enqueue, dequeue, peek, size } = useQueue<number>()

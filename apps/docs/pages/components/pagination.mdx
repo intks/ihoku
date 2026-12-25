@@ -1,0 +1,56 @@
+import { PaginationDemo } from '../../components/demos/NewComponentDemos'
+
+# Pagination
+
+Page navigation wrapping MUI `Pagination`. The ihoku theme adds a `soft` variant and extra status colors.
+
+## Import
+
+```ts
+import { Pagination } from '@intks/ihoku-components'
+import type { PaginationProps } from '@intks/ihoku-components'
+```
+
+## Live demo
+
+<PaginationDemo />
+
+## Example
+
+```tsx
+import { useState } from 'react'
+import { Pagination } from '@intks/ihoku-components'
+
+export default function Example() {
+  const [page, setPage] = useState(1)
+
+  return (
+    <Pagination
+      count={8}
+      page={page}
+      onChange={(_event, nextPage) => setPage(nextPage)}
+      showFirstButton
+      showLastButton
+    />
+  )
+}
+```
+
+## API
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `count` | `number` | `1` | Total number of pages. |
+| `page` | `number` | — | Current page in controlled mode. |
+| `defaultPage` | `number` | `1` | Initial page in uncontrolled mode. |
+| `onChange` | `(event, page) => void` | — | Fired when the page changes. |
+| `size` | `'small' \| 'medium' \| 'large'` | `'medium'` | Control size. |
+| `color` | `'primary' \| 'secondary' \| 'standard' \| 'info' \| 'success' \| 'warning' \| 'error'` | `'primary'` | Active color. Extra colors come from the ihoku theme. |
+| `variant` | `'text' \| 'outlined' \| 'soft'` | `'text'` | Visual style. `soft` is provided by the theme override. |
+| `shape` | `'circular' \| 'rounded'` | `'circular'` | Item shape. |
+| `showFirstButton` | `boolean` | `false` | Shows the first-page button. |
+| `showLastButton` | `boolean` | `false` | Shows the last-page button. |
+| `disabled` | `boolean` | `false` | Disables every control. |
+| `siblingCount` | `number` | `1` | Pages beside the current page. |
+| `boundaryCount` | `number` | `1` | Pages at the start and end. |
+| `sx` | `SxProps` | — | Additional styles. |

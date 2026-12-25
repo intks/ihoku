@@ -206,15 +206,17 @@ const ComboBox = forwardRef<HTMLDivElement, ComboBoxProps>(
     }
 
     const renderOptions = (
-      props: HTMLAttributes<HTMLLIElement>,
+      props: HTMLAttributes<HTMLLIElement> & { key?: string },
       option: Option,
       state: AutocompleteRenderOptionState
     ) => {
+      const { key, ...optionProps } = props
+
       if (placeholder && option.value === placeholderOption.value) {
         return (
           <MuiListItem
-            {...props}
-            key={option.value}
+            {...optionProps}
+            key={key ?? option.value}
             aria-disabled
             sx={{
               [`&.${listItemClasses.root}`]: {
@@ -234,7 +236,8 @@ const ComboBox = forwardRef<HTMLDivElement, ComboBoxProps>(
         return (
           <Fragment key={allOption.value}>
             <ComboBoxListItem
-              {...props}
+              {...optionProps}
+              key={key}
               aria-selected={isSelectAll}
               onClick={() => {
                 onAllOptionChange?.(isSelectAll ? [] : options)
@@ -251,12 +254,12 @@ const ComboBox = forwardRef<HTMLDivElement, ComboBoxProps>(
         )
 
       if (renderOption) {
-        return renderOption(props, option, state)
+        return renderOption(optionProps, option, state)
       }
 
       if (hasSelectAll || multiple) {
         return (
-          <ComboBoxListItem {...props} key={props.id}>
+          <ComboBoxListItem {...optionProps} key={key ?? optionProps.id}>
             <ComboBoxListItemStack>
               <ComboBoxListItemCheckBox checked={state.selected} />
               <ComboBoxListItemLabel label={option.label} />
@@ -266,7 +269,7 @@ const ComboBox = forwardRef<HTMLDivElement, ComboBoxProps>(
       }
 
       return (
-        <li {...props} key={props.id}>
+        <li {...optionProps} key={key ?? optionProps.id}>
           <ComboBoxListItemStack>
             <ComboBoxListItemLabel label={option.label} />
           </ComboBoxListItemStack>
@@ -387,14 +390,17 @@ const ComboBox = forwardRef<HTMLDivElement, ComboBoxProps>(
           )
         }
         popupIcon={<OutlineChevronDown />}
-        renderGroup={(params: AutocompleteRenderGroupParams) => (
-          <ComboBoxGroup {...params} headerSx={groupLabelSx} itemSx={groupItemSx} />
-        )}
+        renderGroup={(params: AutocompleteRenderGroupParams) => {
+          const { key, ...groupProps } = params
+          return <ComboBoxGroup key={key} {...groupProps} headerSx={groupLabelSx} itemSx={groupItemSx} />
+        }}
         ListboxComponent={CustomListbox}
         ListboxProps={ListboxProps}
-        renderOption={(props: HTMLAttributes<HTMLLIElement>, option: Option, state: AutocompleteRenderOptionState) =>
-          renderOptions(props, option, state)
-        }
+        renderOption={(
+          props: HTMLAttributes<HTMLLIElement> & { key?: string },
+          option: Option,
+          state: AutocompleteRenderOptionState,
+        ) => renderOptions(props, option, state)}
         clearIcon={clearIcon}
         sx={{
           ...sx,

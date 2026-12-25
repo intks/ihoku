@@ -16,6 +16,7 @@ export default [
       "**/.next/**",
       "**/out/**",
       "**/coverage/**",
+      "**/next-env.d.ts",
     ],
   },
 

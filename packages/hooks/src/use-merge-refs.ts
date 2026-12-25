@@ -1,4 +1,4 @@
-import { useCallback, type MutableRefObject, type Ref, type RefCallback } from 'react';
+import { useCallback, type Ref, type RefCallback, type RefObject } from 'react';
 
 const useMergeRefs = <T>(...refs: (Ref<T> | undefined)[]): RefCallback<T> => {
   return useCallback(
@@ -7,7 +7,7 @@ const useMergeRefs = <T>(...refs: (Ref<T> | undefined)[]): RefCallback<T> => {
         if (typeof ref === 'function') {
           ref(node);
         } else if (ref != null) {
-          (ref as MutableRefObject<T | null>).current = node;
+          (ref as RefObject<T | null>).current = node;
         }
       }
     },

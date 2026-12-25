@@ -13,7 +13,7 @@ import { useClickOutside } from '@intks/ihoku-hooks'
 ```ts
 useClickOutside<T extends HTMLElement = HTMLElement>(
   options: UseClickOutsideOptions
-): RefObject<T>
+): RefObject<T | null>
 ```
 
 **Parameters**
@@ -23,7 +23,7 @@ useClickOutside<T extends HTMLElement = HTMLElement>(
 
 **Returns**
 
-- Returns a `RefObject<T>` that should be attached to the element you want to detect clicks outside of.
+- Returns a `RefObject<T | null>` that should be attached to the element you want to detect clicks outside of.
 
 ## Example
 

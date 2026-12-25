@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 
 const useWhyDidYouUpdate = (name: string, props: Record<string, unknown>): void => {
-  const previousProps = useRef<Record<string, unknown>>();
+  const previousProps = useRef<Record<string, unknown> | undefined>(undefined);
 
   useEffect(() => {
     if (previousProps.current) {

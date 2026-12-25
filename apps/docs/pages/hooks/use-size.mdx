@@ -11,12 +11,12 @@ import { useSize } from '@intks/ihoku-hooks'
 ## API
 
 ```ts
-useSize<T extends HTMLElement = HTMLElement>(ref: RefObject<T>): Size
+useSize<T extends HTMLElement = HTMLElement>(ref: RefObject<T | null>): Size
 ```
 
 **Parameters**
 
-- **ref**: `RefObject<T>` - Required. A ref to the element to observe.
+- **ref**: `RefObject<T | null>` - Required. A ref to the element to observe.
 
 **Returns**
 

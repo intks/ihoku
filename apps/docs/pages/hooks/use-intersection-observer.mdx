@@ -13,7 +13,7 @@ import { useIntersectionObserver } from '@intks/ihoku-hooks'
 ```ts
 useIntersectionObserver<T extends HTMLElement = HTMLElement>(
   options?: UseIntersectionObserverOptions
-): [RefObject<T>, IntersectionObserverEntry | null]
+): [RefObject<T | null>, IntersectionObserverEntry | null]
 ```
 
 **Parameters**
@@ -26,7 +26,7 @@ useIntersectionObserver<T extends HTMLElement = HTMLElement>(
 **Returns**
 
 - Returns a tuple `[ref, entry]`:
-  - **ref**: `RefObject<T>` - Ref to attach to the element you want to observe.
+  - **ref**: `RefObject<T | null>` - Ref to attach to the element you want to observe.
   - **entry**: `IntersectionObserverEntry | null` - The intersection observer entry containing information about the element's visibility.
 
 ## Example

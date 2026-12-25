@@ -42,13 +42,17 @@ export default {
   toast: 'Toast',
   progress: 'Progress',
   skeleton: 'Skeleton',
+  'empty-state': 'EmptyState',
   '-- Navigation & Overlays': {
     type: 'separator',
     title: 'Navigation & Overlays',
   },
   tabs: 'Tabs',
+  breadcrumbs: 'Breadcrumbs',
+  pagination: 'Pagination',
   menu: 'Menu',
   popover: 'Popover',
+  drawer: 'Drawer',
   'action-popover': 'ActionPopover',
   tooltip: 'Tooltip',
   '-- Data Display': {

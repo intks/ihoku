@@ -5,7 +5,7 @@ A hook that works like `useState`, but prevents state updates after the componen
 ## Import
 
 ```ts
-import { useSafeState } from '@intks/ihoku'
+import { useSafeState } from '@intks/ihoku-hooks'
 ```
 
 ## API
@@ -25,7 +25,7 @@ useSafeState<T>(initialState: T | (() => T)): [T, (newState: T | ((prev: T) => T
 ## Example
 
 ```tsx
-import { useSafeState } from '@intks/ihoku'
+import { useSafeState } from '@intks/ihoku-hooks'
 
 const Example = () => {
   const [data, setData] = useSafeState<string | null>(null)

@@ -2,7 +2,12 @@ import { useCallback, useRef } from 'react';
 
 import useDisclosure from './use-disclosure';
 
-const useHover = (delay = 0) => {
+export interface UseHoverReturn {
+  ref: (node: Element | null) => void;
+  isHover: boolean;
+}
+
+const useHover = (delay = 0): UseHoverReturn => {
   const { isOpen: isHover, onOpen, onClose } = useDisclosure();
   const previousNode = useRef<Element | null>(null);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);

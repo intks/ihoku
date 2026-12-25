@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useRef, useState, type MouseEvent, type TouchEvent } from 'react';
 
 export interface UseLongPressOptions {
   threshold?: number;
@@ -8,11 +8,11 @@ export interface UseLongPressOptions {
 }
 
 export interface UseLongPressReturn {
-  onMouseDown: (e: React.MouseEvent) => void;
-  onMouseUp: (e: React.MouseEvent) => void;
-  onMouseLeave: (e: React.MouseEvent) => void;
-  onTouchStart: (e: React.TouchEvent) => void;
-  onTouchEnd: (e: React.TouchEvent) => void;
+  onMouseDown: (e: MouseEvent) => void;
+  onMouseUp: (e: MouseEvent) => void;
+  onMouseLeave: (e: MouseEvent) => void;
+  onTouchStart: (e: TouchEvent) => void;
+  onTouchEnd: (e: TouchEvent) => void;
 }
 
 const useLongPress = (
@@ -25,7 +25,7 @@ const useLongPress = (
   const targetRef = useRef<EventTarget | null>(null);
 
   const start = useCallback(
-    (event: React.MouseEvent | React.TouchEvent) => {
+    (_event: MouseEvent | TouchEvent) => {
       if (onStart) {
         onStart();
       }
@@ -41,7 +41,7 @@ const useLongPress = (
   );
 
   const clear = useCallback(
-    (event: React.MouseEvent | React.TouchEvent, shouldTriggerClick = true) => {
+    (_event: MouseEvent | TouchEvent, shouldTriggerClick = true) => {
       if (timeoutRef.current) {
         clearTimeout(timeoutRef.current);
       }
@@ -54,26 +54,25 @@ const useLongPress = (
   );
 
   return {
-    onMouseDown: (e: React.MouseEvent) => {
+    onMouseDown: (e: MouseEvent) => {
       e.preventDefault();
       targetRef.current = e.target;
       start(e);
     },
-    onMouseUp: (e: React.MouseEvent) => {
+    onMouseUp: (e: MouseEvent) => {
       clear(e);
     },
-    onMouseLeave: (e: React.MouseEvent) => {
+    onMouseLeave: (e: MouseEvent) => {
       clear(e, false);
     },
-    onTouchStart: (e: React.TouchEvent) => {
+    onTouchStart: (e: TouchEvent) => {
       targetRef.current = e.target;
       start(e);
     },
-    onTouchEnd: (e: React.TouchEvent) => {
+    onTouchEnd: (e: TouchEvent) => {
       clear(e);
     },
   };
 };
 
 export default useLongPress;
-

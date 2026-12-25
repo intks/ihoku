@@ -5,7 +5,7 @@ A hook to track the state of a CSS media query. Useful for responsive design and
 ## Import
 
 ```ts
-import { useMediaQuery } from '@intks/ihoku'
+import { useMediaQuery } from '@intks/ihoku-hooks'
 ```
 
 ## API
@@ -26,7 +26,7 @@ useMediaQuery(query: string, defaultValue?: boolean): boolean
 ## Example
 
 ```tsx
-import { useMediaQuery } from '@intks/ihoku'
+import { useMediaQuery } from '@intks/ihoku-hooks'
 
 const Example = () => {
   const isMobile = useMediaQuery('(max-width: 768px)')

@@ -5,7 +5,7 @@ A hook to manage WebSocket connections with automatic reconnection support. Hand
 ## Import
 
 ```ts
-import { useWebSocket } from '@intks/ihoku'
+import { useWebSocket } from '@intks/ihoku-hooks'
 ```
 
 ## API
@@ -38,7 +38,7 @@ useWebSocket(url: string | null, options?: UseWebSocketOptions): UseWebSocketRet
 ## Example
 
 ```tsx
-import { useWebSocket } from '@intks/ihoku'
+import { useWebSocket } from '@intks/ihoku-hooks'
 
 const Example = () => {
   const { send, status, lastMessage, error } = useWebSocket('ws://localhost:8080', {

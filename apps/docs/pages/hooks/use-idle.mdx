@@ -5,7 +5,7 @@ A hook to detect when the user is idle (no mouse, keyboard, or touch activity). 
 ## Import
 
 ```ts
-import { useIdle } from '@intks/ihoku'
+import { useIdle } from '@intks/ihoku-hooks'
 ```
 
 ## API
@@ -27,7 +27,7 @@ useIdle(options?: UseIdleOptions): boolean
 ## Example
 
 ```tsx
-import { useIdle } from '@intks/ihoku'
+import { useIdle } from '@intks/ihoku-hooks'
 
 const Example = () => {
   const isIdle = useIdle({ timeout: 5000 })

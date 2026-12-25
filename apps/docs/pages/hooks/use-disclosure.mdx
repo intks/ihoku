@@ -10,7 +10,7 @@ The `useDisclosure` hook is designed to provide an easy and efficient way to han
 ## API
 
 ```ts
-const { isOpen, open, close, toggle } = useDisclosure(options)
+const { isOpen, onOpen, onClose, onToggle } = useDisclosure(options)
 ```
 
 - **options.isOpen**: Initial state (default `false`)
@@ -20,7 +20,7 @@ const { isOpen, open, close, toggle } = useDisclosure(options)
 ## Example
 
 ```tsx
-import { useDisclosure } from '@intks/ihoku'
+import { useDisclosure } from '@intks/ihoku-hooks'
 
 const Example = () => {
   const { isOpen, onOpen, onToggle } = useDisclosure()

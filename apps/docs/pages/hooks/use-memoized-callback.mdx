@@ -5,7 +5,7 @@ A hook that returns a memoized callback function that always uses the latest ver
 ## Import
 
 ```ts
-import { useMemoizedCallback } from '@intks/ihoku'
+import { useMemoizedCallback } from '@intks/ihoku-hooks'
 ```
 
 ## API
@@ -28,7 +28,7 @@ useMemoizedCallback<T extends (...args: any[]) => any>(
 
 ```tsx
 import { useState } from 'react'
-import { useMemoizedCallback } from '@intks/ihoku'
+import { useMemoizedCallback } from '@intks/ihoku-hooks'
 
 const Example = () => {
   const [count, setCount] = useState(0)

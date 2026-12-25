@@ -43,9 +43,9 @@ const useScript = (src: string | null, options: UseScriptOptions = {}): UseScrip
         onLoad?.();
       };
 
-      script.onerror = (error) => {
+      script.onerror = (event) => {
         setState({ loading: false, error: new Error(`Failed to load script: ${src}`), ready: false });
-        onError?.(error);
+        onError?.(event instanceof Event ? event : new Event('error'));
       };
 
       document.body.appendChild(script);

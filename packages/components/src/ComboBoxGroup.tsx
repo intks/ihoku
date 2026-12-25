@@ -1,6 +1,7 @@
-import { AutocompleteRenderGroupParams, SxProps, Theme, styled } from '@mui/material';
+import type { AutocompleteRenderGroupParams, SxProps, Theme } from '@mui/material';
+import { styled } from '@mui/material';
 
-import { theme } from '../../styles';
+import { theme } from './styles';
 
 export type ComboBoxRenderGroupProps = {
   headerSx?: SxProps<Theme>;

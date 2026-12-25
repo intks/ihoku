@@ -8,7 +8,7 @@ export interface UseCookieOptions {
   sameSite?: 'strict' | 'lax' | 'none';
 }
 
-const useCookie = (name: string, initialValue: string = '') => {
+const useCookie = (name: string, initialValue = '') => {
   const [value, setValue] = useState<string>(() => {
     if (typeof document === 'undefined') {
       return initialValue;

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import type { Control } from 'react-hook-form'
+import type { Control, FieldValues } from 'react-hook-form'
 import { useController } from 'react-hook-form'
 
 import type { SxProps, Theme, AutocompleteRenderInputParams } from '@mui/material'
@@ -9,7 +9,7 @@ import ComboBox from './ComboBox'
 import ComboBoxInput from './ComboBoxInput'
 
 export interface RHFComboBoxProps extends Omit<ComboBoxProps, 'id' | 'value'> {
-  control: Control<any>
+  control: Control<FieldValues>
   name: string
   required?: boolean
   helperText?: ReactNode

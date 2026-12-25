@@ -26,3 +26,5 @@ dev-dist
 
 .next
 out
+*.tsbuildinfo
+coverage

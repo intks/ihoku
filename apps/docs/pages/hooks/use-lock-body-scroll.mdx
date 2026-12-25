@@ -5,7 +5,7 @@ A hook to lock the body scroll when a modal or overlay is open. Automatically re
 ## Import
 
 ```ts
-import { useLockBodyScroll } from '@intks/ihoku'
+import { useLockBodyScroll } from '@intks/ihoku-hooks'
 ```
 
 ## API
@@ -26,7 +26,7 @@ useLockBodyScroll(locked: boolean): void
 
 ```tsx
 import { useState } from 'react'
-import { useLockBodyScroll } from '@intks/ihoku'
+import { useLockBodyScroll } from '@intks/ihoku-hooks'
 
 const Example = () => {
   const [isOpen, setIsOpen] = useState(false)

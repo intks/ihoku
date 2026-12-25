@@ -10,7 +10,7 @@ export interface UseAsyncOptions {
   immediate?: boolean;
 }
 
-const useAsync = <T, E = Error>(
+const useAsync = <T>(
   asyncFunction: () => Promise<T>,
   options: UseAsyncOptions = {},
 ): UseAsyncState<T> & { execute: () => Promise<void>; reset: () => void } => {

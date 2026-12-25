@@ -1,26 +1,26 @@
-# @intks/ihoku
+# @intks/ihoku-hooks
 
 A collection of useful React hooks built with TypeScript.
 
 ## Installation
 
 ```bash
-npm install @intks/ihoku
+npm install @intks/ihoku-hooks
 # or
-yarn add @intks/ihoku
+yarn add @intks/ihoku-hooks
 # or
-pnpm add @intks/ihoku
+pnpm add @intks/ihoku-hooks
 ```
 
 ## Quick Example
 
 ```tsx
-import { useDisclosure } from '@intks/ihoku'
+import { useDisclosure } from '@intks/ihoku-hooks'
 
 function Example() {
-  const { isOpen, toggle } = useDisclosure()
+  const { isOpen, onToggle } = useDisclosure()
   return (
-    <button onClick={toggle}>
+    <button onClick={onToggle}>
       {isOpen ? 'Close' : 'Open'}
     </button>
   )
@@ -34,6 +34,7 @@ For detailed API documentation and examples, please visit: [ihoku Documentation]
 ## Peer Dependencies
 
 - `react >= 18`
+- `react-dom >= 18`
 
 ## License
 

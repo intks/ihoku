@@ -24,7 +24,7 @@ import {
   SvgIcon,
 } from '@mui/material'
 
-import { OutlineAdd, OutlineChevronDown } from '@sphere/web-icons'
+import { OutlineAdd, OutlineChevronDown } from './icons'
 
 import ComboBoxGroup from './ComboBoxGroup'
 import ComboBoxInput from './ComboBoxInput'
@@ -60,7 +60,11 @@ export interface ComboBoxProps {
   onAllOptionChange?: (options: Option[]) => void
   onChange?: (event: SyntheticEvent, value: Option | Option[]) => void
   renderInput?: (params: AutocompleteRenderInputParams) => ReactNode
-  renderOption?: (props: any, option: Option, state: AutocompleteRenderOptionState) => ReactNode
+  renderOption?: (
+    props: HTMLAttributes<HTMLLIElement>,
+    option: Option,
+    state: AutocompleteRenderOptionState
+  ) => ReactNode
   hasSelectAll?: boolean
   placeholder?: string
   multiple?: boolean
@@ -85,7 +89,7 @@ export interface ComboBoxProps {
   clearIcon?: ReactNode | null
   filterOptions?: (options: Option[], state: FilterOptionsState<Option>) => Option[]
   onInputChange?: (event: SyntheticEvent, newInputValue: string, reason: string) => void
-  renderTags?: (value: any[], getTagProps: AutocompleteRenderGetTagProps) => React.ReactNode
+  renderTags?: (value: Option[], getTagProps: AutocompleteRenderGetTagProps) => ReactNode
   onOpen?: ((event: SyntheticEvent<Element, Event>) => void) | undefined
   onClose?: ((event: SyntheticEvent<Element, Event>) => void) | undefined
 }
@@ -277,25 +281,47 @@ const ComboBox = forwardRef<HTMLLIElement, ComboBoxProps>(
     }
 
     // Note: If the value is a array, it is included the new added option at this time.
-    const handleChange = (event: SyntheticEvent, value: Option | Option[]) => {
+    const toOption = (item: Option | string): Option =>
+      typeof item === 'string' ? { label: item, value: item } : item
+
+    const handleChange = (
+      event: SyntheticEvent,
+      value: Option | string | (Option | string)[] | null
+    ) => {
+      if (value == null) {
+        return
+      }
+
+      if (typeof value === 'string') {
+        const option = toOption(value)
+        onFieldChange?.(option)
+        onChange?.(event, option)
+        return
+      }
+
       if (Array.isArray(value)) {
         const inputValue = value.at(-1)
         if (inputValue && typeof inputValue === 'string') {
-          const hasDuplicated = value
-            .slice(0, -1)
-            .some((option) => (typeof option === 'object' ? option.value === inputValue : option === inputValue))
+          const previousOptions = value.slice(0, -1).map(toOption)
+          const hasDuplicated = previousOptions.some((option) => option.value === inputValue)
 
           // if current value already has a same option as the lastTime, maintain original field value.
           if (hasDuplicated) {
-            onFieldChange?.(value.slice(0, -1))
+            onFieldChange?.(previousOptions)
             return
           }
 
           // New added option(inputValue) from freeSolo input
-          onFieldChange?.([...value.slice(0, -1), { label: inputValue, value: inputValue }])
-          onChange?.(event, [...value.slice(0, -1), { label: inputValue, value: inputValue }])
+          const nextValue = [...previousOptions, toOption(inputValue)]
+          onFieldChange?.(nextValue)
+          onChange?.(event, nextValue)
           return
         }
+
+        const nextValue = value.map(toOption)
+        onFieldChange?.(nextValue)
+        onChange?.(event, nextValue)
+        return
       }
 
       onFieldChange?.(value)
@@ -345,7 +371,6 @@ const ComboBox = forwardRef<HTMLLIElement, ComboBoxProps>(
             noOptionsText
           )
         }
-        // @ts-ignore
         onChange={handleChange}
         {...(hasSelectAll &&
           isSelectAll && {

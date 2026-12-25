@@ -8,27 +8,38 @@
     "apps/*"
   ],
   "scripts": {
-    "build": "yarn workspaces foreach -pt run build",
+    "build": "yarn build:ihoku-hooks && yarn build:ihoku-components && yarn build:docs",
     "build:ihoku-hooks": "yarn workspace @intks/ihoku-hooks run build",
+    "build:ihoku-components": "yarn workspace @intks/ihoku-components run build",
     "build:docs": "yarn workspace @intks/ihoku-doc run build",
     "start:docs": "yarn workspace @intks/ihoku-doc run start",
     "dev:docs": "yarn workspace @intks/ihoku-doc run dev",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "typecheck": "yarn workspace @intks/ihoku-hooks run typecheck && yarn workspace @intks/ihoku-components run typecheck && yarn workspace @intks/ihoku-doc run typecheck",
+    "test": "yarn workspace @intks/ihoku-hooks run test"
   },
   "devDependencies": {
+    "@intks/ihoku-eslint-config": "*",
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/jest-dom": "6.9.1",
+    "@testing-library/react": "^16.1.0",
     "@types/node": "^24.6.0",
-    "@types/react": "^19.1.16",
-    "@types/react-dom": "^19.1.9",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
     "@typescript-eslint/eslint-plugin": "^7.0.0",
     "@typescript-eslint/parser": "^7.0.0",
-    "typescript-eslint": "8.46.3",
+    "@vitest/coverage-v8": "^2.1.8",
     "eslint": "^8.56.0",
     "eslint-plugin-react-hooks": "^4.6.0",
     "eslint-plugin-react-refresh": "^0.4.5",
     "globals": "^16.4.0",
-    "typescript": "~5.5.4"
+    "jsdom": "^25.0.1",
+    "typescript": "~5.7.3",
+    "typescript-eslint": "8.46.3",
+    "vitest": "^2.1.8"
   },
   "dependencies": {
-    "react": "^18.2.0"
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
   }
 }

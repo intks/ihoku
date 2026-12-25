@@ -1,5 +1,5 @@
-import { PaperProps } from '@mui/material';
-import { Theme } from '@mui/material/styles';
+import type { PaperProps } from '@mui/material';
+import type { Theme } from '@mui/material/styles';
 
 export default function Paper(theme: Theme) {
   return {

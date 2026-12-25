@@ -5,7 +5,7 @@ A hook to read file contents using the FileReader API. Supports multiple reading
 ## Import
 
 ```ts
-import { useFileReader } from '@intks/ihoku'
+import { useFileReader } from '@intks/ihoku-hooks'
 ```
 
 ## API
@@ -32,7 +32,7 @@ useFileReader(options?: UseFileReaderOptions): UseFileReaderReturn
 ## Example
 
 ```tsx
-import { useFileReader } from '@intks/ihoku'
+import { useFileReader } from '@intks/ihoku-hooks'
 
 const Example = () => {
   const { result, loading, error, read } = useFileReader({
@@ -60,7 +60,7 @@ const Example = () => {
 ## Example with image preview
 
 ```tsx
-import { useFileReader } from '@intks/ihoku'
+import { useFileReader } from '@intks/ihoku-hooks'
 
 const Example = () => {
   const { result, read } = useFileReader({

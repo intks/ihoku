@@ -5,7 +5,7 @@ A hook to get the user's current geolocation using the Geolocation API. Handles 
 ## Import
 
 ```ts
-import { useGeolocation } from '@intks/ihoku'
+import { useGeolocation } from '@intks/ihoku-hooks'
 ```
 
 ## API
@@ -32,7 +32,7 @@ useGeolocation(options?: UseGeolocationOptions): UseGeolocationReturn
 ## Example
 
 ```tsx
-import { useGeolocation } from '@intks/ihoku'
+import { useGeolocation } from '@intks/ihoku-hooks'
 
 const Example = () => {
   const { position, error, loading, getPosition } = useGeolocation({

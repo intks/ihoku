@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 
 export interface UseQueueReturn<T> {
   queue: T[];
@@ -11,29 +11,34 @@ export interface UseQueueReturn<T> {
 
 const useQueue = <T>(initialQueue: T[] = []): UseQueueReturn<T> => {
   const [queue, setQueue] = useState<T[]>(initialQueue);
+  const queueRef = useRef(queue);
+  queueRef.current = queue;
 
   const enqueue = useCallback((item: T) => {
-    setQueue((prev) => [...prev, item]);
+    setQueue((prev) => {
+      const next = [...prev, item];
+      queueRef.current = next;
+      return next;
+    });
   }, []);
 
   const dequeue = useCallback(() => {
-    let result: T | undefined;
-    setQueue((prev) => {
-      if (prev.length === 0) {
-        return prev;
-      }
-      const [first, ...rest] = prev;
-      result = first;
-      return rest;
-    });
-    return result;
+    if (queueRef.current.length === 0) {
+      return undefined;
+    }
+
+    const [first, ...rest] = queueRef.current;
+    queueRef.current = rest;
+    setQueue(rest);
+    return first;
   }, []);
 
   const peek = useCallback(() => {
-    return queue.length > 0 ? queue[0] : undefined;
-  }, [queue]);
+    return queueRef.current.length > 0 ? queueRef.current[0] : undefined;
+  }, []);
 
   const clear = useCallback(() => {
+    queueRef.current = [];
     setQueue([]);
   }, []);
 
@@ -48,4 +53,3 @@ const useQueue = <T>(initialQueue: T[] = []): UseQueueReturn<T> => {
 };
 
 export default useQueue;
-

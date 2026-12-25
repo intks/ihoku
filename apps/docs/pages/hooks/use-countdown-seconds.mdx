@@ -5,7 +5,7 @@ A React hook to run a seconds-based countdown with simple controls.
 ## Import
 
 ```ts
-import { useCountdownSeconds } from '@intks/ihoku'
+import { useCountdownSeconds } from '@intks/ihoku-hooks'
 ```
 
 ## API
@@ -39,7 +39,7 @@ Behavior
 ## Example
 
 ```tsx
-import { useCountdownSeconds } from '@intks/ihoku'
+import { useCountdownSeconds } from '@intks/ihoku-hooks'
 
 export default function SecondsCountdownDemo() {
   const { value, start, reset, isCounting } = useCountdownSeconds(30)
@@ -59,7 +59,7 @@ export default function SecondsCountdownDemo() {
 ## Change remaining seconds
 
 ```tsx
-import { useCountdownSeconds } from '@intks/ihoku'
+import { useCountdownSeconds } from '@intks/ihoku-hooks'
 
 export default function AdjustableCountdown() {
   const { value, start, setValue } = useCountdownSeconds(10)

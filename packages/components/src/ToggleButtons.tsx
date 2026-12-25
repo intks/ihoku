@@ -1,5 +1,7 @@
-import { ElementType, MouseEvent } from 'react';
+import type { ElementType, MouseEvent } from 'react';
 
+import type {
+  ToggleButtonProps} from '@mui/material';
 import {
   Paper,
   styled,
@@ -7,8 +9,7 @@ import {
   ToggleButton,
   toggleButtonClasses,
   ToggleButtonGroup,
-  toggleButtonGroupClasses,
-  ToggleButtonProps,
+  toggleButtonGroupClasses
 } from '@mui/material';
 
 const StyledToggleButtonGroup = styled(ToggleButtonGroup)(({ theme }) => ({

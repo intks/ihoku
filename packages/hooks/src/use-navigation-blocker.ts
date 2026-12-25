@@ -1,70 +1,51 @@
 import { useEffect } from 'react';
 
-export const useBlockOnBeforeUnload = (callback: (event: BeforeUnloadEvent) => any, condition: boolean) => {
+export const useBlockOnBeforeUnload = (
+  callback: (event: BeforeUnloadEvent) => string | void,
+  condition: boolean,
+) => {
   useEffect(() => {
-    if (condition) {
-      window.onbeforeunload = callback;
+    if (!condition) {
+      return;
     }
 
+    const handleBeforeUnload = (event: BeforeUnloadEvent) => {
+      const message = callback(event);
+      event.preventDefault();
+      if (typeof message === 'string') {
+        event.returnValue = message;
+      }
+    };
+
+    window.addEventListener('beforeunload', handleBeforeUnload);
+
     return () => {
-      window.onbeforeunload = null;
+      window.removeEventListener('beforeunload', handleBeforeUnload);
     };
   }, [callback, condition]);
 };
 
-type Options = {
+export interface UseNavigationBlockerOptions {
   title?: string;
   description?: string;
   submitText?: string;
   cancelText?: string;
-};
+}
 
-type UseNavigationBlockerProps = {
+export interface UseNavigationBlockerProps {
   shouldBlockRoute: boolean;
   onLeave?: () => void;
-  options?: Options;
-};
+  options?: UseNavigationBlockerOptions;
+}
 
 const useNavigationBlocker = (props: UseNavigationBlockerProps) => {
-  const { shouldBlockRoute, options, onLeave } = props;
+  const { shouldBlockRoute } = props;
 
-  // const blocker = useBlocker(shouldBlockRoute); implement react-router-dom useBlocker hook
-
+  // React Router blocking can be added later with useBlocker from react-router-dom.
+  // The current implementation covers the browser beforeunload path.
   useBlockOnBeforeUnload(() => {
     return 'You have unsaved data.';
   }, shouldBlockRoute);
-
-  //useEffect(() => {
-   // if (blocker.state !== 'blocked') return;
-
-   // if is blocked, implement show modal or other logic in here.
-   // if passed, call the onLeave and blocker.proceed func
-   // if cancel, call the blocker.reset func.
-
-   // showModal({
-     // title: options?.title,
-    //  children: options?.description ,
-     // actions: [
-       // {
-         // label: options?.submitText,
-         // variant: 'outlined',
-          //onClick: () => {
-            // hideModal();
-            // onLeave?.();
-            // blocker.proceed?.();
-         // },
-        //},
-        //{
-         // label: options?.cancelText,
-          //variant: 'contained',
-          //onClick: () => {
-            // hideModal();
-            // blocker.reset?.();
-         // },
-        //},
-      //],
-    //});
-  //}, [options, onLeave]);
 };
 
 export default useNavigationBlocker;

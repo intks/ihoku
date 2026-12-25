@@ -5,7 +5,7 @@ A hook to track the scroll position of an element or the window. Useful for impl
 ## Import
 
 ```ts
-import { useScroll } from '@intks/ihoku'
+import { useScroll } from '@intks/ihoku-hooks'
 ```
 
 ## API
@@ -28,7 +28,7 @@ useScroll(options?: UseScrollOptions): ScrollPosition
 ## Example
 
 ```tsx
-import { useScroll } from '@intks/ihoku'
+import { useScroll } from '@intks/ihoku-hooks'
 
 const Example = () => {
   const { x, y } = useScroll()
@@ -50,7 +50,7 @@ const Example = () => {
 
 ```tsx
 import { useRef } from 'react'
-import { useScroll } from '@intks/ihoku'
+import { useScroll } from '@intks/ihoku-hooks'
 
 const Example = () => {
   const scrollRef = useRef<HTMLDivElement>(null)

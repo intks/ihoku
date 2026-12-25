@@ -1,5 +1,6 @@
-import { AlertProps, SvgIcon, SvgIconProps, alertClasses } from '@mui/material';
-import { Theme } from '@mui/material/styles';
+import type { AlertProps, SvgIconProps} from '@mui/material';
+import { SvgIcon, alertClasses } from '@mui/material';
+import type { Theme } from '@mui/material/styles';
 
 function InfoIcon(props: SvgIconProps) {
   return (

@@ -5,7 +5,7 @@ A hook to manage state that persists in sessionStorage. Similar to `useLocalStor
 ## Import
 
 ```ts
-import { useSessionStorage } from '@intks/ihoku'
+import { useSessionStorage } from '@intks/ihoku-hooks'
 ```
 
 ## API
@@ -33,7 +33,7 @@ useSessionStorage<T>(key: string, initialValue: T): {
 ## Example
 
 ```tsx
-import { useSessionStorage } from '@intks/ihoku'
+import { useSessionStorage } from '@intks/ihoku-hooks'
 
 const Example = () => {
   const { value, setItem, removeItem } = useSessionStorage('tempData', '')

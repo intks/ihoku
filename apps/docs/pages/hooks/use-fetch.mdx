@@ -5,7 +5,7 @@ A hook to fetch data from a URL with loading, error, and data states. Includes a
 ## Import
 
 ```ts
-import { useFetch } from '@intks/ihoku'
+import { useFetch } from '@intks/ihoku-hooks'
 ```
 
 ## API
@@ -37,7 +37,7 @@ useFetch<T = any>(
 ## Example
 
 ```tsx
-import { useFetch } from '@intks/ihoku'
+import { useFetch } from '@intks/ihoku-hooks'
 
 const Example = () => {
   const { data, error, loading, refetch } = useFetch('https://api.example.com/data')
@@ -57,7 +57,7 @@ const Example = () => {
 ## Example with POST request
 
 ```tsx
-import { useFetch } from '@intks/ihoku'
+import { useFetch } from '@intks/ihoku-hooks'
 
 const Example = () => {
   const { data, loading, refetch } = useFetch('https://api.example.com/users', {

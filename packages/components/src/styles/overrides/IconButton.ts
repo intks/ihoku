@@ -1,5 +1,5 @@
-import { IconButtonProps } from '@mui/material';
-import { Theme } from '@mui/material/styles';
+import type { IconButtonProps } from '@mui/material';
+import type { Theme } from '@mui/material/styles';
 
 declare module '@mui/material/IconButton' {
   interface IconButtonPropsSizeOverrides {

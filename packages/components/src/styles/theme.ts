@@ -1,5 +1,5 @@
-import { createTheme, Palette } from '@mui/material/styles';
-import { TypographyOptions } from '@mui/material/styles/createTypography';
+import type { Palette, TypographyVariantsOptions } from '@mui/material/styles';
+import { createTheme } from '@mui/material/styles';
 
 import customShadows from './customShadow';
 import ComponentsOverrides from './overrides';
@@ -41,14 +41,14 @@ declare module '@mui/material/styles' {
   }
 }
 
-declare module '@mui/material/styles/createPalette' {
+declare module '@mui/material/styles' {
   interface TypeBackground {
     neutral: string;
     option: string;
   }
   interface SimplePaletteColorOptions {
-    lighter: string;
-    darker: string;
+    lighter?: string;
+    darker?: string;
   }
   interface PaletteColor {
     lighter: string;
@@ -152,7 +152,7 @@ const typography = {
     fontSize: pxToRem(14),
     textTransform: 'none',
   },
-} as TypographyOptions;
+} as TypographyVariantsOptions;
 
 const createThemeInstance = (
   themeMode: 'light' | 'dark' = 'light',

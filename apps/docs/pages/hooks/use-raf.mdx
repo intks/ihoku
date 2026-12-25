@@ -5,7 +5,7 @@ A hook to run a callback on every frame using `requestAnimationFrame`. Useful fo
 ## Import
 
 ```ts
-import { useRaf } from '@intks/ihoku'
+import { useRaf } from '@intks/ihoku-hooks'
 ```
 
 ## API
@@ -27,7 +27,7 @@ useRaf(callback: () => void, active?: boolean): void
 
 ```tsx
 import { useState } from 'react'
-import { useRaf } from '@intks/ihoku'
+import { useRaf } from '@intks/ihoku-hooks'
 
 const Example = () => {
   const [rotation, setRotation] = useState(0)

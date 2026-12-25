@@ -1,5 +1,6 @@
-import { SwitchProps } from '@mui/material';
-import { Theme, alpha } from '@mui/material/styles';
+import type { SwitchProps } from '@mui/material';
+import type { Theme} from '@mui/material/styles';
+import { alpha } from '@mui/material/styles';
 
 // ----------------------------------------------------------------------
 

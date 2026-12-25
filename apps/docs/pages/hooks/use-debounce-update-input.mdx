@@ -5,7 +5,7 @@ A hook that manages input value with debounced updates. It provides both the imm
 ## Import
 
 ```ts
-import { useDebounceUpdateInput } from '@intks/ihoku'
+import { useDebounceUpdateInput } from '@intks/ihoku-hooks'
 ```
 
 ## API
@@ -31,7 +31,7 @@ useDebounceUpdateInput(delay?: number): {
 ## Example
 
 ```tsx
-import { useDebounceUpdateInput } from '@intks/ihoku'
+import { useDebounceUpdateInput } from '@intks/ihoku-hooks'
 
 const Example = () => {
   const { inputValue, debouncedValue, handleChangeInputValue } = useDebounceUpdateInput(500)

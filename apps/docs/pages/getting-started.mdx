@@ -2,25 +2,25 @@
 
 ```bash
 # Install via npm
-npm install @intks/ihoku
+npm install @intks/ihoku-hooks
 # or
-yarn add @intks/ihoku
+yarn add @intks/ihoku-hooks
 # or
-pnpm add @intks/ihoku
+pnpm add @intks/ihoku-hooks
 ```
 
 Usage example:
 
 ```tsx
-import { useDisclosure } from '@intks/ihoku'
+import { useDisclosure } from '@intks/ihoku-hooks'
 
 export default function Example() {
-  const { isOpen, open, close, toggle } = useDisclosure()
+  const { isOpen, onOpen, onClose, onToggle } = useDisclosure()
   return (
     <div>
-      <button onClick={open}>Open</button>
-      <button onClick={close}>Close</button>
-      <button onClick={toggle}>Toggle</button>
+      <button onClick={onOpen}>Open</button>
+      <button onClick={onClose}>Close</button>
+      <button onClick={onToggle}>Toggle</button>
       <p>isOpen: {String(isOpen)}</p>
     </div>
   )

@@ -5,7 +5,7 @@ A debugging hook that logs which props changed and their previous/current values
 ## Import
 
 ```ts
-import { useWhyDidYouUpdate } from '@intks/ihoku'
+import { useWhyDidYouUpdate } from '@intks/ihoku-hooks'
 ```
 
 ## API
@@ -26,7 +26,7 @@ useWhyDidYouUpdate(name: string, props: Record<string, any>): void
 ## Example
 
 ```tsx
-import { useWhyDidYouUpdate } from '@intks/ihoku'
+import { useWhyDidYouUpdate } from '@intks/ihoku-hooks'
 
 const Example = ({ count, name }: { count: number; name: string }) => {
   useWhyDidYouUpdate('Example', { count, name })

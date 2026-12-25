@@ -1,5 +1,5 @@
 import type { ChangeEvent } from 'react'
-import { forwardRef } from 'react'
+import { forwardRef, useState } from 'react'
 
 import type {
   InputProps as MuiInputProps,
@@ -9,17 +9,15 @@ import type {
 } from '@mui/material'
 import { TextField as MuiTextField, SvgIcon } from '@mui/material'
 
-import { FillEye, FillEyeOff } from '@sphere/web-icons'
-
-import { useDisclosure } from '../../hooks'
-import { IconButton } from '../icon-button'
-import { InputAdornment } from '../input-adornment'
+import IconButton from './IconButton'
+import InputAdornment from './InputAdornment'
+import { FillEye, FillEyeOff } from './icons'
 
 type InputProps = MuiInputProps | FilledTextFieldProps['InputProps'] | OutlinedTextFieldProps['InputProps']
 
 export interface TextFieldProps extends BaseTextFieldProps {
   label?: string
-  value?: any
+  value?: unknown
   error?: boolean
   helperText?: string
   multiline?: boolean
@@ -44,7 +42,10 @@ const TextField = forwardRef<HTMLDivElement, TextFieldProps>(
   ({ value, maxLength, multiline, label, error, helperText, InputProps, type, ...others }, ref) => {
     const { endAdornment, ...otherInputProps } = InputProps ?? {}
 
-    const { isOpen: isShowPassword, onToggle: onToggleShowPassword } = useDisclosure()
+    const [isShowPassword, setIsShowPassword] = useState(false)
+    const handleToggleShowPassword = () => {
+      setIsShowPassword((previous) => !previous)
+    }
 
     const isPassword = type === 'password'
     const inputType = isPassword && isShowPassword ? 'text' : type
@@ -64,13 +65,13 @@ const TextField = forwardRef<HTMLDivElement, TextFieldProps>(
             <>
               {typeof maxLength === 'number' && (
                 <InputAdornment position='end' multiline={multiline} error={!!error}>
-                  {`${value?.length ?? 0}/${maxLength}`}
+                  {`${typeof value === 'string' || Array.isArray(value) ? value.length : 0}/${maxLength}`}
                 </InputAdornment>
               )}
 
               {isPassword && (
                 <InputAdornment position='end'>
-                  <IconButton onClick={onToggleShowPassword} edge='end'>
+                  <IconButton onClick={handleToggleShowPassword} edge='end'>
                     <SvgIcon component={isShowPassword ? FillEye : FillEyeOff} />
                   </IconButton>
                 </InputAdornment>

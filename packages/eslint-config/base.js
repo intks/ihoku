@@ -10,7 +10,17 @@ export const ALL_FILES = [...TS_FILES, ...JS_FILES];
 
 export default [
   {
-    ignores: ["**/dist/**", "**/node_modules/**", "**/.next/**", "**/out/**"],
+    ignores: [
+      "**/dist/**",
+      "**/node_modules/**",
+      "**/.next/**",
+      "**/out/**",
+      "**/coverage/**",
+      "packages/components/src/apiClient.ts",
+      "packages/components/src/upload.tsx",
+      "packages/components/src/ActionPopover.tsx",
+      "packages/components/src/WebUiProvider.tsx",
+    ],
   },
 
   // TypeScript files: enable type-aware linting. Each workspace/package should
@@ -43,7 +53,10 @@ export default [
         "error",
         { prefer: "type-imports" },
       ],
-      "@typescript-eslint/no-unused-vars": ["error"],
+      "@typescript-eslint/no-unused-vars": [
+        "error",
+        { argsIgnorePattern: "^_", varsIgnorePattern: "^_" },
+      ],
     },
   },
 

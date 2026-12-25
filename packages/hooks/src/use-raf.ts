@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 
-const useRaf = (callback: () => void, active: boolean = true): void => {
+const useRaf = (callback: () => void, active = true): void => {
   const callbackRef = useRef(callback);
   const rafRef = useRef<number | null>(null);
 

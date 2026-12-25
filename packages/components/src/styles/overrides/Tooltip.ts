@@ -1,4 +1,4 @@
-import { Theme } from '@mui/material/styles';
+import type { Theme } from '@mui/material/styles';
 
 export default function Tooltip(theme: Theme) {
   const isLight = theme.palette.mode === 'light';
@@ -9,13 +9,13 @@ export default function Tooltip(theme: Theme) {
         tooltip: {
           backgroundColor: theme.palette.grey[isLight ? 800 : 700],
           fontWeight: 400,
-          borderRadius: theme.shape.borderRadius / 2,
+          borderRadius: Number(theme.shape.borderRadius) / 2,
         },
         arrow: {
           color: theme.palette.grey[isLight ? 800 : 700],
 
           '&::before': {
-            borderRadius: theme.shape.borderRadius / 4,
+            borderRadius: Number(theme.shape.borderRadius) / 4,
           },
         },
       },

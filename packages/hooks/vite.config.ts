@@ -24,7 +24,7 @@ export default defineConfig(({ command }) => {
         dts({
           outDir: 'dist',
           include: ['src'],
-          exclude: ['src/**/*.test.ts', 'src/**/*.test.tsx', 'src/**/*.spec.ts', 'src/**/*.spec.tsx'],
+          exclude: ['src/**/*.test.ts', 'src/**/*.test.tsx', 'src/**/*.spec.ts', 'src/**/*.spec.tsx', 'src/test/**'],
           tsconfigPath: './tsconfig.build.json',
         }),
       ],

@@ -108,7 +108,20 @@
       },
       "rules": {
         "typescript/no-explicit-any": "off",
-        "nextjs/no-html-link-for-pages": "off"
+        "nextjs/no-html-link-for-pages": "off",
+        "vitest/expect-expect": [
+          "error",
+          {
+            "assertFunctionNames": [
+              "expect",
+              "expectTypeOf",
+              "assert",
+              "assertType",
+              "expectNoA11yViolations",
+              "renderAndCheck"
+            ]
+          }
+        ]
       }
     },
     {

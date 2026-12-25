@@ -1,0 +1,54 @@
+import { TextFieldDemo } from '../../components/demos/TextFieldDemos'
+
+# TextField
+
+A full-width text field with optional character counting and a password visibility toggle. It builds on MUI `TextField` and uses ihoku `InputAdornment` for end decorations.
+
+## Import
+
+```ts
+import { TextField } from '@intks/ihoku-components'
+import type { TextFieldProps } from '@intks/ihoku-components'
+```
+
+## Live demo
+
+<TextFieldDemo />
+
+## Example
+
+```tsx
+import { useState } from 'react'
+import { TextField } from '@intks/ihoku-components'
+
+export default function Example() {
+  const [value, setValue] = useState('')
+
+  return (
+    <TextField
+      label='Display name'
+      value={value}
+      onChange={(event) => setValue(event.target.value)}
+      maxLength={40}
+    />
+  )
+}
+```
+
+## API
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `string` | — | Field label. |
+| `value` | `unknown` | — | Controlled value. |
+| `onChange` | `(event: ChangeEvent<HTMLInputElement>) => void` | — | Change handler. |
+| `error` | `boolean` | `false` | Error state. |
+| `helperText` | `string` | — | Helper or error text. |
+| `multiline` | `boolean` | `false` | Render a textarea. |
+| `minRows` | `number` | — | Minimum rows for multiline fields. |
+| `maxRows` | `number` | — | Maximum rows for multiline fields. |
+| `maxLength` | `number` | — | Shows a `length/maxLength` counter. |
+| `type` | `string` | — | Input type. `password` adds a visibility toggle. |
+| `InputProps` | MUI input props | — | Extra input props. Existing `endAdornment` is preserved. |
+
+The field is always `fullWidth`.

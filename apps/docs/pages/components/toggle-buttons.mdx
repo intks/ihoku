@@ -1,0 +1,47 @@
+import { ToggleButtonsDemo } from '../../components/demos/ToggleDemos'
+
+# ToggleButtons
+
+An exclusive icon toggle group. The current value cannot be cleared: selecting the active option keeps that value.
+
+## Import
+
+```ts
+import { ToggleButtons } from '@intks/ihoku-components'
+import type { ToggleButtonsProps } from '@intks/ihoku-components'
+```
+
+## Live demo
+
+<ToggleButtonsDemo />
+
+## Example
+
+```tsx
+import { useState } from 'react'
+import { ToggleButtons } from '@intks/ihoku-components'
+
+const GridIcon = (props) => <svg viewBox='0 0 24 24' {...props} />
+
+export default function Example() {
+  const [view, setView] = useState('grid')
+
+  return (
+    <ToggleButtons
+      value={view}
+      onChange={setView}
+      actions={[{ label: 'Grid view', value: 'grid', icon: GridIcon }]}
+    />
+  )
+}
+```
+
+## API
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `T` | — | Selected action value. |
+| `actions` | `ActionProps[]` | — | Toggle options. Each action needs `label`, `value`, and `icon`. |
+| `onChange` | `(value: T) => void` | — | Called with the next value. Empty values are ignored. |
+
+Each action also accepts MUI `ToggleButton` props such as `size`, `disabled`, and `sx`.

@@ -1,0 +1,50 @@
+import { SnackbarDemo } from '../../components/demos/FeedbackDemos'
+
+# Snackbar
+
+A transient message. When `severity` is set, the content is wrapped in a filled MUI Alert.
+
+## Import
+
+```ts
+import { Snackbar } from '@intks/ihoku-components'
+import type { SnackbarProps } from '@intks/ihoku-components'
+```
+
+## Live demo
+
+<SnackbarDemo />
+
+## Example
+
+```tsx
+import { useState } from 'react'
+import { Button, Snackbar } from '@intks/ihoku-components'
+
+export default function Example() {
+  const [open, setOpen] = useState(false)
+
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>Save</Button>
+      <Snackbar open={open} autoHideDuration={3000} onClose={() => setOpen(false)} severity='info' closable>
+        Draft saved
+      </Snackbar>
+    </>
+  )
+}
+```
+
+## API
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `open` | `boolean` | — | Whether the snackbar is visible. |
+| `onClose` | `(event, reason?) => void` | — | Close handler. |
+| `autoHideDuration` | `number \| null` | — | Auto-hide delay in milliseconds. |
+| `message` | `ReactNode` | — | Message text when `children` is omitted. |
+| `children` | `ReactNode` | — | Custom content. |
+| `severity` | `'success' \| 'error' \| 'warning' \| 'info'` | — | Wraps content in an Alert. |
+| `variant` | `'filled' \| 'outlined' \| 'standard'` | `'filled'` | Alert variant when `severity` is set. |
+| `closable` | `boolean` | `false` | Shows an Alert close button. |
+| `anchorOrigin` | `{ vertical, horizontal }` | — | Screen position. |

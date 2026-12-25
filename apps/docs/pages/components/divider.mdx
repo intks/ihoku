@@ -1,0 +1,37 @@
+import { DividerDemo } from '../../components/demos/SurfaceDemos'
+
+# Divider
+
+A divider that can include centered text and vertical spacing.
+
+## Import
+
+```ts
+import { Divider } from '@intks/ihoku-components'
+import type { DividerProps } from '@intks/ihoku-components'
+```
+
+## Live demo
+
+<DividerDemo />
+
+## Example
+
+```tsx
+import { Divider } from '@intks/ihoku-components'
+
+export default function Example() {
+  return <Divider text='OR' spacing={2} />
+}
+```
+
+## API
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `text` | `string` | — | Centered label. Sets `textAlign` to `center`. |
+| `spacing` | `number \| string` | — | Vertical margin around the divider. |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Divider direction. |
+| `variant` | `'fullWidth' \| 'inset' \| 'middle'` | `'fullWidth'` | Inset style. |
+| `flexItem` | `boolean` | `false` | Stretch in a flex container. |
+| `textAlign` | `'center' \| 'left' \| 'right'` | — | Text alignment when children are present. |

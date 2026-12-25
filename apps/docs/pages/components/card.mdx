@@ -1,0 +1,50 @@
+import { CardDemo } from '../../components/demos/SurfaceDemos'
+
+# Card
+
+A content card with optional header, image, body, and actions.
+
+## Import
+
+```ts
+import { Card } from '@intks/ihoku-components'
+import type { CardProps } from '@intks/ihoku-components'
+```
+
+## Live demo
+
+<CardDemo />
+
+## Example
+
+```tsx
+import { Button, Card } from '@intks/ihoku-components'
+
+export default function Example() {
+  return (
+    <Card
+      title='Release notes'
+      subtitle='Version 0.0.1'
+      actions={<Button size='small'>Open</Button>}
+    >
+      Document component APIs with live examples.
+    </Card>
+  )
+}
+```
+
+## API
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `ReactNode` | — | Header title. Strings are rendered as `h6`. |
+| `subtitle` | `ReactNode` | — | Header subtitle. |
+| `headerAction` | `ReactNode` | — | Header action, such as an icon button. |
+| `image` | `string` | — | Header image URL. |
+| `imageAlt` | `string` | `''` | Image alt text. |
+| `content` | `ReactNode` | — | Custom content. Falls back to `children`. |
+| `children` | `ReactNode` | — | Card body. |
+| `actions` | `ReactNode` | — | Footer actions. |
+| `contentPadding` | `boolean` | `true` | Whether the content area has padding. |
+| `variant` | `'elevation' \| 'outlined'` | `'elevation'` | MUI card variant. |
+| `elevation` | `number` | — | Shadow depth. |

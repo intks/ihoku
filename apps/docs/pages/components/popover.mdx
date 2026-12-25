@@ -1,0 +1,56 @@
+import { PopoverDemo } from '../../components/demos/NavigationDemos'
+
+# Popover
+
+An anchored popover with an optional arrow. `placement` sets both the arrow position and the MUI origin pair.
+
+## Import
+
+```ts
+import { Popover } from '@intks/ihoku-components'
+import type { PopoverProps } from '@intks/ihoku-components'
+```
+
+## Live demo
+
+<PopoverDemo />
+
+## Example
+
+```tsx
+import { useState } from 'react'
+import { Button, Popover } from '@intks/ihoku-components'
+
+export default function Example() {
+  const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null)
+
+  return (
+    <>
+      <Button onClick={(event) => setAnchorEl(event.currentTarget)}>Show details</Button>
+      <Popover
+        open={Boolean(anchorEl)}
+        anchorEl={anchorEl}
+        onClose={() => setAnchorEl(null)}
+        placement='bottom-left'
+      >
+        Press ⌘K to open search.
+      </Popover>
+    </>
+  )
+}
+```
+
+## API
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `open` | `boolean` | — | Whether the popover is visible. |
+| `anchorEl` | `HTMLElement \| null` | — | Anchor element. |
+| `onClose` | MUI popover close handler | — | Close handler. |
+| `children` | `ReactNode` | — | Popover content. |
+| `placement` | Placement | `'top-right'` | Arrow and origin placement. |
+| `disabledArrow` | `boolean` | `false` | Hides the arrow. |
+| `PaperProps` | MUI paper props | — | Extra paper props. |
+| `sx` | `SxProps` | — | Styles merged into the paper. |
+
+Placement values: `top-left`, `top-center`, `top-right`, `bottom-left`, `bottom-center`, `bottom-right`, `left-top`, `left-center`, `left-bottom`, `right-top`, `right-center`, `right-bottom`.

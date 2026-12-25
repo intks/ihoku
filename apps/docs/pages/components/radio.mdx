@@ -1,0 +1,69 @@
+import { RadioDemo } from '../../components/demos/FormControlDemos'
+
+# Radio
+
+`Radio` is a single labeled radio button. `RadioGroup` renders a set of options or custom children, with optional group label, helper text, and row layout.
+
+## Import
+
+```ts
+import { Radio, RadioGroup } from '@intks/ihoku-components'
+import type { RadioProps, RadioGroupProps } from '@intks/ihoku-components'
+```
+
+## Live demo
+
+<RadioDemo />
+
+## Example
+
+```tsx
+import { useState } from 'react'
+import { RadioGroup } from '@intks/ihoku-components'
+
+export default function Example() {
+  const [value, setValue] = useState('weekly')
+
+  return (
+    <RadioGroup
+      label='Digest frequency'
+      name='digest'
+      value={value}
+      onChange={(event) => setValue(event.target.value)}
+      options={[
+        { value: 'daily', label: 'Daily' },
+        { value: 'weekly', label: 'Weekly' },
+      ]}
+    />
+  )
+}
+```
+
+## API
+
+### RadioProps
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `ReactNode` | — | Visible label. |
+| `helperText` | `string` | — | Helper text. |
+| `labelPlacement` | `'end' \| 'start' \| 'top' \| 'bottom'` | `'end'` | Label position. |
+| `error` | `boolean` | `false` | Error state. |
+| `checked` | `boolean` | — | Controlled checked state. |
+| `value` | `unknown` | — | Radio value. |
+| `onChange` | change handler | — | Change handler. |
+
+### RadioGroupProps
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `name` | `string` | — | Shared input name. |
+| `value` | `string \| number` | — | Controlled value. |
+| `defaultValue` | `string \| number` | — | Uncontrolled initial value. |
+| `onChange` | `(event: ChangeEvent<HTMLInputElement>) => void` | — | Change handler. |
+| `options` | `{ value, label, disabled? }[]` | — | Generated radio options. |
+| `children` | `ReactNode` | — | Custom radios. Overrides `options`. |
+| `label` | `ReactNode` | — | Group label. |
+| `helperText` | `string` | — | Helper text. |
+| `error` | `boolean` | `false` | Error state. |
+| `row` | `boolean` | `false` | Horizontal layout. |

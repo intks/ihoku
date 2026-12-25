@@ -1,0 +1,43 @@
+import { AlertDemo } from '../../components/demos/FeedbackDemos'
+
+# Alert
+
+An inline status message with optional title and close button.
+
+## Import
+
+```ts
+import { Alert } from '@intks/ihoku-components'
+import type { AlertProps } from '@intks/ihoku-components'
+```
+
+## Live demo
+
+<AlertDemo />
+
+## Example
+
+```tsx
+import { Alert } from '@intks/ihoku-components'
+
+export default function Example() {
+  return (
+    <Alert title='Workspace updated' severity='success' closable onClose={() => undefined}>
+      Component documentation is ready to review.
+    </Alert>
+  )
+}
+```
+
+## API
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `ReactNode` | — | Optional alert title. |
+| `children` | `ReactNode` | — | Alert body. |
+| `severity` | `'success' \| 'info' \| 'warning' \| 'error'` | `'success'` | Status color. |
+| `variant` | `'standard' \| 'filled' \| 'outlined'` | `'standard'` | Visual style. |
+| `closable` | `boolean` | `false` | Shows the close button. Requires `onClose` to hide the alert. |
+| `onClose` | `(event) => void` | — | Close handler. |
+| `icon` | `ReactNode` | — | Custom icon. |
+| `action` | `ReactNode` | — | Action area. |

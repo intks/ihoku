@@ -1,0 +1,51 @@
+import { RHFComboBoxDemo } from '../../components/demos/RHFDemos'
+
+# RHFComboBox
+
+`ComboBox` bound to React Hook Form through `useController`. The field id is derived from `name`. Multiple mode and select-all default to an empty array.
+
+`react-hook-form` is an optional peer dependency and is required for this component.
+
+## Import
+
+```ts
+import { RHFComboBox } from '@intks/ihoku-components'
+import type { RHFComboBoxProps } from '@intks/ihoku-components'
+```
+
+## Live demo
+
+<RHFComboBoxDemo />
+
+## Example
+
+```tsx
+import { useForm } from 'react-hook-form'
+import { RHFComboBox } from '@intks/ihoku-components'
+
+const options = [
+  { label: 'Ada Lovelace', value: 'ada' },
+  { label: 'Grace Hopper', value: 'grace' },
+]
+
+export default function Example() {
+  const { control } = useForm({ defaultValues: { owner: options[0] } })
+
+  return <RHFComboBox control={control} name='owner' label='Owner' options={options} />
+}
+```
+
+## API
+
+`RHFComboBoxProps` extends `ComboBoxProps` without `id` and `value`.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `control` | `Control<FieldValues>` | — | React Hook Form control object. |
+| `name` | `string` | — | Field name. Also used to build the combo box id. |
+| `options` | `ComboBoxOption[]` | — | Available options. |
+| `label` | `string \| ReactNode` | — | Input label. |
+| `required` | `boolean` | `false` | Marks the input as required. |
+| `helperText` | `ReactNode` | — | Fallback helper text when there is no field error. |
+| `multiple` | `boolean` | `false` | Allow multiple selection. |
+| `inputSx` | `SxProps<Theme>` | — | Styles applied to the rendered input. |

@@ -1,0 +1,43 @@
+import { ChipDemo } from '../../components/demos/DataDisplayDemos'
+
+# Chip
+
+A compact label. `selected` applies the primary filled style. Providing `onClick` also makes the chip clickable.
+
+## Import
+
+```ts
+import { Chip } from '@intks/ihoku-components'
+import type { ChipProps } from '@intks/ihoku-components'
+```
+
+## Live demo
+
+<ChipDemo />
+
+## Example
+
+```tsx
+import { Chip } from '@intks/ihoku-components'
+
+export default function Example() {
+  return <Chip label='React' selected onClick={() => undefined} />
+}
+```
+
+## API
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `ReactNode` | — | Chip text. |
+| `selected` | `boolean` | `false` | Applies the selected primary style. |
+| `onClick` | `(event) => void` | — | Click handler. Enables clickable styling. |
+| `onDelete` | `(event) => void` | — | Shows a delete icon. |
+| `color` | MUI chip color | `'default'` | Palette color. |
+| `variant` | `'filled' \| 'outlined'` | `'filled'` | Visual style. |
+| `size` | `'small' \| 'medium'` | `'medium'` | Chip size. |
+| `icon` | `ReactElement` | — | Leading icon. |
+| `avatar` | `ReactElement` | — | Leading avatar. |
+| `disabled` | `boolean` | `false` | Disables the chip. |
+| `clickable` | `boolean` | — | Forces clickable styling. |
+| `component` | `ElementType` | — | Root element type. |

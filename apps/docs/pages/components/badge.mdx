@@ -1,0 +1,44 @@
+import { BadgeDemo } from '../../components/demos/DataDisplayDemos'
+
+# Badge
+
+A status badge. Set `dot` to show a small indicator without a count.
+
+## Import
+
+```ts
+import { Badge } from '@intks/ihoku-components'
+import type { BadgeProps } from '@intks/ihoku-components'
+```
+
+## Live demo
+
+<BadgeDemo />
+
+## Example
+
+```tsx
+import { Badge, Button } from '@intks/ihoku-components'
+
+export default function Example() {
+  return (
+    <Badge badgeContent={3} color='primary'>
+      <Button variant='outlined'>Inbox</Button>
+    </Badge>
+  )
+}
+```
+
+## API
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` | — | Wrapped element. |
+| `badgeContent` | `ReactNode` | — | Badge value. Ignored when `dot` is `true`. |
+| `dot` | `boolean` | `false` | Shows a dot instead of content. |
+| `color` | MUI badge color | `'default'` | Palette color. |
+| `max` | `number` | `99` | Maximum displayed number. |
+| `invisible` | `boolean` | `false` | Hides the badge. |
+| `showZero` | `boolean` | `false` | Shows the badge when the value is 0. |
+| `variant` | `'standard' \| 'dot'` | `'standard'` | Badge style. Overridden by `dot`. |
+| `overlap` | `'rectangular' \| 'circular'` | `'rectangular'` | Wrapped element shape. |

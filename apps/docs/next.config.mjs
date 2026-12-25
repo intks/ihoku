@@ -9,10 +9,11 @@ const repo = 'ihoku'
 const isDev = process.env.NODE_ENV !== 'production'
 const isCI = process.env.CI === 'true' || process.env.NEXT_PUBLIC_IS_CI === 'true'
 
-const isDeploy = !isDev && isCI
+const isProd = !isDev
+const isDeploy = isProd && isCI
 
 const buildConfig = {
-  output: isDeploy ? 'export' : undefined,
+  output: isProd ? 'export' : undefined,
   basePath: isDeploy ? `/${repo}` : undefined,
   assetPrefix: isDeploy ? `/${repo}/` : undefined,
 }
@@ -21,6 +22,10 @@ export default withNextra({
   reactStrictMode: true,
   trailingSlash: true,
   images: { unoptimized: true },
+  transpilePackages: ['@intks/ihoku-components', '@intks/ihoku-hooks'],
+  compiler: {
+    emotion: true,
+  },
 
-  ...buildConfig
+  ...buildConfig,
 })

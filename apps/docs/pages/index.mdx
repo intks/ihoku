@@ -1,8 +1,31 @@
 # ihoku
 
-A practical collection of React hooks with examples and type definitions.
+A practical collection of React hooks and UI components with examples and type definitions.
 
-- **Package**: `@intks/ihoku-hooks`
+- **Hooks**: `@intks/ihoku-hooks`
+- **Components**: `@intks/ihoku-components`
 - **Docs site**: Next.js + Nextra
 
-Go to "Getting Started" to begin.
+Go to [Getting Started](/getting-started) to install either package.
+
+## Packages
+
+### `@intks/ihoku-hooks`
+
+Reusable React hooks for common UI and browser behaviors, including disclosure state, debounce, local storage, media queries, and more.
+
+### `@intks/ihoku-components`
+
+MUI-based React components with the ihoku theme. Wrap your app with `WebUiProvider` to apply the theme, CSS baseline, dialog context, and toast notifications.
+
+```tsx
+import { Button, WebUiProvider } from '@intks/ihoku-components'
+
+export default function App() {
+  return (
+    <WebUiProvider>
+      <Button variant='contained'>Save</Button>
+    </WebUiProvider>
+  )
+}
+```

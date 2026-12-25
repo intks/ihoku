@@ -1,0 +1,48 @@
+import { CheckboxDemo } from '../../components/demos/FormControlDemos'
+
+# Checkbox
+
+A checkbox with optional label, helper text, and error state. When `label` or `helperText` is provided, the control is wrapped in `FormControlLabel`.
+
+## Import
+
+```ts
+import { Checkbox } from '@intks/ihoku-components'
+import type { CheckboxProps } from '@intks/ihoku-components'
+```
+
+## Live demo
+
+<CheckboxDemo />
+
+## Example
+
+```tsx
+import { Checkbox } from '@intks/ihoku-components'
+
+export default function Example() {
+  return (
+    <Checkbox
+      label='Email me product updates'
+      defaultChecked
+      helperText='You can unsubscribe later'
+    />
+  )
+}
+```
+
+## API
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `ReactNode` | — | Visible label. |
+| `helperText` | `string` | — | Helper text below the control. |
+| `labelPlacement` | `'end' \| 'start' \| 'top' \| 'bottom'` | `'end'` | Label position. |
+| `error` | `boolean` | `false` | Error state. |
+| `checked` | `boolean` | — | Controlled checked state. |
+| `defaultChecked` | `boolean` | — | Uncontrolled initial state. |
+| `indeterminate` | `boolean` | `false` | Mixed state. |
+| `disabled` | `boolean` | `false` | Disables the control. |
+| `onChange` | `(event, checked) => void` | — | Change handler. |
+| `size` | `'small' \| 'medium'` | `'medium'` | Control size. |
+| `color` | MUI checkbox color | `'primary'` | Palette color. |

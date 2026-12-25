@@ -1,0 +1,63 @@
+import { TabsDemo } from '../../components/demos/NavigationDemos'
+
+# Tabs
+
+Accessible tabs with matching `TabPanel` content. `Tabs` provides context through `useTabsContext`. `onChange` can return `false` to keep the current tab.
+
+## Import
+
+```ts
+import { Tabs, TabPanel, useTabsContext } from '@intks/ihoku-components'
+import type { TabsProps, TabOption, TabPanelProps } from '@intks/ihoku-components'
+```
+
+## Live demo
+
+<TabsDemo />
+
+## Example
+
+```tsx
+import { TabPanel, Tabs } from '@intks/ihoku-components'
+
+export default function Example() {
+  return (
+    <Tabs
+      name='settings'
+      defaultTab='profile'
+      options={[
+        { value: 'profile', label: 'Profile' },
+        { value: 'security', label: 'Security' },
+      ]}
+    >
+      <TabPanel value='profile'>Profile settings</TabPanel>
+      <TabPanel value='security'>Security settings</TabPanel>
+    </Tabs>
+  )
+}
+```
+
+## API
+
+### TabsProps
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `name` | `string` | — | Used for tab and panel ids. |
+| `options` | `TabOption[]` | — | `{ value, label, ...TabProps }` items. |
+| `children` | `ReactNode` | — | `TabPanel` elements. |
+| `defaultTab` | `string` | first option | Initial tab in uncontrolled mode. |
+| `tabValue` | `string` | — | Controlled selected tab. |
+| `onChange` | `(event, tab) => boolean \| Promise<boolean> \| void` | — | Return `false` to cancel the change. |
+| `startAction` | `ReactElement` | — | Content before the tab list. |
+| `endAction` | `ReactElement` | — | Content after the tab list. |
+| `tabsContainerSx` | `SxProps` | — | Styles for the tab row. |
+| `tabSx` | `SxProps` | — | Styles for each tab. |
+
+### TabPanelProps
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `string` | — | Tab value this panel belongs to. |
+| `children` | `ReactNode` | — | Panel content. |
+| `sx` | `SxProps` | — | Panel styles. |

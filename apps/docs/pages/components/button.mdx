@@ -1,0 +1,47 @@
+import { ButtonLoadingDemo, ButtonVariantsDemo } from '../../components/demos/ButtonDemos'
+
+# Button
+
+A themed button that extends MUI `Button` with a `loading` state. While loading, the button is disabled, `aria-busy` is set, and a circular progress indicator replaces the start icon.
+
+## Import
+
+```ts
+import { Button } from '@intks/ihoku-components'
+import type { ButtonProps } from '@intks/ihoku-components'
+```
+
+## Live demo
+
+<ButtonVariantsDemo />
+
+<ButtonLoadingDemo />
+
+## Example
+
+```tsx
+import { Button } from '@intks/ihoku-components'
+
+export default function Example() {
+  return (
+    <Button variant='contained' loading={false} onClick={() => undefined}>
+      Save
+    </Button>
+  )
+}
+```
+
+## API
+
+`ButtonProps` extends MUI `ButtonProps`.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `loading` | `boolean` | `false` | Shows a spinner and disables the button. |
+| `variant` | `'text' \| 'outlined' \| 'contained'` | `'text'` | Visual style. |
+| `color` | MUI button color | `'primary'` | Palette color. |
+| `disabled` | `boolean` | `false` | Disables interaction. Combined with `loading`. |
+| `startIcon` | `ReactNode` | — | Icon before the label. Hidden while loading. |
+| `onClick` | `MouseEventHandler` | — | Click handler. |
+
+All other MUI Button props are forwarded.

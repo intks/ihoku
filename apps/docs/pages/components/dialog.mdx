@@ -1,0 +1,63 @@
+import { DialogDemo } from '../../components/demos/FeedbackDemos'
+
+# Dialog
+
+A modal dialog with title, description, content, and action buttons. Backdrop clicks are ignored unless `enabledBackdropClick` is `true`.
+
+## Import
+
+```ts
+import { Dialog } from '@intks/ihoku-components'
+import type { DialogProps, DialogActionProps } from '@intks/ihoku-components'
+```
+
+## Live demo
+
+<DialogDemo />
+
+## Example
+
+```tsx
+import { useState } from 'react'
+import { Button, Dialog } from '@intks/ihoku-components'
+
+export default function Example() {
+  const [open, setOpen] = useState(false)
+
+  return (
+    <>
+      <Button variant='contained' onClick={() => setOpen(true)}>
+        Delete project
+      </Button>
+      <Dialog
+        open={open}
+        onClose={() => setOpen(false)}
+        title='Delete project'
+        description='This action cannot be undone.'
+        actions={[
+          { label: 'Cancel', onClick: () => setOpen(false) },
+          { label: 'Delete', onClick: () => setOpen(false), color: 'error', variant: 'contained' },
+        ]}
+      />
+    </>
+  )
+}
+```
+
+## API
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `open` | `boolean` | — | Whether the dialog is visible. |
+| `onClose` | `() => void` | — | Close handler. |
+| `title` | `ReactNode` | — | Dialog title. |
+| `subtitle` | `ReactNode` | — | Content under the title. |
+| `description` | `string` | — | Description text above `children`. |
+| `children` | `ReactNode` | — | Dialog body. |
+| `actions` | `DialogActionProps[] \| ReactNode` | — | Footer buttons or custom actions. |
+| `width` | `string \| number` | `'560px'` | Max width of the dialog paper. |
+| `enabledBackdropClick` | `boolean` | `false` | Allow closing by clicking the backdrop. |
+| `fullScreen` | `boolean` | `false` | Full-screen dialog. |
+| `maxWidth` | MUI breakpoint | — | MUI max width. |
+
+`DialogActionProps` extends `ButtonProps` with a required `label`.

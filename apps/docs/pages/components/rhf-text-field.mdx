@@ -1,0 +1,43 @@
+import { RHFTextFieldDemo } from '../../components/demos/RHFDemos'
+
+# RHFTextField
+
+`TextField` bound to React Hook Form through `Controller`. Field errors are shown as helper text unless `helperTextEnabled` is `false`.
+
+`react-hook-form` is an optional peer dependency and is required for this component.
+
+## Import
+
+```ts
+import { RHFTextField } from '@intks/ihoku-components'
+import type { RHFTextFieldProps } from '@intks/ihoku-components'
+```
+
+## Live demo
+
+<RHFTextFieldDemo />
+
+## Example
+
+```tsx
+import { useForm } from 'react-hook-form'
+import { RHFTextField } from '@intks/ihoku-components'
+
+export default function Example() {
+  const { control } = useForm({ defaultValues: { displayName: '' } })
+
+  return <RHFTextField control={control} name='displayName' label='Display name' />
+}
+```
+
+## API
+
+`RHFTextFieldProps` extends `TextFieldProps`.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `control` | `Control<FieldValues>` | — | React Hook Form control object. |
+| `name` | `string` | — | Field name. |
+| `helperTextEnabled` | `boolean` | `true` | When `true`, the field error message replaces helper text. |
+| `onFieldChange` | `(event: ChangeEvent<HTMLInputElement>) => void` | — | Extra change handler after the form value updates. |
+| `helperText` | `string` | — | Fallback helper text when there is no field error. |

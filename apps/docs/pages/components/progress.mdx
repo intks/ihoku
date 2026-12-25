@@ -1,0 +1,55 @@
+import { ProgressDemo } from '../../components/demos/FeedbackDemos'
+
+# Progress
+
+`LinearProgress` and `CircularProgress` wrap the MUI progress indicators with optional labels and value text. If `value` is provided and `variant` is omitted, the indicator is determinate.
+
+## Import
+
+```ts
+import { LinearProgress, CircularProgress } from '@intks/ihoku-components'
+import type { LinearProgressProps, CircularProgressProps } from '@intks/ihoku-components'
+```
+
+## Live demo
+
+<ProgressDemo />
+
+## Example
+
+```tsx
+import { CircularProgress, LinearProgress } from '@intks/ihoku-components'
+
+export default function Example() {
+  return (
+    <>
+      <LinearProgress label='Upload' value={35} showValue />
+      <CircularProgress value={35} showValue />
+    </>
+  )
+}
+```
+
+## API
+
+### LinearProgressProps
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `number` | — | Progress from 0 to 100. |
+| `buffer` | `number` | — | Buffer value for the buffer variant. |
+| `variant` | `'determinate' \| 'indeterminate' \| 'buffer' \| 'query'` | inferred | Progress style. |
+| `label` | `ReactNode` | — | Label above the bar. |
+| `showValue` | `boolean` | `false` | Shows the formatted value next to the label. |
+| `formatValue` | `(value: number) => string` | — | Custom value formatter. |
+
+### CircularProgressProps
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `number` | — | Progress from 0 to 100. |
+| `variant` | `'determinate' \| 'indeterminate'` | inferred | Progress style. |
+| `size` | `number \| string` | `40` | Diameter. |
+| `label` | `ReactNode` | — | Caption under the indicator. |
+| `showValue` | `boolean` | `false` | Shows the value in the center when determinate. |
+| `formatValue` | `(value: number) => string` | — | Custom value formatter. |

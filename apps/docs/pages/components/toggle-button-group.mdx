@@ -1,0 +1,55 @@
+import { ToggleButtonGroupDemo } from '../../components/demos/ToggleDemos'
+
+# ToggleButtonGroup
+
+A labeled toggle group for choosing one or more options. Options can include helper text, disabled state, and an optional scrollable layout.
+
+## Import
+
+```ts
+import { ToggleButtonGroup } from '@intks/ihoku-components'
+import type { ToggleButtonGroupProps } from '@intks/ihoku-components'
+```
+
+## Live demo
+
+<ToggleButtonGroupDemo />
+
+## Example
+
+```tsx
+import { useState } from 'react'
+import { ToggleButtonGroup } from '@intks/ihoku-components'
+
+export default function Example() {
+  const [plan, setPlan] = useState('starter')
+
+  return (
+    <ToggleButtonGroup
+      exclusive
+      value={plan}
+      onChange={(_event, value) => {
+        if (value !== null) setPlan(value)
+      }}
+      options={[
+        { value: 'starter', label: 'Starter', helperText: 'For personal projects' },
+        { value: 'team', label: 'Team', helperText: 'Shared workspace' },
+      ]}
+    />
+  )
+}
+```
+
+## API
+
+`ToggleButtonGroupProps` extends MUI `ToggleButtonGroup` props except `children`.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `options` | `{ label, value, helperText?, disabled? }[]` | — | Buttons to render. |
+| `disabled` | `boolean` | `false` | Disables the whole group. |
+| `buttonSx` | `SxProps<Theme>` | — | Styles applied to each button. |
+| `scrollable` | `boolean` | `false` | Enables horizontal or vertical scrolling with arrow controls. |
+| `maxHeight` | `CSSProperties['maxHeight']` | — | Max height when `orientation='vertical'`. |
+| `children` | `ReactNode \| (({ option, index }) => ReactNode)` | — | Custom button content. |
+| `onChange` | `(event, value) => void` | — | MUI change handler. |

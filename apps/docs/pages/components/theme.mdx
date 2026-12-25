@@ -1,0 +1,97 @@
+import { ThemeTokensDemo } from '../../components/demos/ProviderThemeDemos'
+
+# Theme
+
+The theme helpers create the MUI theme used by `WebUiProvider`. You can also import tokens and unit helpers directly.
+
+## Import
+
+```ts
+import {
+  theme,
+  palette,
+  customShadows,
+  PRIMARY,
+  SECONDARY,
+  INFO,
+  WARNING,
+  ERROR,
+  SUCCESS,
+  GREY,
+  AI_INFO,
+  remToPx,
+  pxToRem,
+  responsiveFontSizes,
+} from '@intks/ihoku-components'
+import type { ThemeMode } from '@intks/ihoku-components'
+```
+
+## Live demo
+
+<ThemeTokensDemo />
+
+## Example
+
+```tsx
+import { ThemeProvider } from '@mui/material'
+import { PRIMARY, pxToRem, theme } from '@intks/ihoku-components'
+
+const appTheme = theme('light', {
+  primary: PRIMARY,
+})
+
+export default function App({ children }) {
+  return <ThemeProvider theme={appTheme}>{children}</ThemeProvider>
+}
+
+const titleSize = pxToRem(24)
+```
+
+## API
+
+### theme
+
+```ts
+theme(themeMode?: ThemeMode, customPalette?: CustomPalette): Theme
+```
+
+Creates a MUI theme with ihoku palette, typography, custom shadows, and component overrides.
+
+### palette
+
+```ts
+palette(themeMode?: 'light' | 'dark'): Palette
+```
+
+Returns the light or dark palette, including `aiInfo` and extended background tokens.
+
+### customShadows
+
+```ts
+customShadows(themeMode?: 'light' | 'dark'): CustomShadowOptions
+```
+
+Returns elevation and semantic shadows such as `z1`, `card`, `dialog`, and `dropdown`.
+
+### Color tokens
+
+| Token | Description |
+| --- | --- |
+| `PRIMARY` | Brand blue scale with `lighter` through `darker`. |
+| `SECONDARY` | Neutral gray-blue scale. |
+| `INFO` | Informational cyan scale. |
+| `SUCCESS` | Success green scale. |
+| `WARNING` | Warning amber scale. |
+| `ERROR` | Error red scale. |
+| `GREY` | Neutral gray steps from `0` to `900`. |
+| `AI_INFO` | Accent purple scale used by `palette.aiInfo`. |
+
+Each color token except `GREY` includes `lighter`, `light`, `main`, `dark`, `darker`, and `contrastText`.
+
+### Unit helpers
+
+| Function | Signature | Description |
+| --- | --- | --- |
+| `pxToRem` | `(value: number) => string` | Convert pixels to rem using a 16px root. |
+| `remToPx` | `(value: string) => number` | Convert a rem string back to pixels. |
+| `responsiveFontSizes` | `({ sm, md, lg }) => MediaQueryStyles` | Build responsive `fontSize` rules for the `sm`, `md`, and `lg` breakpoints. |

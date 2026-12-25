@@ -25,6 +25,13 @@ const useFetch = <T = unknown>(
 
   const isMountedRef = useRef(true);
   const abortControllerRef = useRef<AbortController | null>(null);
+  const fetchOptionsRef = useRef(fetchOptions);
+  const onSuccessRef = useRef(onSuccess);
+  const onErrorRef = useRef(onError);
+
+  fetchOptionsRef.current = fetchOptions;
+  onSuccessRef.current = onSuccess;
+  onErrorRef.current = onError;
 
   useEffect(() => {
     return () => {
@@ -50,7 +57,7 @@ const useFetch = <T = unknown>(
 
     try {
       const response = await fetch(url, {
-        ...fetchOptions,
+        ...fetchOptionsRef.current,
         signal: abortControllerRef.current.signal,
       });
 
@@ -62,7 +69,7 @@ const useFetch = <T = unknown>(
 
       if (isMountedRef.current) {
         setState({ data, error: null, loading: false });
-        onSuccess?.(data);
+        onSuccessRef.current?.(data);
       }
     } catch (error) {
       if (error instanceof Error && error.name === 'AbortError') {
@@ -77,10 +84,10 @@ const useFetch = <T = unknown>(
           error: fetchError,
           loading: false,
         });
-        onError?.(fetchError);
+        onErrorRef.current?.(fetchError);
       }
     }
-  }, [url, fetchOptions, onSuccess, onError]);
+  }, [url]);
 
   const reset = useCallback(() => {
     setState({

@@ -58,7 +58,7 @@ pnpm add @intks/ihoku-components
 Usage:
 
 ```ts
-import { Button } from '@intks/ihoku-components'
+import { Button, WebUiProvider } from '@intks/ihoku-components'
 ```
 
 Peer dependencies:
@@ -90,7 +90,7 @@ yarn dev:docs
 - `yarn dev:docs` – start docs site
 - `yarn lint` – run ESLint
 - `yarn typecheck` – run TypeScript checks for all workspaces
-- `yarn test` – run unit tests
+- `yarn test` – run unit tests for hooks and components
 
 ## Release Flow
 

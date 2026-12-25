@@ -1,33 +1,37 @@
 import type { ReactNode } from 'react'
+import { forwardRef } from 'react'
 
 import { Box } from '@mui/material'
 import type { Theme, SxProps } from '@mui/material/styles'
 
-import { useTabsContext } from './Tabs'
+import { getTabPanelA11yProps, useTabsContext } from './Tabs'
 
-interface TabPanelProps {
+export interface TabPanelProps {
   children?: ReactNode
   value: string
   sx?: SxProps<Theme>
 }
 
-function TabPanel(props: TabPanelProps) {
+const TabPanel = forwardRef<HTMLDivElement, TabPanelProps>((props, ref) => {
   const { children, value, sx, ...other } = props
-
-  const { currentTab } = useTabsContext()
+  const { currentTab, name } = useTabsContext()
+  const isActive = currentTab === value
 
   return (
     <Box
+      ref={ref}
       role='tabpanel'
-      hidden={currentTab !== value}
-      id={`tabpanel-${value}`}
-      aria-labelledby={`tab-${value}`}
+      hidden={!isActive}
+      tabIndex={isActive ? 0 : -1}
       sx={sx}
+      {...getTabPanelA11yProps(name, value)}
       {...other}
     >
       {children}
     </Box>
   )
-}
+})
+
+TabPanel.displayName = 'TabPanel'
 
 export default TabPanel

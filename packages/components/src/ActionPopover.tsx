@@ -1,34 +1,26 @@
-import type { ElementType, ReactNode, MouseEvent, SyntheticEvent, FC, SVGProps } from 'react'
-import { useState, forwardRef, useImperativeHandle } from 'react'
+import type { ElementType, FC, MouseEvent, ReactNode, SVGProps, SyntheticEvent } from 'react'
+import { forwardRef, useId, useImperativeHandle, useState } from 'react'
 
-import type { IconButtonProps, MenuItemProps, SvgIconProps, SxProps, PopoverProps } from '@mui/material'
+import type { IconButtonProps, MenuItemProps, PopoverProps, SvgIconProps, SxProps } from '@mui/material'
 import {
-  menuItemClasses,
-  SvgIcon,
-  IconButton,
-  Stack,
-  Typography,
-  MenuItem,
   Divider,
+  IconButton,
+  MenuItem,
+  Stack,
+  SvgIcon,
+  Typography,
   dividerClasses,
+  menuItemClasses,
 } from '@mui/material'
 
-import { OutlineChevronRight, OutlineMore } from '@sphere/web-icons'
-
-import { Popover } from '../popover'
-
-interface ActionsProps extends MenuItemProps {
-  label: ReactNode
-  icon?: ElementType
-  endComponent?: ReactNode
-  subActions?: ActionsProps[]
-}
+import Popover from './Popover'
+import { OutlineChevronRight, OutlineMore } from './icons'
 
 export interface ActionPopoverItemProps extends MenuItemProps {
   label: ReactNode
   icon?: ElementType
   endComponent?: ReactNode
-  subActions?: ActionsProps[]
+  subActions?: ActionPopoverItemProps[]
 }
 
 export const ActionPopoverItem = ({
@@ -43,19 +35,22 @@ export const ActionPopoverItem = ({
   ...others
 }: ActionPopoverItemProps) => {
   const [subAnchorEl, setSubAnchorEl] = useState<HTMLElement | null>(null)
+  const subPopoverId = useId()
   const handleSubClose = () => setSubAnchorEl(null)
+
+  const handleItemClick = (event: MouseEvent<HTMLLIElement>) => {
+    onClick?.(event)
+    if (subActions) {
+      setSubAnchorEl(event.currentTarget)
+    }
+  }
 
   return (
     <>
       <MenuItem
-        onClick={(e) => {
-          if (onClick) {
-            onClick(e)
-          }
-          if (subActions) {
-            setSubAnchorEl(e.currentTarget)
-          }
-        }}
+        onClick={handleItemClick}
+        aria-haspopup={subActions ? 'menu' : undefined}
+        aria-expanded={subActions ? Boolean(subAnchorEl) : undefined}
         sx={{
           ...sx,
           [`& + .${dividerClasses.root}`]: {
@@ -79,7 +74,7 @@ export const ActionPopoverItem = ({
             sx={{ color: color || 'action.active', ml: 'auto' }}
           />
         )}
-        {endComponent && endComponent}
+        {endComponent}
         {subActions && (
           <Popover
             anchorOrigin={{
@@ -90,12 +85,12 @@ export const ActionPopoverItem = ({
               vertical: 'top',
               horizontal: 'left',
             }}
-            id='sub-action-popover'
-            open={!!subAnchorEl}
+            id={subPopoverId}
+            open={Boolean(subAnchorEl)}
             anchorEl={subAnchorEl}
             onClose={handleSubClose}
-            onClick={(e: SyntheticEvent) => {
-              e.stopPropagation()
+            onClick={(event: SyntheticEvent) => {
+              event.stopPropagation()
             }}
             disabledArrow
             sx={{
@@ -110,14 +105,21 @@ export const ActionPopoverItem = ({
               },
             }}
           >
-            <Stack>
-              {subActions.map(({ label, onClick, ...others }, index) => {
-                const handleClick = (e: MouseEvent<HTMLLIElement>) => {
+            <Stack role='menu'>
+              {subActions.map(({ label: subLabel, onClick: subOnClick, ...subOthers }, index) => {
+                const handleSubActionClick = (event: MouseEvent<HTMLLIElement>) => {
                   handleSubClose()
-                  onClick && onClick(e)
+                  subOnClick?.(event)
                 }
 
-                return <ActionPopoverItem key={index} onClick={handleClick} label={label} {...others} />
+                return (
+                  <ActionPopoverItem
+                    key={`${String(subLabel)}-${index}`}
+                    onClick={handleSubActionClick}
+                    label={subLabel}
+                    {...subOthers}
+                  />
+                )
               })}
             </Stack>
           </Popover>
@@ -128,25 +130,25 @@ export const ActionPopoverItem = ({
   )
 }
 
-interface ActionIconProps extends IconButtonProps {
+ActionPopoverItem.displayName = 'ActionPopoverItem'
+
+export interface ActionIconButtonProps extends IconButtonProps {
   component: ElementType
-  onClick?: (e: MouseEvent<HTMLButtonElement>) => void
+  onClick?: (event: MouseEvent<HTMLButtonElement>) => void
   svgIconProps?: SvgIconProps
 }
 
-export const ActionIconButton = forwardRef<HTMLButtonElement, ActionIconProps>((props, ref) => {
+export const ActionIconButton = forwardRef<HTMLButtonElement, ActionIconButtonProps>((props, ref) => {
   const { component, onClick, svgIconProps, sx, ...rest } = props
+
+  const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
+    event.stopPropagation()
+    onClick?.(event)
+  }
 
   return (
     <IconButton
-      onClick={
-        onClick
-          ? (e) => {
-              e.stopPropagation()
-              onClick(e)
-            }
-          : undefined
-      }
+      onClick={onClick ? handleClick : undefined}
       sx={{
         '&.Mui-disabled': {
           color: 'action.disabled',
@@ -168,26 +170,37 @@ export const ActionIconButton = forwardRef<HTMLButtonElement, ActionIconProps>((
 
 ActionIconButton.displayName = 'ActionIconButton'
 
-interface ActionPopoverProps extends Omit<PopoverProps, 'open'> {
-  actions: ActionsProps[]
+export interface ActionPopoverProps extends Omit<PopoverProps, 'open'> {
+  actions: ActionPopoverItemProps[]
   icon?: FC<SVGProps<SVGElement>>
-  actionIcon?: Partial<ActionIconProps>
+  actionIcon?: Partial<ActionIconButtonProps>
   popoverSx?: SxProps
   svgIconProps?: SvgIconProps
 }
 
-const ActionPopover = forwardRef<{ isOpen: boolean }, ActionPopoverProps>((props, ref) => {
-  const { icon = OutlineMore, actionIcon, actions, popoverSx = {}, svgIconProps } = props
+export interface ActionPopoverHandle {
+  isOpen: boolean
+}
 
+const ActionPopover = forwardRef<ActionPopoverHandle, ActionPopoverProps>((props, ref) => {
+  const { icon = OutlineMore, actionIcon, actions, popoverSx = {}, svgIconProps } = props
+  const popoverId = useId()
   const [anchorEl, setAnchorEl] = useState<HTMLButtonElement | null>(null)
+  const isOpen = Boolean(anchorEl)
+
   const handleClose = () => setAnchorEl(null)
+
+  const handleOpen = (event: MouseEvent<HTMLButtonElement>) => {
+    event.stopPropagation()
+    setAnchorEl(event.currentTarget)
+  }
 
   useImperativeHandle(
     ref,
     () => ({
-      isOpen: !!anchorEl,
+      isOpen,
     }),
-    [anchorEl]
+    [isOpen]
   )
 
   return (
@@ -195,24 +208,20 @@ const ActionPopover = forwardRef<{ isOpen: boolean }, ActionPopoverProps>((props
       <ActionIconButton
         component={icon}
         aria-label='more'
-        onClick={
-          actionIcon?.disabled
-            ? undefined
-            : (e) => {
-                e.stopPropagation()
-                setAnchorEl(e.currentTarget)
-              }
-        }
+        aria-haspopup='menu'
+        aria-expanded={isOpen}
+        aria-controls={isOpen ? popoverId : undefined}
+        onClick={actionIcon?.disabled ? undefined : handleOpen}
         {...actionIcon}
         svgIconProps={svgIconProps}
       />
       <Popover
-        id='action-popover'
-        open={!!anchorEl}
+        id={popoverId}
+        open={isOpen}
         anchorEl={anchorEl}
         onClose={handleClose}
-        onClick={(e: SyntheticEvent) => {
-          e.stopPropagation()
+        onClick={(event: SyntheticEvent) => {
+          event.stopPropagation()
         }}
         disabledArrow
         sx={{
@@ -227,16 +236,16 @@ const ActionPopover = forwardRef<{ isOpen: boolean }, ActionPopoverProps>((props
           ...popoverSx,
         }}
       >
-        <Stack>
+        <Stack role='menu'>
           {actions.map(({ label, onClick, ...others }, index) => {
-            const handleClick = (e: MouseEvent<HTMLLIElement>) => {
+            const handleClick = (event: MouseEvent<HTMLLIElement>) => {
               if (!others.subActions) {
                 handleClose()
               }
-              onClick && onClick(e)
+              onClick?.(event)
             }
 
-            return <ActionPopoverItem key={index} onClick={handleClick} label={label} {...others} />
+            return <ActionPopoverItem key={`${String(label)}-${index}`} onClick={handleClick} label={label} {...others} />
           })}
         </Stack>
       </Popover>

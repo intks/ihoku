@@ -56,6 +56,8 @@ declare module '@mui/material/styles' {
   }
 }
 
+export type ThemeMode = 'light' | 'dark';
+
 export function remToPx(value: string) {
   return Math.round(parseFloat(value) * 16);
 }
@@ -155,7 +157,7 @@ const typography = {
 } as TypographyVariantsOptions;
 
 const createThemeInstance = (
-  themeMode: 'light' | 'dark' = 'light',
+  themeMode: ThemeMode = 'light',
   customPalette?: Partial<Pick<Palette, 'primary' | 'secondary' | 'error' | 'warning' | 'info' | 'success'>>
 ) => {
   const theme = createTheme({

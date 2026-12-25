@@ -6,7 +6,7 @@ import { Radio as MuiRadio, FormControlLabel, FormHelperText, FormControl, Radio
 
 type RadioBaseProps = Pick<
   MuiRadioProps,
-  'checked' | 'defaultChecked' | 'disabled' | 'size' | 'color' | 'sx' | 'value' | 'onChange'
+  'checked' | 'defaultChecked' | 'disabled' | 'size' | 'color' | 'sx' | 'value' | 'onChange' | 'name' | 'id' | 'required' | 'onBlur' | 'onFocus' | 'inputProps'
 >
 
 export interface RadioProps extends RadioBaseProps {
@@ -29,6 +29,10 @@ export interface RadioProps extends RadioBaseProps {
 }
 
 export interface RadioGroupProps {
+  /**
+   * Radio group name applied to each option
+   */
+  name?: string
   /**
    * Radio group value
    */
@@ -91,11 +95,11 @@ const Radio = forwardRef<HTMLButtonElement, RadioProps>(
 Radio.displayName = 'Radio'
 
 export const RadioGroupComponent = forwardRef<HTMLDivElement, RadioGroupProps>(
-  ({ value, defaultValue, onChange, options, children, helperText, error, label, row, sx }, ref) => {
+  ({ name, value, defaultValue, onChange, options, children, helperText, error, label, row, sx }, ref) => {
     return (
       <FormControl error={error} sx={sx}>
         {label && <FormControlLabel label={label} control={<div />} />}
-        <RadioGroup ref={ref} value={value} defaultValue={defaultValue} onChange={onChange} row={row}>
+        <RadioGroup ref={ref} name={name} value={value} defaultValue={defaultValue} onChange={onChange} row={row}>
           {children ||
             options?.map((option) => (
               <FormControlLabel

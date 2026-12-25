@@ -4,12 +4,5 @@
     "composite": false
   },
   "include": ["src"],
-  "exclude": [
-    "node_modules",
-    "dist",
-    "src/apiClient.ts",
-    "src/upload.tsx",
-    "src/ActionPopover.tsx",
-    "src/WebUiProvider.tsx"
-  ]
+  "exclude": ["node_modules", "dist", "src/**/*.test.ts", "src/**/*.test.tsx"]
 }

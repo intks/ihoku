@@ -1,0 +1,69 @@
+import { DrawerDemo } from '../../components/demos/NewComponentDemos'
+
+# Drawer
+
+An accessible slide-over panel with title, description, body, and footer actions. Escape closes the drawer by default.
+
+## Import
+
+```ts
+import { Drawer } from '@intks/ihoku-components'
+import type { DrawerProps, DrawerActionProps } from '@intks/ihoku-components'
+```
+
+## Live demo
+
+<DrawerDemo />
+
+## Example
+
+```tsx
+import { useState } from 'react'
+import { Button, Drawer } from '@intks/ihoku-components'
+
+export default function Example() {
+  const [open, setOpen] = useState(false)
+
+  return (
+    <>
+      <Button variant='contained' onClick={() => setOpen(true)}>
+        Open filters
+      </Button>
+      <Drawer
+        open={open}
+        onClose={() => setOpen(false)}
+        title='Filters'
+        description='Narrow the current result set.'
+        actions={[
+          { label: 'Reset', onClick: () => setOpen(false), variant: 'outlined', color: 'inherit' },
+          { label: 'Apply', onClick: () => setOpen(false), variant: 'contained' },
+        ]}
+      >
+        Filter fields
+      </Drawer>
+    </>
+  )
+}
+```
+
+## API
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `open` | `boolean` | — | Whether the drawer is visible. |
+| `onClose` | `() => void` | — | Close handler. |
+| `anchor` | `'left' \| 'right' \| 'top' \| 'bottom'` | `'right'` | Side the drawer slides from. |
+| `title` | `ReactNode` | — | Drawer title. |
+| `description` | `ReactNode` | — | Supporting text under the title. |
+| `children` | `ReactNode` | — | Drawer body. |
+| `footer` | `ReactNode` | — | Custom footer. Overrides `actions`. |
+| `actions` | `DrawerActionProps[] \| ReactNode` | — | Footer buttons or custom actions. |
+| `hideCloseButton` | `boolean` | `false` | Hides the header close button. |
+| `closeLabel` | `string` | `'Close'` | Accessible name for the close button. |
+| `width` | `string \| number` | `360` | Width for left and right drawers. |
+| `height` | `string \| number` | `320` | Height for top and bottom drawers. |
+| `disableEscapeKeyDown` | `boolean` | `false` | Prevents closing with Escape. |
+| `enabledBackdropClick` | `boolean` | `true` | Allow closing by clicking the backdrop. |
+| `variant` | `'temporary' \| 'permanent' \| 'persistent'` | `'temporary'` | MUI drawer variant. |
+
+`DrawerActionProps` extends `ButtonProps` with a required `label`.

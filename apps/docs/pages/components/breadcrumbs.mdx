@@ -1,0 +1,57 @@
+import { BreadcrumbsDemo } from '../../components/demos/NewComponentDemos'
+
+# Breadcrumbs
+
+A navigation trail with an `items` array or custom children. The current page is marked with `aria-current="page"`.
+
+## Import
+
+```ts
+import { Breadcrumbs } from '@intks/ihoku-components'
+import type { BreadcrumbsProps, BreadcrumbItem } from '@intks/ihoku-components'
+```
+
+## Live demo
+
+<BreadcrumbsDemo />
+
+## Example
+
+```tsx
+import { Breadcrumbs } from '@intks/ihoku-components'
+
+export default function Example() {
+  return (
+    <Breadcrumbs
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Library', href: '/library' },
+        { label: 'Data' },
+      ]}
+    />
+  )
+}
+```
+
+## API
+
+### BreadcrumbsProps
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `BreadcrumbItem[]` | — | Generated crumbs. Ignored when `children` is provided. |
+| `children` | `ReactNode` | — | Custom crumbs. Overrides `items`. |
+| `separator` | `ReactNode` | `'/'` | Separator between crumbs. |
+| `maxItems` | `number` | `8` | Collapse the trail after this many items. |
+| `itemsBeforeCollapse` | `number` | `1` | Visible items before the ellipsis. |
+| `itemsAfterCollapse` | `number` | `1` | Visible items after the ellipsis. |
+| `sx` | `SxProps` | — | Additional styles. |
+
+### BreadcrumbItem
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `ReactNode` | — | Crumb text. |
+| `href` | `string` | — | Link destination. The last item is not rendered as a link. |
+| `onClick` | `(event) => void` | — | Click handler. |
+| `icon` | `ReactNode` | — | Leading icon. |

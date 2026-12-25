@@ -1,0 +1,47 @@
+import { EmptyStateDemo } from '../../components/demos/NewComponentDemos'
+
+# EmptyState
+
+A composable empty view with an icon or illustration, title, description, and actions.
+
+## Import
+
+```ts
+import { EmptyState } from '@intks/ihoku-components'
+import type { EmptyStateProps } from '@intks/ihoku-components'
+```
+
+## Live demo
+
+<EmptyStateDemo />
+
+## Example
+
+```tsx
+import { Button, EmptyState } from '@intks/ihoku-components'
+
+export default function Example() {
+  return (
+    <EmptyState
+      title='No projects yet'
+      description='Create a project to start collecting components and docs.'
+      action={<Button variant='contained'>Create project</Button>}
+      secondaryAction={<Button variant='outlined'>Import</Button>}
+    />
+  )
+}
+```
+
+## API
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `icon` | `ReactNode` | default illustration | Icon or illustration slot. |
+| `title` | `ReactNode` | — | Empty-state heading. |
+| `description` | `ReactNode` | — | Supporting text. |
+| `action` | `ReactNode` | — | Primary action. |
+| `secondaryAction` | `ReactNode` | — | Secondary action. |
+| `size` | `'small' \| 'medium' \| 'large'` | `'medium'` | Visual density. |
+| `compact` | `boolean` | `false` | Compact layout. Equivalent to `size='small'`. |
+| `children` | `ReactNode` | — | Extra content below the actions. |
+| `sx` | `SxProps` | — | Additional styles. |

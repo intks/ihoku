@@ -1,4 +1,4 @@
-import type { SyntheticEvent, ReactNode, HTMLAttributes, MouseEvent } from 'react'
+import type { SyntheticEvent, ReactNode, HTMLAttributes, MouseEvent, Key } from 'react'
 import { forwardRef, Fragment, useEffect } from 'react'
 
 import type {
@@ -206,7 +206,7 @@ const ComboBox = forwardRef<HTMLDivElement, ComboBoxProps>(
     }
 
     const renderOptions = (
-      props: HTMLAttributes<HTMLLIElement> & { key?: string },
+      props: HTMLAttributes<HTMLLIElement> & { key?: Key },
       option: Option,
       state: AutocompleteRenderOptionState
     ) => {
@@ -397,7 +397,7 @@ const ComboBox = forwardRef<HTMLDivElement, ComboBoxProps>(
         ListboxComponent={CustomListbox}
         ListboxProps={ListboxProps}
         renderOption={(
-          props: HTMLAttributes<HTMLLIElement> & { key?: string },
+          props: HTMLAttributes<HTMLLIElement> & { key?: Key },
           option: Option,
           state: AutocompleteRenderOptionState,
         ) => renderOptions(props, option, state)}

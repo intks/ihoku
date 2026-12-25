@@ -2,7 +2,7 @@ import { WebUiProviderDemo } from '../../components/demos/ProviderThemeDemos'
 
 # WebUiProvider
 
-`WebUiProvider` applies the ihoku MUI theme, optional CSS baseline, dialog context, and toast notifications. Wrap the application root with this provider before using library components.
+`WebUiProvider` applies the ihoku MUI theme, optional CSS baseline, dialog context, toast notifications, and confirm dialogs. Wrap the application root with this provider before using library components.
 
 `Dialog` and `Drawer` register with the dialog counter while they are open, which locks body scroll. The lock is released when the overlay closes or unmounts, including during client-side route changes. Use `useDialogContext` when you need to read or adjust that counter yourself.
 
@@ -11,7 +11,7 @@ Set `disableCssBaseline` when the host app already owns global `html`/`body` sty
 ## Import
 
 ```ts
-import { WebUiProvider, useDialogContext } from '@intks/ihoku-components'
+import { WebUiProvider, useDialogContext, useConfirm } from '@intks/ihoku-components'
 import type { WebUiProviderProps, DialogContextValue, CustomPalette, ThemeMode } from '@intks/ihoku-components'
 ```
 
@@ -61,3 +61,7 @@ Returns `DialogContextValue`:
 | `decreaseDialogCount` | `() => void` | Decrement the count, never below 0. Called automatically when those overlays close or unmount. |
 
 `useDialogContext` throws if it is called outside `WebUiProvider`.
+
+### useConfirm
+
+`WebUiProvider` includes `ConfirmProvider`. Call `const confirm = useConfirm()` and `await confirm({ title, description, severity })` to get a `Promise<boolean>`. See [ConfirmDialog](/components/confirm-dialog).

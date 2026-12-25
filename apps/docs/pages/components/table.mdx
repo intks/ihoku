@@ -1,0 +1,72 @@
+import { TableDemo } from '../../components/demos/UtilityDemos'
+
+# Table
+
+A typed data table with column renderers, loading skeletons, empty states, and optional row activation.
+
+## Import
+
+```ts
+import { Table } from '@intks/ihoku-components'
+import type { TableProps, TableColumn } from '@intks/ihoku-components'
+```
+
+## Live demo
+
+<TableDemo />
+
+## Example
+
+```tsx
+import { Table } from '@intks/ihoku-components'
+import type { TableColumn } from '@intks/ihoku-components'
+
+interface UserRow {
+  id: string
+  name: string
+  role: string
+}
+
+const columns: TableColumn<UserRow>[] = [
+  { id: 'name', label: 'Name' },
+  { id: 'role', label: 'Role', render: (row) => row.role },
+]
+
+export default function Example() {
+  return (
+    <Table
+      aria-label='Users'
+      columns={columns}
+      rows={[{ id: '1', name: 'Ada', role: 'Admin' }]}
+      getRowId={(row) => row.id}
+    />
+  )
+}
+```
+
+## API
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `columns` | `TableColumn<T>[]` | — | Column definitions. |
+| `rows` | `T[]` | — | Row data. |
+| `getRowId` | `(row, index) => string \| number` | index | Stable row key. |
+| `loading` | `boolean` | `false` | Shows skeleton rows. |
+| `loadingRowCount` | `number` | `5` | Number of skeleton rows. |
+| `emptyState` | `ReactNode \| EmptyStateProps` | default empty view | Custom empty node or `EmptyState` props. |
+| `onRowClick` | `(row, index) => void` | — | Row click and keyboard activation. |
+| `hover` | `boolean` | `true` when clickable | Highlight rows on hover. |
+| `stickyHeader` | `boolean` | `false` | Stick the header while scrolling. |
+| `size` | `'small' \| 'medium'` | `'medium'` | Table density. |
+| `maxHeight` | `number \| string` | — | Scroll container max height. |
+| `aria-label` | `string` | — | Accessible table name. |
+
+### TableColumn
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `id` | `string` | Unique column id. Used as the default field key. |
+| `label` | `ReactNode` | Header label. |
+| `align` | cell align | Cell alignment. |
+| `accessor` | `keyof T \| (row) => ReactNode` | Field or getter used when `render` is omitted. |
+| `render` | `(row, index) => ReactNode` | Custom cell renderer. |

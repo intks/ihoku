@@ -77,7 +77,7 @@ const useGeolocation = (options: UseGeolocationOptions = {}): UseGeolocationRetu
     if (enabled) {
       getPosition();
     }
-  }, [enabled]);
+  }, [enabled, enableHighAccuracy, timeout, maximumAge]);
 
   return { position, error, loading, getPosition };
 };

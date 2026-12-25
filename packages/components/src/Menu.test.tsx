@@ -37,6 +37,20 @@ const MenuHarness = ({
   )
 }
 
+const CustomMenuHarness = () => {
+  const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null)
+  return (
+    <>
+      <button type="button" onClick={(event) => setAnchorEl(event.currentTarget)}>
+        Open custom
+      </button>
+      <Menu open={Boolean(anchorEl)} anchorEl={anchorEl} onClose={() => setAnchorEl(null)}>
+        <div>Custom content</div>
+      </Menu>
+    </>
+  )
+}
+
 describe('Menu', () => {
   it('opens items, invokes the item handler, and closes', async () => {
     const user = userEvent.setup()
@@ -56,21 +70,8 @@ describe('Menu', () => {
 
   it('renders custom children instead of items', async () => {
     const user = userEvent.setup()
-    const Harness = () => {
-      const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null)
-      return (
-        <>
-          <button type="button" onClick={(event) => setAnchorEl(event.currentTarget)}>
-            Open custom
-          </button>
-          <Menu open={Boolean(anchorEl)} anchorEl={anchorEl} onClose={() => setAnchorEl(null)}>
-            <div>Custom content</div>
-          </Menu>
-        </>
-      )
-    }
 
-    renderWithTheme(<Harness />)
+    renderWithTheme(<CustomMenuHarness />)
     await user.click(screen.getByRole('button', { name: 'Open custom' }))
     expect(screen.getByText('Custom content')).toBeInTheDocument()
   })

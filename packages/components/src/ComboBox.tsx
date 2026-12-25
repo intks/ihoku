@@ -49,6 +49,9 @@ interface TriggerProps {
 
 type CustomListboxProps = HTMLAttributes<HTMLUListElement> & { trigger?: TriggerProps }
 
+const toOption = (item: Option | string): Option =>
+  typeof item === 'string' ? { label: item, value: item } : item
+
 export interface ComboBoxProps {
   id: string
   value: Option | Option[] | null
@@ -199,8 +202,8 @@ const ComboBox = forwardRef<HTMLDivElement, ComboBoxProps>(
     }
     const isSelectAll = !!(Array.isArray(value) && hasSelectAll && value.length === options.length)
 
-    const renderTags = (_: Option[], getTagProps: AutocompleteRenderGetTagProps) => {
-      return [allOption].map((_: Option, index: number) => (
+    const renderTags = (_selectedOptions: Option[], getTagProps: AutocompleteRenderGetTagProps) => {
+      return [allOption].map((_option: Option, index: number) => (
         <Chip {...getTagProps({ index })} key={index} label={allDropdownOptionLabel} size={size} onDelete={undefined} />
       ))
     }
@@ -284,28 +287,25 @@ const ComboBox = forwardRef<HTMLDivElement, ComboBoxProps>(
     }
 
     // Note: If the value is a array, it is included the new added option at this time.
-    const toOption = (item: Option | string): Option =>
-      typeof item === 'string' ? { label: item, value: item } : item
-
     const handleChange = (
       event: SyntheticEvent,
-      value: Option | string | (Option | string)[] | null
+      nextValue: Option | string | (Option | string)[] | null
     ) => {
-      if (value == null) {
+      if (nextValue == null) {
         return
       }
 
-      if (typeof value === 'string') {
-        const option = toOption(value)
+      if (typeof nextValue === 'string') {
+        const option = toOption(nextValue)
         onFieldChange?.(option)
         onChange?.(event, option)
         return
       }
 
-      if (Array.isArray(value)) {
-        const inputValue = value.at(-1)
+      if (Array.isArray(nextValue)) {
+        const inputValue = nextValue.at(-1)
         if (inputValue && typeof inputValue === 'string') {
-          const previousOptions = value.slice(0, -1).map(toOption)
+          const previousOptions = nextValue.slice(0, -1).map(toOption)
           const hasDuplicated = previousOptions.some((option) => option.value === inputValue)
 
           // if current value already has a same option as the lastTime, maintain original field value.
@@ -315,20 +315,20 @@ const ComboBox = forwardRef<HTMLDivElement, ComboBoxProps>(
           }
 
           // New added option(inputValue) from freeSolo input
-          const nextValue = [...previousOptions, toOption(inputValue)]
-          onFieldChange?.(nextValue)
-          onChange?.(event, nextValue)
+          const addedOptions = [...previousOptions, toOption(inputValue)]
+          onFieldChange?.(addedOptions)
+          onChange?.(event, addedOptions)
           return
         }
 
-        const nextValue = value.map(toOption)
-        onFieldChange?.(nextValue)
-        onChange?.(event, nextValue)
+        const normalizedOptions = nextValue.map(toOption)
+        onFieldChange?.(normalizedOptions)
+        onChange?.(event, normalizedOptions)
         return
       }
 
-      onFieldChange?.(value)
-      onChange?.(event, value)
+      onFieldChange?.(nextValue)
+      onChange?.(event, nextValue)
     }
 
     useEffect(() => {
@@ -377,13 +377,14 @@ const ComboBox = forwardRef<HTMLDivElement, ComboBoxProps>(
         onChange={handleChange}
         {...(hasSelectAll &&
           isSelectAll && {
-            renderTags: (value: Option[], getTagProps: AutocompleteRenderGetTagProps) => renderTags(value, getTagProps),
+            renderTags: (tagValue: Option[], getTagProps: AutocompleteRenderGetTagProps) =>
+              renderTags(tagValue, getTagProps),
           })}
         {...(options.find((option: Option) => !!option.groupLabel) && {
           groupBy: (option: Option) => option.groupLabel ?? '',
         })}
         getOptionLabel={(option: Option | string) => (typeof option === 'object' ? option.label : option) ?? ''}
-        isOptionEqualToValue={(option: Option, value: Option) => option.value === value.value}
+        isOptionEqualToValue={(option: Option, selectedOption: Option) => option.value === selectedOption.value}
         renderInput={(params) =>
           renderInput?.(params) || (
             <ComboBoxInput {...params} label={label} placeholder={inputPlaceholder} helperText={helperText} />

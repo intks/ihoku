@@ -7,7 +7,7 @@
     "dev": "next dev -p 3000",
     "build": "next build",
     "start": "npx serve@latest out",
-    "lint": "eslint .",
+    "lint": "oxlint -c ../../.oxlintrc.json .",
     "typecheck": "tsc -p tsconfig.json --noEmit --pretty false"
   },
   "dependencies": {
@@ -26,11 +26,7 @@
     "react-hook-form": "^7.94.0"
   },
   "devDependencies": {
-    "@intks/ihoku-eslint-config": "*",
-    "@next/eslint-plugin-next": "^15.5.31",
     "@types/react": "^19.3.4",
-    "@types/react-dom": "^19.3.0",
-    "eslint": "^8.56.0",
-    "eslint-config-next": "^15.5.31"
+    "@types/react-dom": "^19.3.0"
   }
 }

@@ -41,10 +41,10 @@ const useClipboard = (options: UseClipboardOptions = {}): UseClipboardReturn => 
           setCopied(false);
         }, timeout);
       } catch (err) {
-        const error = err instanceof Error ? err : new Error(String(err));
-        setError(error);
+        const copyError = err instanceof Error ? err : new Error(String(err));
+        setError(copyError);
         setCopied(false);
-        onError?.(error);
+        onError?.(copyError);
       }
     },
     [timeout, onSuccess, onError],

@@ -26,7 +26,7 @@ export default withNextra({
   compiler: {
     emotion: true,
   },
-  // Next 15's built-in lint uses ESLint 9 option names; this repo lints with ESLint 8 via `yarn lint`.
+  // Linting is handled by oxlint via `yarn lint`; skip Next.js's built-in ESLint during builds.
   eslint: {
     ignoreDuringBuilds: true,
   },

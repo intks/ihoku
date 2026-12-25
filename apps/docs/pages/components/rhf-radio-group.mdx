@@ -1,0 +1,58 @@
+import { RHFRadioGroupDemo } from '../../components/demos/RHFDemos'
+
+# RHFRadioGroup
+
+`RadioGroup` bound to React Hook Form through `Controller`. Pass `options` or custom `Radio` children. Field errors replace helper text and set `aria-invalid` on the group.
+
+`control` is optional when the field is rendered inside `FormProvider`.
+
+`react-hook-form` is an optional peer dependency and is required for this component.
+
+## Import
+
+```ts
+import { RHFRadioGroup } from '@intks/ihoku-components'
+import type { RHFRadioGroupProps } from '@intks/ihoku-components'
+```
+
+## Live demo
+
+<RHFRadioGroupDemo />
+
+## Example
+
+```tsx
+import { useForm } from 'react-hook-form'
+import { RHFRadioGroup } from '@intks/ihoku-components'
+
+export default function Example() {
+  const { control } = useForm({ defaultValues: { plan: 'free' } })
+
+  return (
+    <RHFRadioGroup
+      control={control}
+      name='plan'
+      label='Plan'
+      options={[
+        { value: 'free', label: 'Free' },
+        { value: 'pro', label: 'Pro' },
+      ]}
+    />
+  )
+}
+```
+
+## API
+
+`RHFRadioGroupProps` extends `RadioGroupProps` without `name`, `value`, `defaultValue`, and `onChange`.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `control` | `Control<FieldValues>` | — | React Hook Form control object. Falls back to `FormProvider`. |
+| `name` | `string` | — | Field name. Also applied to the radio group. |
+| `rules` | `RegisterOptions` | — | Validation rules passed to `Controller`. |
+| `options` | `{ value, label, disabled? }[]` | — | Generated radio options. |
+| `children` | `ReactNode` | — | Custom radios. Overrides `options`. |
+| `label` | `ReactNode` | — | Group label. |
+| `helperText` | `string` | — | Fallback helper text when there is no field error. |
+| `onFieldChange` | `(event) => void` | — | Extra change handler after the form value updates. |

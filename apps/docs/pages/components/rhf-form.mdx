@@ -1,0 +1,71 @@
+import { RHFFormDemo } from '../../components/demos/RHFDemos'
+
+# RHF Form
+
+A complete React Hook Form example that combines the ihoku RHF suite: `RHFTextField`, `RHFComboBox`, `RHFSelect`, `RHFRadioGroup`, `RHFCheckbox`, `RHFSwitch`, and `RHFSlider`.
+
+The demo uses `FormProvider`, field-level `rules`, and submit-time validation. Each field can also receive an explicit `control` prop.
+
+`react-hook-form` is an optional peer dependency and is required for these components.
+
+## Import
+
+```ts
+import {
+  RHFCheckbox,
+  RHFComboBox,
+  RHFRadioGroup,
+  RHFSelect,
+  RHFSlider,
+  RHFSwitch,
+  RHFTextField,
+} from '@intks/ihoku-components'
+```
+
+## Live demo
+
+<RHFFormDemo />
+
+## Example
+
+```tsx
+import { FormProvider, useForm } from 'react-hook-form'
+import {
+  Button,
+  RHFCheckbox,
+  RHFSelect,
+  RHFTextField,
+  Stack,
+} from '@intks/ihoku-components'
+
+export default function Example() {
+  const methods = useForm({
+    defaultValues: { displayName: '', role: '', terms: false },
+  })
+
+  return (
+    <FormProvider {...methods}>
+      <Stack spacing={2}>
+        <RHFTextField name='displayName' label='Display name' rules={{ required: 'Display name is required' }} />
+        <RHFSelect
+          name='role'
+          label='Role'
+          options={[
+            { value: 'admin', label: 'Admin' },
+            { value: 'editor', label: 'Editor' },
+          ]}
+          rules={{ required: 'Role is required' }}
+        />
+        <RHFCheckbox
+          name='terms'
+          label='Accept the terms'
+          rules={{ validate: (value) => value === true || 'You must accept the terms' }}
+        />
+        <Button variant='contained' onClick={methods.handleSubmit((values) => console.log(values))}>
+          Submit
+        </Button>
+      </Stack>
+    </FormProvider>
+  )
+}
+```

@@ -4,6 +4,8 @@ import { RHFComboBoxDemo } from '../../components/demos/RHFDemos'
 
 `ComboBox` bound to React Hook Form through `useController`. The field id is derived from `name`. Multiple mode and select-all default to an empty array.
 
+`control` is optional when the field is rendered inside `FormProvider`.
+
 `react-hook-form` is an optional peer dependency and is required for this component.
 
 ## Import
@@ -41,8 +43,9 @@ export default function Example() {
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `control` | `Control<FieldValues>` | — | React Hook Form control object. |
+| `control` | `Control<FieldValues>` | — | React Hook Form control object. Falls back to `FormProvider`. |
 | `name` | `string` | — | Field name. Also used to build the combo box id. |
+| `rules` | `RegisterOptions` | — | Validation rules passed to `useController`. |
 | `options` | `ComboBoxOption[]` | — | Available options. |
 | `label` | `string \| ReactNode` | — | Input label. |
 | `required` | `boolean` | `false` | Marks the input as required. |

@@ -1,13 +1,15 @@
 import type { ChangeEvent } from 'react'
-import type { Control, FieldValues } from 'react-hook-form'
+import type { Control, FieldValues, RegisterOptions } from 'react-hook-form'
 import { Controller } from 'react-hook-form'
 
 import type { TextFieldProps } from './TextField'
 import TextField from './TextField'
+import useRHFControl from './useRHFControl'
 
 export interface RHFTextFieldProps extends TextFieldProps {
-  control: Control<FieldValues>
+  control?: Control<FieldValues>
   name: string
+  rules?: RegisterOptions
   helperTextEnabled?: boolean
   onFieldChange?: (value: ChangeEvent<HTMLInputElement>) => void
 }
@@ -15,15 +17,19 @@ export interface RHFTextFieldProps extends TextFieldProps {
 const RHFTextField = ({
   control,
   name,
+  rules,
   helperText,
   helperTextEnabled = true,
   onFieldChange,
   ...others
 }: RHFTextFieldProps) => {
+  const resolvedControl = useRHFControl(control)
+
   return (
     <Controller
-      control={control}
+      control={resolvedControl}
       name={name}
+      rules={rules}
       render={({ field: { onChange, ...restField }, fieldState: { error } }) => {
         return (
           <TextField

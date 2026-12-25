@@ -42,8 +42,21 @@ export interface SwitchProps extends SwitchBaseProps {
 }
 
 const Switch = forwardRef<HTMLButtonElement, SwitchProps>(
-  ({ label, helperText, labelPlacement = 'end', error, sx, ...others }, ref) => {
-    const switchComponent = <MuiSwitch ref={ref} sx={sx} {...others} />
+  ({ label, helperText, labelPlacement = 'end', error, sx, inputProps, ...others }, ref) => {
+    const switchComponent = (
+      <MuiSwitch
+        ref={ref}
+        sx={sx}
+        inputProps={inputProps}
+        {...others}
+        slotProps={{
+          input: {
+            ...inputProps,
+            'aria-invalid': error ? true : inputProps?.['aria-invalid'],
+          },
+        }}
+      />
+    )
 
     if (label || helperText) {
       return (

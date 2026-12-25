@@ -79,10 +79,13 @@ const Slider = forwardRef<HTMLSpanElement, SliderProps>(
           ref={ref}
           value={value}
           aria-labelledby={label ? labelId : undefined}
-          slotProps={{
-            input: helperText ? { 'aria-describedby': helperTextId } : undefined,
-          }}
           {...others}
+          slotProps={{
+            input: {
+              ...(helperText ? { 'aria-describedby': helperTextId } : {}),
+              ...(error ? { 'aria-invalid': true } : {}),
+            },
+          }}
         />
         {helperText && (
           <FormHelperText id={helperTextId} error={error} sx={{ mt: 0.5 }}>

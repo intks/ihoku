@@ -4,6 +4,8 @@ import { RHFTextFieldDemo } from '../../components/demos/RHFDemos'
 
 `TextField` bound to React Hook Form through `Controller`. Field errors are shown as helper text unless `helperTextEnabled` is `false`.
 
+`control` is optional when the field is rendered inside `FormProvider`.
+
 `react-hook-form` is an optional peer dependency and is required for this component.
 
 ## Import
@@ -36,8 +38,9 @@ export default function Example() {
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `control` | `Control<FieldValues>` | — | React Hook Form control object. |
+| `control` | `Control<FieldValues>` | — | React Hook Form control object. Falls back to `FormProvider`. |
 | `name` | `string` | — | Field name. |
+| `rules` | `RegisterOptions` | — | Validation rules passed to `Controller`. |
 | `helperTextEnabled` | `boolean` | `true` | When `true`, the field error message replaces helper text. |
 | `onFieldChange` | `(event: ChangeEvent<HTMLInputElement>) => void` | — | Extra change handler after the form value updates. |
 | `helperText` | `string` | — | Fallback helper text when there is no field error. |

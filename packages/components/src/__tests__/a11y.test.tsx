@@ -19,6 +19,12 @@ import EmptyState from '../EmptyState'
 import IconButton from '../IconButton'
 import Pagination from '../Pagination'
 import { RadioGroupComponent as RadioGroup } from '../Radio'
+import RHFCheckbox from '../RHFCheckbox'
+import RHFComboBox from '../RHFComboBox'
+import RHFRadioGroup from '../RHFRadioGroup'
+import RHFSelect from '../RHFSelect'
+import RHFSlider from '../RHFSlider'
+import RHFSwitch from '../RHFSwitch'
 import RHFTextField from '../RHFTextField'
 import Select from '../Select'
 import Slider from '../Slider'
@@ -52,6 +58,53 @@ const RHFTextFieldForm = () => {
   return (
     <form>
       <RHFTextField control={control} name='email' label='Email' />
+    </form>
+  )
+}
+
+const RHFSuiteForm = () => {
+  const { control } = useForm<{
+    person: Option | Record<string, never>
+    role: string
+    terms: boolean
+    alerts: boolean
+    plan: string
+    volume: number
+  }>({
+    defaultValues: {
+      person: comboBoxOptions[0],
+      role: 'editor',
+      terms: false,
+      alerts: true,
+      plan: 'free',
+      volume: 40,
+    },
+  })
+
+  return (
+    <form>
+      <RHFComboBox control={control} name='person' label='Person' options={comboBoxOptions} />
+      <RHFSelect
+        control={control}
+        name='role'
+        label='Role'
+        options={[
+          { value: 'admin', label: 'Admin' },
+          { value: 'editor', label: 'Editor' },
+        ]}
+      />
+      <RHFCheckbox control={control} name='terms' label='Accept terms' />
+      <RHFSwitch control={control} name='alerts' label='Email alerts' />
+      <RHFRadioGroup
+        control={control}
+        name='plan'
+        label='Plan'
+        options={[
+          { value: 'free', label: 'Free' },
+          { value: 'pro', label: 'Pro' },
+        ]}
+      />
+      <RHFSlider control={control} name='volume' label='Volume' />
     </form>
   )
 }
@@ -245,5 +298,9 @@ describe('component accessibility', () => {
 
   it('RHFTextField has no axe violations', async () => {
     await renderAndCheck(<RHFTextFieldForm />)
+  })
+
+  it('RHF form suite has no axe violations', async () => {
+    await renderAndCheck(<RHFSuiteForm />)
   })
 })

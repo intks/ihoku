@@ -1,0 +1,62 @@
+import { StepperDemo } from '../../components/demos/UtilityDemos'
+
+# Stepper
+
+A typed step indicator for linear or clickable flows. Supports horizontal and vertical layouts, descriptions, optional labels, errors, and custom icons.
+
+## Import
+
+```ts
+import { Stepper } from '@intks/ihoku-components'
+import type { StepperProps, StepItem } from '@intks/ihoku-components'
+```
+
+## Live demo
+
+<StepperDemo />
+
+## Example
+
+```tsx
+import { useState } from 'react'
+import { Stepper } from '@intks/ihoku-components'
+
+export default function Example() {
+  const [activeStep, setActiveStep] = useState(0)
+
+  return (
+    <Stepper
+      activeStep={activeStep}
+      onStepClick={setActiveStep}
+      steps={[
+        { label: 'Account', description: 'Create your login.' },
+        { label: 'Profile', optional: 'Optional' },
+        { label: 'Review' },
+      ]}
+    />
+  )
+}
+```
+
+## API
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `steps` | `StepItem[]` | — | Ordered steps. |
+| `activeStep` | `number` | `0` | Zero-based active index. |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Layout direction. |
+| `alternativeLabel` | `boolean` | `false` | Place labels under icons in horizontal mode. |
+| `nonLinear` | `boolean` | `false` | Allow jumping between steps. |
+| `onStepClick` | `(index) => void` | — | Makes steps clickable. |
+
+### StepItem
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `label` | `ReactNode` | Step title. |
+| `description` | `ReactNode` | Supporting text. Shown as caption horizontally and as content vertically. |
+| `optional` | `ReactNode` | Optional hint. |
+| `error` | `boolean` | Marks the step as failed. |
+| `icon` | `ReactNode` | Custom icon. |
+| `completed` | `boolean` | Override completed state. |
+| `disabled` | `boolean` | Disable the step. |

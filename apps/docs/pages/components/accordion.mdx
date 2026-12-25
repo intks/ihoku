@@ -1,0 +1,57 @@
+import { AccordionDemo } from '../../components/demos/UtilityDemos'
+
+# Accordion
+
+Expandable sections with a declarative `items` API or composable `AccordionPanel` children. Supports controlled and uncontrolled expanded state.
+
+## Import
+
+```ts
+import { Accordion, AccordionPanel } from '@intks/ihoku-components'
+import type { AccordionProps, AccordionItem, AccordionPanelProps } from '@intks/ihoku-components'
+```
+
+## Live demo
+
+<AccordionDemo />
+
+## Example
+
+```tsx
+import { Accordion } from '@intks/ihoku-components'
+
+export default function Example() {
+  return (
+    <Accordion
+      defaultExpanded='theme'
+      items={[
+        { id: 'theme', title: 'Theme', content: 'Palette and typography.' },
+        { id: 'forms', title: 'Forms', content: 'Inputs share the same density.' },
+      ]}
+    />
+  )
+}
+```
+
+## API
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `AccordionItem[]` | — | Declarative panels. Ignored when `children` is set. |
+| `children` | `ReactNode` | — | Composable panels such as `AccordionPanel`. |
+| `expanded` | `string \| string[] \| false` | — | Controlled expanded id or ids. |
+| `defaultExpanded` | `string \| string[]` | item flags | Initial expanded id or ids. |
+| `onChange` | `(expanded) => void` | — | Fired when expansion changes. |
+| `multiple` | `boolean` | `false` | Allow more than one open panel. |
+| `disabled` | `boolean` | `false` | Disable every item. |
+| `expandIcon` | `ReactNode` | chevron | Custom expand icon. |
+
+### AccordionItem
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `id` | `string` | Stable item id. |
+| `title` | `ReactNode` | Summary content. |
+| `content` | `ReactNode` | Details content. |
+| `disabled` | `boolean` | Disable this item. |
+| `defaultExpanded` | `boolean` | Expand by default in uncontrolled mode. |

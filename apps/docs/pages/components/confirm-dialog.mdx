@@ -1,0 +1,67 @@
+import { ConfirmDialogDemo } from '../../components/demos/UtilityDemos'
+
+# ConfirmDialog
+
+A confirmation dialog built on `Dialog` and `Button`. Use the declarative component, or call `useConfirm()` from `WebUiProvider` / `ConfirmProvider` to await a `Promise<boolean>`.
+
+Open confirmations reuse the Dialog scroll lock, including cleanup on close or unmount.
+
+## Import
+
+```ts
+import { ConfirmDialog, ConfirmProvider, useConfirm } from '@intks/ihoku-components'
+import type { ConfirmDialogProps, ConfirmOptions } from '@intks/ihoku-components'
+```
+
+## Live demo
+
+<ConfirmDialogDemo />
+
+## Example
+
+```tsx
+import { Button, useConfirm } from '@intks/ihoku-components'
+
+export default function Example() {
+  const confirm = useConfirm()
+
+  const handleDelete = async () => {
+    const accepted = await confirm({
+      title: 'Delete project',
+      description: 'This action cannot be undone.',
+      confirmText: 'Delete',
+      severity: 'danger',
+    })
+
+    if (!accepted) return
+    // delete the project
+  }
+
+  return (
+    <Button color='error' variant='contained' onClick={handleDelete}>
+      Delete project
+    </Button>
+  )
+}
+```
+
+## API
+
+### ConfirmDialog
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `open` | `boolean` | — | Whether the dialog is visible. |
+| `title` | `ReactNode` | `'Please confirm'` | Dialog title. |
+| `description` | `ReactNode` | — | Supporting text. |
+| `confirmText` | `string` | `'Confirm'` | Confirm button label. |
+| `cancelText` | `string` | `'Cancel'` | Cancel button label. |
+| `severity` | `'info' \| 'warning' \| 'danger'` | `'info'` | Maps to the confirm button color. |
+| `confirmColor` | Button color | from `severity` | Overrides the confirm color. |
+| `loading` | `boolean` | — | Busy state. Async `onConfirm` also sets this automatically. |
+| `onConfirm` | `() => void \| Promise<void>` | — | Confirm handler. |
+| `onCancel` | `() => void` | — | Cancel or dismiss handler. |
+
+### useConfirm
+
+`useConfirm()` returns `(options?: ConfirmOptions) => Promise<boolean>`. It resolves `true` after confirm and `false` after cancel, Escape, or provider unmount. `WebUiProvider` already includes `ConfirmProvider`.

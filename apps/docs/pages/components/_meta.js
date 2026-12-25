@@ -38,6 +38,7 @@ export default {
   },
   alert: 'Alert',
   dialog: 'Dialog',
+  'confirm-dialog': 'ConfirmDialog',
   snackbar: 'Snackbar',
   toast: 'Toast',
   progress: 'Progress',
@@ -48,6 +49,8 @@ export default {
     title: 'Navigation & Overlays',
   },
   tabs: 'Tabs',
+  accordion: 'Accordion',
+  stepper: 'Stepper',
   breadcrumbs: 'Breadcrumbs',
   pagination: 'Pagination',
   menu: 'Menu',
@@ -62,4 +65,5 @@ export default {
   avatar: 'Avatar',
   badge: 'Badge',
   chip: 'Chip',
+  table: 'Table',
 }

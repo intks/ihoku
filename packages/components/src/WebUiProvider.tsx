@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import type { Palette } from '@mui/material'
 import { CssBaseline, ThemeProvider } from '@mui/material'
 
+import ConfirmProvider from './ConfirmProvider'
 import { ToastProvider } from './ToastProvider'
 import { theme } from './styles'
 import type { ThemeMode } from './styles'
@@ -62,7 +63,9 @@ const WebUiProvider = ({
     <DialogContext.Provider value={value}>
       <ThemeProvider theme={theme(themeMode, customPalette)}>
         {disableCssBaseline ? null : <CssBaseline />}
-        <ToastProvider>{children}</ToastProvider>
+        <ToastProvider>
+          <ConfirmProvider>{children}</ConfirmProvider>
+        </ToastProvider>
       </ThemeProvider>
     </DialogContext.Provider>
   )

@@ -31,10 +31,10 @@ const useFileReader = (options: UseFileReaderOptions = {}): UseFileReaderReturn 
       const reader = new FileReader();
 
       reader.onload = (event) => {
-        const result = event.target?.result ?? null;
-        setResult(result);
+        const loadedResult = event.target?.result ?? null;
+        setResult(loadedResult);
         setLoading(false);
-        onLoad?.(result);
+        onLoad?.(loadedResult);
       };
 
       reader.onerror = (event) => {

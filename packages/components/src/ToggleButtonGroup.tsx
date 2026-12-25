@@ -220,7 +220,8 @@ const ToggleButtonGroup = ({
             const widthProperty = isVertical ? 'offsetHeight' : 'offsetWidth';
             const startProperty = isVertical ? 'offsetTop' : 'offsetLeft';
             const prevElement = groupRef.current?.children[index - 1] as HTMLElement;
-            const prevElementPosition = prevElement?.[startProperty] ?? 0 + prevElement?.[widthProperty] ?? 0;
+            const prevElementPosition =
+              (prevElement?.[startProperty] ?? 0) + (prevElement?.[widthProperty] ?? 0);
             if (groupRef.current) {
               const scrollProperty = isVertical ? 'scrollTop' : 'scrollLeft';
               groupRef.current[scrollProperty] = prevElementPosition;

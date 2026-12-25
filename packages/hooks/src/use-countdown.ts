@@ -30,10 +30,11 @@ export const useCountdownDate = (targetDate: Date, placeholder = '- -'): UseCoun
     minutes: placeholder,
     seconds: placeholder,
   })
+  const targetTime = targetDate.getTime()
 
   const handleUpdate = useCallback(() => {
     const now = new Date()
-    const { days, hours, minutes, seconds } = calculateTimeDifference(targetDate, now)
+    const { days, hours, minutes, seconds } = calculateTimeDifference(new Date(targetTime), now)
 
     setValue({
       days: formatTime(days),
@@ -41,13 +42,13 @@ export const useCountdownDate = (targetDate: Date, placeholder = '- -'): UseCoun
       minutes: formatTime(minutes),
       seconds: formatTime(seconds),
     })
-  }, [targetDate])
+  }, [targetTime])
 
   useEffect(() => {
     handleUpdate()
     const interval = setInterval(handleUpdate, 1000)
     return () => clearInterval(interval)
-  }, [])
+  }, [handleUpdate])
 
   return value
 }

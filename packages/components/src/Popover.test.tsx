@@ -28,6 +28,20 @@ const PopoverHarness = ({ onClose }: { onClose?: () => void }) => {
   )
 }
 
+const PlainPopoverHarness = () => {
+  const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null)
+  return (
+    <>
+      <button type="button" onClick={(event) => setAnchorEl(event.currentTarget)}>
+        Open plain
+      </button>
+      <Popover open={Boolean(anchorEl)} anchorEl={anchorEl} disabledArrow>
+        No arrow
+      </Popover>
+    </>
+  )
+}
+
 describe('Popover', () => {
   it('shows children when open and closes from the backdrop', async () => {
     const user = userEvent.setup()
@@ -44,21 +58,8 @@ describe('Popover', () => {
 
   it('can hide the arrow', async () => {
     const user = userEvent.setup()
-    const Harness = () => {
-      const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null)
-      return (
-        <>
-          <button type="button" onClick={(event) => setAnchorEl(event.currentTarget)}>
-            Open plain
-          </button>
-          <Popover open={Boolean(anchorEl)} anchorEl={anchorEl} disabledArrow>
-            No arrow
-          </Popover>
-        </>
-      )
-    }
 
-    renderWithTheme(<Harness />)
+    renderWithTheme(<PlainPopoverHarness />)
     await user.click(screen.getByRole('button', { name: 'Open plain' }))
     expect(screen.getByText('No arrow')).toBeInTheDocument()
   })

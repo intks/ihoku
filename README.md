@@ -4,7 +4,6 @@ Monorepo for the ihoku React hooks and components libraries, plus the documentat
 
 - `packages/hooks` – publishable package `@intks/ihoku-hooks`
 - `packages/components` – publishable package `@intks/ihoku-components`
-- `packages/eslint-config` – shared ESLint config `@intks/ihoku-eslint-config`
 - `apps/docs` – docs site (`@intks/ihoku-doc`, Next.js + Nextra)
 
 ## Quick Start
@@ -88,7 +87,8 @@ yarn dev:docs
 - `yarn build:ihoku-components` – build `@intks/ihoku-components`
 - `yarn build:docs` – build docs site
 - `yarn dev:docs` – start docs site
-- `yarn lint` – run ESLint
+- `yarn lint` – run oxlint across `packages` and `apps/docs`
+- `yarn lint:fix` – run oxlint and apply safe automatic fixes
 - `yarn typecheck` – run TypeScript checks for all workspaces
 - `yarn test` – run unit tests for hooks and components
 - `yarn changeset` – add a changeset for `@intks/ihoku-hooks` and/or `@intks/ihoku-components`
@@ -97,7 +97,7 @@ yarn dev:docs
 
 ## Release Flow
 
-Releases are managed with [Changesets](https://github.com/changesets/changesets). Only `@intks/ihoku-hooks` and `@intks/ihoku-components` are published. `@intks/ihoku-doc` and `@intks/ihoku-eslint-config` stay private and are ignored.
+Releases are managed with [Changesets](https://github.com/changesets/changesets). Only `@intks/ihoku-hooks` and `@intks/ihoku-components` are published. `@intks/ihoku-doc` stays private and is ignored.
 
 1. After changing a publishable package, run `yarn changeset` and commit the generated markdown file under `.changeset/`.
 2. Open a pull request as usual. When it lands on `main`, the Release workflow opens or updates a **Version Packages** pull request. That PR runs `yarn version-packages`, bumps versions, writes `CHANGELOG.md`, and consumes the pending changesets.

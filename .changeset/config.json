@@ -7,5 +7,5 @@
   "access": "public",
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
-  "ignore": ["@intks/ihoku-doc", "@intks/ihoku-eslint-config"]
+  "ignore": ["@intks/ihoku-doc"]
 }

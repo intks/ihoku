@@ -17,8 +17,8 @@ const useIntersectionObserver = <T extends HTMLElement = HTMLElement>(
     }
 
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        setEntry(entry);
+      ([observedEntry]) => {
+        setEntry(observedEntry);
       },
       observerOptions,
     );

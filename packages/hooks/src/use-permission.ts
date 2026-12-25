@@ -48,7 +48,7 @@ const usePermission = (permissionName: PermissionName): PermissionState => {
         return () => {
           result.removeEventListener('change', handleChange);
         };
-      } catch (error) {
+      } catch (_error) {
         if (isMounted) {
           setState(null);
         }

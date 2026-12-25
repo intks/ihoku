@@ -33,8 +33,8 @@ For detailed API documentation and examples, please visit: [ihoku Documentation]
 
 ## Peer Dependencies
 
-- `react >= 18`
-- `react-dom >= 18`
+- `react ^19`
+- `react-dom ^19`
 
 ## License
 

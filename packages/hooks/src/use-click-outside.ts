@@ -7,7 +7,7 @@ export interface UseClickOutsideOptions {
 
 const useClickOutside = <T extends HTMLElement = HTMLElement>(
   options: UseClickOutsideOptions,
-): RefObject<T> => {
+): RefObject<T | null> => {
   const { handler, enabled = true } = options;
   const ref = useRef<T>(null);
   const handlerRef = useRef(handler);

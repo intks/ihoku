@@ -11,7 +11,7 @@ import { useLatest } from '@intks/ihoku-hooks'
 ## API
 
 ```ts
-useLatest<T>(value: T): MutableRefObject<T>
+useLatest<T>(value: T): RefObject<T>
 ```
 
 **Parameters**
@@ -20,7 +20,7 @@ useLatest<T>(value: T): MutableRefObject<T>
 
 **Returns**
 
-- Returns a `MutableRefObject<T>` that always contains the latest value.
+- Returns a `RefObject<T>` that always contains the latest value.
 
 ## Example
 

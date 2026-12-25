@@ -133,8 +133,8 @@ const ToggleButtonGroup = ({
   const [showPrevIcon, setShowPrevIcon] = useState<boolean>(false);
   const [showNextIcon, setShowNextIcon] = useState<boolean>(false);
   const groupRef = useRef<HTMLDivElement | null>(null);
-  const firstObserverRef = useRef<IntersectionObserver>();
-  const lastObserverRef = useRef<IntersectionObserver>();
+  const firstObserverRef = useRef<IntersectionObserver | undefined>(undefined);
+  const lastObserverRef = useRef<IntersectionObserver | undefined>(undefined);
 
   const isVertical = orientation === 'vertical';
 

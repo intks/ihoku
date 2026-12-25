@@ -6,7 +6,7 @@ export interface UseIntersectionObserverOptions extends IntersectionObserverInit
 
 const useIntersectionObserver = <T extends HTMLElement = HTMLElement>(
   options: UseIntersectionObserverOptions = {},
-): [RefObject<T>, IntersectionObserverEntry | null] => {
+): [RefObject<T | null>, IntersectionObserverEntry | null] => {
   const { enabled = true, ...observerOptions } = options;
   const ref = useRef<T>(null);
   const [entry, setEntry] = useState<IntersectionObserverEntry | null>(null);

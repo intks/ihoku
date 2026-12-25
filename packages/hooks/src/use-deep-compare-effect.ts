@@ -36,7 +36,7 @@ const isEqual = (a: unknown, b: unknown): boolean => {
 };
 
 const useDeepCompareEffect = (effect: EffectCallback, deps: DependencyList) => {
-  const depsRef = useRef<DependencyList>();
+  const depsRef = useRef<DependencyList | undefined>(undefined);
   const signalRef = useRef(0);
 
   if (!isEqual(depsRef.current, deps)) {

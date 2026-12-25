@@ -40,8 +40,8 @@ import { useDisclosure } from '@intks/ihoku-hooks'
 
 Peer dependencies:
 
-- react >= 18
-- react-dom >= 18
+- react ^19
+- react-dom ^19
 
 ## Package: @intks/ihoku-components
 
@@ -63,8 +63,8 @@ import { Button, WebUiProvider } from '@intks/ihoku-components'
 
 Peer dependencies:
 
-- react >= 18
-- react-dom >= 18
+- react ^19
+- react-dom ^19
 - @mui/material ^7
 - @emotion/react ^11
 - @emotion/styled ^11

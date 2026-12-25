@@ -5,11 +5,12 @@ export interface Size {
   height: number;
 }
 
-const useSize = <T extends HTMLElement = HTMLElement>(ref: RefObject<T>): Size => {
+const useSize = <T extends HTMLElement = HTMLElement>(ref: RefObject<T | null>): Size => {
   const [size, setSize] = useState<Size>({ width: 0, height: 0 });
 
   useEffect(() => {
-    if (!ref.current) {
+    const element = ref.current;
+    if (!element) {
       return;
     }
 
@@ -25,7 +26,7 @@ const useSize = <T extends HTMLElement = HTMLElement>(ref: RefObject<T>): Size =
       });
     });
 
-    resizeObserver.observe(ref.current);
+    resizeObserver.observe(element);
 
     return () => {
       resizeObserver.disconnect();

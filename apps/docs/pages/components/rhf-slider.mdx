@@ -1,0 +1,48 @@
+import { RHFSliderDemo } from '../../components/demos/RHFDemos'
+
+# RHFSlider
+
+`Slider` bound to React Hook Form through `Controller`. The field value is a `number` or a `number[]` range. Field errors replace helper text and set `aria-invalid` on the thumb.
+
+`control` is optional when the field is rendered inside `FormProvider`.
+
+`react-hook-form` is an optional peer dependency and is required for this component.
+
+## Import
+
+```ts
+import { RHFSlider } from '@intks/ihoku-components'
+import type { RHFSliderProps } from '@intks/ihoku-components'
+```
+
+## Live demo
+
+<RHFSliderDemo />
+
+## Example
+
+```tsx
+import { useForm } from 'react-hook-form'
+import { RHFSlider } from '@intks/ihoku-components'
+
+export default function Example() {
+  const { control } = useForm({ defaultValues: { volume: 40 } })
+
+  return <RHFSlider control={control} name='volume' label='Volume' showValue min={0} max={100} />
+}
+```
+
+## API
+
+`RHFSliderProps` extends `SliderProps` without `value`, `defaultValue`, and `onChange`.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `control` | `Control<FieldValues>` | — | React Hook Form control object. Falls back to `FormProvider`. |
+| `name` | `string` | — | Field name. |
+| `rules` | `RegisterOptions` | — | Validation rules passed to `Controller`. |
+| `label` | `ReactNode` | — | Label above the slider. |
+| `helperText` | `string` | — | Fallback helper text when there is no field error. |
+| `min` | `number` | `0` | Minimum value. |
+| `max` | `number` | `100` | Maximum value. |
+| `onFieldChange` | `(value: number \| number[]) => void` | — | Extra change handler after the form value updates. |

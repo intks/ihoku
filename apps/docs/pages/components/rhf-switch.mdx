@@ -1,0 +1,46 @@
+import { RHFSwitchDemo } from '../../components/demos/RHFDemos'
+
+# RHFSwitch
+
+`Switch` bound to React Hook Form through `Controller`. The field value is a boolean. Field errors replace helper text and set `aria-invalid`.
+
+`control` is optional when the field is rendered inside `FormProvider`.
+
+`react-hook-form` is an optional peer dependency and is required for this component.
+
+## Import
+
+```ts
+import { RHFSwitch } from '@intks/ihoku-components'
+import type { RHFSwitchProps } from '@intks/ihoku-components'
+```
+
+## Live demo
+
+<RHFSwitchDemo />
+
+## Example
+
+```tsx
+import { useForm } from 'react-hook-form'
+import { RHFSwitch } from '@intks/ihoku-components'
+
+export default function Example() {
+  const { control } = useForm({ defaultValues: { alerts: true } })
+
+  return <RHFSwitch control={control} name='alerts' label='Email alerts' />
+}
+```
+
+## API
+
+`RHFSwitchProps` extends `SwitchProps` without `checked`, `defaultChecked`, `onChange`, and `value`.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `control` | `Control<FieldValues>` | — | React Hook Form control object. Falls back to `FormProvider`. |
+| `name` | `string` | — | Field name. |
+| `rules` | `RegisterOptions` | — | Validation rules passed to `Controller`. |
+| `label` | `ReactNode` | — | Visible label. |
+| `helperText` | `string` | — | Fallback helper text when there is no field error. |
+| `onFieldChange` | `(event, checked) => void` | — | Extra change handler after the form value updates. |

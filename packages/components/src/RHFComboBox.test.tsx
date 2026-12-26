@@ -1,6 +1,6 @@
 import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { useForm } from 'react-hook-form'
+import { FormProvider, useForm } from 'react-hook-form'
 import { describe, expect, it } from 'vitest'
 
 import RHFComboBox from './RHFComboBox'
@@ -45,5 +45,33 @@ describe('RHFComboBox', () => {
 
     await user.click(screen.getByRole('button', { name: 'Validate' }))
     expect(await screen.findByText('Person is required')).toBeInTheDocument()
+    expect(screen.getByRole('combobox', { name: 'Person' })).toHaveAttribute('aria-invalid', 'true')
+  })
+
+  it('works with FormProvider when control is omitted', async () => {
+    const user = userEvent.setup()
+
+    const ProviderForm = () => {
+      const methods = useForm<{ person: { label: string; value: string } | Record<string, never> }>({
+        defaultValues: { person: {} },
+      })
+
+      return (
+        <FormProvider {...methods}>
+          <form>
+            <RHFComboBox name="person" label="Person" options={options} />
+            <div data-testid="selected">
+              {methods.watch('person') && 'value' in methods.watch('person') ? methods.watch('person').value : ''}
+            </div>
+          </form>
+        </FormProvider>
+      )
+    }
+
+    renderWithTheme(<ProviderForm />)
+
+    await user.click(screen.getByRole('combobox', { name: 'Person' }))
+    await user.click(screen.getByRole('option', { name: 'Alpha' }))
+    expect(screen.getByTestId('selected')).toHaveTextContent('alpha')
   })
 })

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import type { Control, FieldValues } from 'react-hook-form'
+import type { Control, FieldValues, RegisterOptions } from 'react-hook-form'
 import { useController } from 'react-hook-form'
 
 import type { SxProps, Theme, AutocompleteRenderInputParams } from '@mui/material'
@@ -7,10 +7,12 @@ import type { SxProps, Theme, AutocompleteRenderInputParams } from '@mui/materia
 import type { ComboBoxProps } from './ComboBox'
 import ComboBox from './ComboBox'
 import ComboBoxInput from './ComboBoxInput'
+import useRHFControl from './useRHFControl'
 
 export interface RHFComboBoxProps extends Omit<ComboBoxProps, 'id' | 'value'> {
-  control: Control<FieldValues>
+  control?: Control<FieldValues>
   name: string
+  rules?: RegisterOptions
   required?: boolean
   helperText?: ReactNode
   inputSx?: SxProps<Theme>
@@ -19,6 +21,7 @@ export interface RHFComboBoxProps extends Omit<ComboBoxProps, 'id' | 'value'> {
 const RHFComboBox = ({
   control,
   name,
+  rules,
   label,
   options,
   required,
@@ -41,12 +44,14 @@ const RHFComboBox = ({
   clearIcon,
   ...others
 }: RHFComboBoxProps) => {
+  const resolvedControl = useRHFControl(control)
   const {
     field: { onChange: onFieldChange, ...otherFields },
     fieldState: { error },
   } = useController({
-    control,
+    control: resolvedControl,
     name,
+    rules,
     defaultValue: multiple || hasSelectAll ? [] : {},
   })
 

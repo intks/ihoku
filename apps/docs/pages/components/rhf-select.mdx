@@ -1,0 +1,54 @@
+import { RHFSelectDemo } from '../../components/demos/RHFDemos'
+
+# RHFSelect
+
+`Select` bound to React Hook Form through `Controller`. Field errors replace helper text and mark the control as invalid.
+
+`control` is optional when the field is rendered inside `FormProvider`.
+
+`react-hook-form` is an optional peer dependency and is required for this component.
+
+## Import
+
+```ts
+import { RHFSelect } from '@intks/ihoku-components'
+import type { RHFSelectProps } from '@intks/ihoku-components'
+```
+
+## Live demo
+
+<RHFSelectDemo />
+
+## Example
+
+```tsx
+import { FormProvider, useForm } from 'react-hook-form'
+import { RHFSelect } from '@intks/ihoku-components'
+
+const options = [
+  { value: 'admin', label: 'Admin' },
+  { value: 'editor', label: 'Editor' },
+]
+
+export default function Example() {
+  const methods = useForm({ defaultValues: { role: 'editor' } })
+
+  return (
+    <FormProvider {...methods}>
+      <RHFSelect name='role' label='Role' options={options} rules={{ required: 'Role is required' }} />
+    </FormProvider>
+  )
+}
+```
+
+## API
+
+`RHFSelectProps` extends `SelectProps` without `value`, `defaultValue`, and `onChange`.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `control` | `Control<FieldValues>` | — | React Hook Form control object. Falls back to `FormProvider`. |
+| `name` | `string` | — | Field name. |
+| `rules` | `RegisterOptions` | — | Validation rules passed to `Controller`. |
+| `helperText` | `string` | — | Fallback helper text when there is no field error. |
+| `options` | `SelectOption[]` | — | `{ value, label, disabled? }` items. |

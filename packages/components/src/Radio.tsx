@@ -70,6 +70,10 @@ export interface RadioGroupProps {
    */
   row?: boolean
   /**
+   * Disabled state
+   */
+  disabled?: boolean
+  /**
    * Sx prop
    */
   sx?: MuiRadioProps['sx']
@@ -95,13 +99,13 @@ const Radio = forwardRef<HTMLButtonElement, RadioProps>(
 Radio.displayName = 'Radio'
 
 export const RadioGroupComponent = forwardRef<HTMLDivElement, RadioGroupProps>(
-  ({ name, value, defaultValue, onChange, options, children, helperText, error, label, row, sx }, ref) => {
+  ({ name, value, defaultValue, onChange, options, children, helperText, error, label, row, disabled, sx }, ref) => {
     const generatedId = useId()
     const labelId = `${generatedId}-label`
     const helperTextId = `${generatedId}-helper-text`
 
     return (
-      <FormControl error={error} sx={sx}>
+      <FormControl error={error} disabled={disabled} sx={sx}>
         {label && <FormLabel id={labelId}>{label}</FormLabel>}
         <RadioGroup
           ref={ref}
@@ -112,6 +116,7 @@ export const RadioGroupComponent = forwardRef<HTMLDivElement, RadioGroupProps>(
           row={row}
           aria-labelledby={label ? labelId : undefined}
           aria-describedby={helperText ? helperTextId : undefined}
+          aria-invalid={error ? true : undefined}
         >
           {children ||
             options?.map((option) => (
@@ -120,7 +125,7 @@ export const RadioGroupComponent = forwardRef<HTMLDivElement, RadioGroupProps>(
                 value={option.value}
                 control={<Radio />}
                 label={option.label}
-                disabled={option.disabled}
+                disabled={disabled || option.disabled}
               />
             ))}
         </RadioGroup>

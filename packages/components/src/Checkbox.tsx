@@ -43,8 +43,18 @@ export interface CheckboxProps extends CheckboxBaseProps {
 }
 
 const Checkbox = forwardRef<HTMLButtonElement, CheckboxProps>(
-  ({ label, helperText, labelPlacement = 'end', error, sx, ...others }, ref) => {
-    const checkbox = <MuiCheckbox ref={ref} sx={sx} {...others} />
+  ({ label, helperText, labelPlacement = 'end', error, sx, inputProps, ...others }, ref) => {
+    const checkbox = (
+      <MuiCheckbox
+        ref={ref}
+        sx={sx}
+        inputProps={{
+          ...inputProps,
+          'aria-invalid': error ? true : inputProps?.['aria-invalid'],
+        }}
+        {...others}
+      />
+    )
 
     if (label || helperText) {
       return (

@@ -24,6 +24,12 @@ export default {
   slider: 'Slider',
   'rhf-text-field': 'RHFTextField',
   'rhf-combo-box': 'RHFComboBox',
+  'rhf-select': 'RHFSelect',
+  'rhf-checkbox': 'RHFCheckbox',
+  'rhf-switch': 'RHFSwitch',
+  'rhf-radio-group': 'RHFRadioGroup',
+  'rhf-slider': 'RHFSlider',
+  'rhf-form': 'RHF Form',
   '-- Surfaces & Layout': {
     type: 'separator',
     title: 'Surfaces & Layout',
